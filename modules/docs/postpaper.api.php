@@ -72,6 +72,16 @@
 			$newdoc->Save();
 		}
 
+		$lst=$paper->linkedto();
+		foreach($lst as $i=>$d)
+		{
+			$link=new paper_link_core(0,$sql);
+			$link->valid("paper_id",$newpaper->id);
+			$link->valid("refid",$d["refid"]);
+			$link->Save();
+		}
+
+
 		$result["id"]=$newpaper->id;
 		$result["oldid"]=$id;
 		$result["status"]="ok";

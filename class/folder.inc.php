@@ -181,7 +181,7 @@ class paper_core extends objet_core {
 		$res=array();
 		$query ="SELECT l.id,p.id AS paper_id, p.id_folder,p.version,p.refid,p.nature,p.title,p.status FROM ".PREFIX_TBL."_doc_link AS l ";
 		$query.="LEFT JOIN ".PREFIX_TBL."_doc_paper AS p ON l.refid=p.refid AND p.dte_start<'".now()."' AND (p.dte_end>'".now()."' OR p.dte_end='0000-00-00') ";
-		$query.="WHERE l.paper_id=".$this->id." AND l.actif='oui' ORDER BY refid,version";
+		$query.="WHERE l.paper_id=".$this->id." AND l.actif='oui' GROUP BY p.id ORDER BY refid,version";
 
 		$sql->Query($query);
 		for($i=0; $i<$sql->rows; $i++)
@@ -199,6 +199,7 @@ class paper_core extends objet_core {
 					"reference"=>$sql->data["nature"]."-".CompleteTxt($sql->data["refid"],3,"0"),
 					"status"=>$sql->data["status"],
 					"title"=>$sql->data["title"],
+					"query"=>$query,
 				);	
 			}
 		}
