@@ -1235,7 +1235,7 @@
 
   function listpaper(txt)
   {
-    $.get('/api/v1/docs/lstpaper?id='+openFolder+'&crit='+txt)
+    $.get('/api/v1/docs/lstpaper?crit='+txt)
       .done(function(data){ 
         $("#linkedto-field").prop('hidden', false);
         $("#linkedto-field").html('')
