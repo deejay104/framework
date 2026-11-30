@@ -53,7 +53,14 @@
 	$read->loadFromField(array("id_paper"=>$id,"uid"=>$gl_uid));
 	$result["data"]["read"]=($read->val("dte_read")!="0000-00-00 00:00:00") ? true : false;
 	$result["data"]["dte_read"]=$read->val("dte_read");
-	
+
+	// Affiche l'historique
+	$result["history"]=$paper->history();
+
+	// Affiche les documents liés
+	$result["linkedto"]=$paper->linkedto();
+	$result["linkedfrom"]=$paper->linkedfrom();
+
 
 	// Affiche les pièces jointes au message
 	$lstdoc=ListDocsPaper($sql,$id);

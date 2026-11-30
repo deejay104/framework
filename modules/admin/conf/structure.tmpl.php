@@ -245,6 +245,8 @@ $tabTmpl=Array
 	$obj->genSqlTab($tabTmpl);
 	$obj=new paper_read_core(0,$sql);
 	$obj->genSqlTab($tabTmpl);
+	$obj=new paper_link_core(0,$sql);
+	$obj->genSqlTab($tabTmpl);
 	$obj=new comment_core(0,$sql);
 	$obj->genSqlTab($tabTmpl);
 

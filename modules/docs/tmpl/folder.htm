@@ -143,12 +143,16 @@
 .paper-state-checked {border-left-color:var(--st-checked);}
 
 
+/* Document link */
 
-
+.link-title-line {flex:1 1 260px;min-width:0;display:flex;align-items:baseline;gap:4px 8px;flex-wrap:wrap; padding:2px; }
+.link-delete { padding: 0px 2px; font-size:18px; border-radius: 4px; display: flex; gap: 6px; flex-wrap: wrap; margin-left: auto; }
+.link-delete:hover {color:var(--p67-primary-light); background-color: var(--p67-primary); cursor:pointer;}
 
 
 /* Pièces jointes en pills */
 .paper-attachments { display: flex; flex-wrap: wrap; gap: 5px; }
+
 
 
 .attach-pill {
@@ -298,6 +302,36 @@
 .tagfield-option.is-active{background:#eef4fb;}
 .tagfield-empty{padding:8px 9px;font-size:13px;color:#6b7280;}
 
+/* linked to */
+.linkedtofield-menu {
+  position: absolute;
+  left: 50px;
+  right: 20px;
+  top: calc(100% - 34px);
+  z-index: 2000;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  background: #fff;
+  border: 1px solid #d5dbe1;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(15,23,42,.12);
+  max-height: 260px;
+  overflow-y: auto;
+}
+.linkedtofield-option {
+  padding: 2px 0px;
+}
+
+.linked-draft {
+  border: 1px solid var(--p67-danger);
+  color: var(--p67-danger);
+  padding: 0px 10px;
+  background-color: var(--p67-danger-soft);
+  border-radius: 10px
+}
+
+
 /* Commentaires dans modal */
 .comment-block {
   background: var(--p67-primary-light);
@@ -350,6 +384,44 @@
 .st-unread{color:#b03a2e;background:#fdeeec;}
 .st-viewed{color:#c27c0e;background:#ffeccf;}
 
+/* Historique d'une ficher */
+.doc-history-title { font-weight: 600; margin-bottom: 8px; color: #444; }
+.doc-history-title .mdi { color: #888; }
+
+.doc-history {
+  list-style: none;
+  margin: 0 0 0 6px;
+  padding: 0;
+  border-left: 2px solid #e0e0e0;
+}
+.doc-history li { position: relative; padding: 2px 0 12px 18px; }
+.doc-history li:last-child { padding-bottom: 2px; }
+
+/* Pastille sur la ligne */
+.doc-history li::before {
+  content: "";
+  position: absolute;
+  left: -5px; top: 12px;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid #bdbdbd;
+}
+
+.dh-version {
+  display: inline-block;
+  font-size: 12px; font-weight: 600;
+  padding: 1px 8px;
+  border-radius: 10px;
+  background: #f0f0f0; color: #666;
+}
+.doc-history time { font-size: 12px; color: #999; margin-left: 6px; }
+.dh-desc { display: inline-block; margin-top: 2px; color: #777; margin-left:10px; }
+
+/* Version en vigueur = premier élément */
+.doc-history li:first-child::before { background: #1976d2; border-color: #1976d2; }
+.doc-history li:first-child .dh-version { background: #e3f2fd; color: #1976d2; }
+.doc-history li:first-child .dh-desc { color: #333; }
 
 </style>
 
@@ -449,7 +521,7 @@
       <div class="modal-header">
         <div style="display:flex; align-items:center; gap:10px; flex:1; min-width:0;">
           <div class="paper-ico" style="flex-shrink:0;">
-            <i class="mdi mdi-file-document-outline"></i>
+            <i id="modal-logo" class="mdi "></i>
           </div>
           <input type="text" id="content-reference" class="form-control form-input" style="max-width:90px;" disabled>
           <input type="text" id="content-title" class="form-control" disabled>
@@ -538,7 +610,26 @@
 
           <div class="row">
             <textarea id="content-history" class="form-control" disabled placeholder="Historique"></textarea>
+            <div>
+              <ul id="list-history" class="doc-history">
+              </ul>
+            </div>
           </div>
+          <div class="modal-divider"></div>
+          <div class="row">
+            <div class="col-6">
+              <div class="form-inline">
+                <label>Documents référencés</label><input type="text" id="content-linkedto" class="form-control form-input" disabled placeholder="Document à lier" onkeyup="searchdoc(event);" autocomplete="off">
+                <ul class="linkedtofield-menu" role="listbox" id="linkedto-field" hidden=""></ul>
+              </div>
+              <div id="list-linkedto"></div>
+            </div>
+            <div class="col-6">
+              <label>Documents liés</label>
+              <div id="list-linkedfrom"></div>
+            </div>
+          </div>
+
           <div class="modal-divider"></div>
           <div class="row">
             <div class="form-group">
@@ -723,7 +814,7 @@
     }
 
 
-    html='<div class="paper-item '+paperStatusClass+'" id="paperItem_51" tabindex="0" role="link" onclick="loadContent('+data.id+');">';
+    html='<div class="paper-item '+paperStatusClass+'" id="paperItem_'+data.id+'" tabindex="0" role="link" onclick="loadContent('+data.id+');">';
     html+='<div class="paper-ico"><i class="mdi mdi-file-document-outline"></i></div>';
     html+='<div class="paper-content">';
     html+='  <div class="paper-head">';
@@ -733,7 +824,7 @@
       html+='      <span class="paper-ref" title="Document contrôlé"><i class="mdi mdi-shield-check-outline"></i>'+data.reference+'</span>';
       html+='      <span class="paper-version">v'+data.version+'</span>';
     }
-    html+='      <span class="paper-title" id="paperTitle_51">'+data.title+'</span>';
+    html+='      <span class="paper-title" id="paperTitle_'+data.id+'">'+data.title+'</span>';
     html+='    </div>';
     html+='    <div class="badge-wrapper">';
 
@@ -838,7 +929,7 @@
 
       $('#contentNewComment').val('');
       $('#content-tags').trigger('tags:refresh');
-      setReadonly(true);
+
 
       // Pièces jointes dans la modal
       var attachHtml = '';
@@ -849,7 +940,7 @@
         {
             attachHtml += '<div id="docid_'+did+'" class="attach-pill '+((data.docs[did].read) ? "" : "unread")+'"><a href="/doc.php?docid='+data.docs[did].id+'" target="_blank" onclick="event.stopPropagation();">';
             attachHtml += '<i class="mdi mdi-file-' + data.docs[did].icon + '" style="color:' + data.docs[did].color + ';"></i>' + data.docs[did].name + '</a>';
-            if (($("#content-status").val()=="open") || ($("#content-status").val()=="draft")) { attachHtml += '<a onclick="deleteDoc('+did+');">X</a>'; }
+            if (($("#content-status").val()=="open") || ($("#content-status").val()=="draft")) { attachHtml += '<div class="link-delete" onclick="deleteDoc('+did+');" style="margin-right:5px;"><i class="mdi mdi-close"></i></div>'; }
             attachHtml += '</div>';
             if (!data.docs[did].read) { nb++; }
         }
@@ -901,10 +992,15 @@
           $('#approve').hide();
         }
 
+        $("#modal-logo").removeClass("mdi-file-document-outline");
+        $("#modal-logo").addClass("mdi-shield-check-outline");
+
         $('#content-reference').show();
       }
       else
       {
+        $("#modal-logo").addClass("mdi-file-document-outline");
+        $("#modal-logo").removeClass("mdi-shield-check-outline");
         $('#content-reference').hide();
         $('#submit').hide();
         $('#approve').hide();
@@ -961,6 +1057,50 @@
         }
       }
 
+      // Historique
+      $("#list-history").html("");
+
+      for (var k in data.history) 
+      {
+//        if (data.history[k].version!=data.data.version)
+//        {
+          $("#list-history").append('<li><span class="dh-version">v'+data.history[k].version+'</span><time datetime="'+data.history[k].dte_effective+'">'+data.history[k].dte_effective+'</time><span class="dh-desc">'+data.history[k].changes+'</span></li>')
+          //"<div>v"+data.history[k].version+" ("+data.history[k].dte_effective+") : "+data.history[k].changes+"</div>")
+  //      }
+      }
+
+      // Documents liés
+      $("#list-linkedto").html("");
+      for (var k in data.linkedto) 
+      {
+        html='<div id="linkPaper_'+data.linkedto[k].id+'" class="link-title-line link" onclick="goToPaper('+data.linkedto[k].folder_id+','+data.linkedto[k].paper_id+');">'
+        html+='<span class="paper-ref" title="Document contrôlé"><i class="mdi mdi-shield-check-outline"></i>'+data.linkedto[k].reference+'</span>';
+        html+='<span class="paper-title">'+data.linkedto[k].title+'</span>'
+        if (data.linkedto[k].status=="draft")
+        {
+          html+='<span class="linked-draft">Brouillon</span>'
+        }
+
+        html+='<div class="link-delete" onclick="removeLink(event,'+data.linkedto[k].id+');"><i class="mdi mdi-close"></i></div>'
+        html+='</div>'
+        $("#list-linkedto").append(html)
+      }
+
+      $("#list-linkedfrom").html("");
+      for (var k in data.linkedfrom) 
+      {
+        html='<div class="link-title-line link" onclick="goToPaper('+data.linkedfrom[k].folder_id+','+data.linkedfrom[k].paper_id+');">'
+        html+='<span class="paper-ref"><i class="mdi mdi-shield-check-outline"></i>'+data.linkedfrom[k].reference+'</span>';
+        html+='<span class="paper-version">v'+data.linkedfrom[k].version+'</span>'
+        html+='<span class="paper-title">'+data.linkedfrom[k].title+'</span>'
+        if (data.linkedfrom[k].status=="draft")
+        {
+          html+='<span class="linked-draft">Brouillon</span>'
+        }
+        html+='</div>'
+        $("#list-linkedfrom").append(html)
+      }
+
       // Liste des vus
       $("#lst-view").html("");
       for (var k in data.read) 
@@ -996,6 +1136,7 @@
         }
       });
 
+      setReadonly(true);
       $('#paperContent').modal('show');
     });
   }
@@ -1020,11 +1161,18 @@
       });      
     }
 
+    $(".link-delete").hide();
+
     if (paper.status=="draft")
     {
-      ['#content-dte_start','#content-history'].forEach(function(sel) {
+      ['#content-dte_start','#content-history','#content-linkedto'].forEach(function(sel) {
         $(sel).prop('disabled', on);
       });
+
+      if (!on)
+      {
+        $(".link-delete").show();
+      }
 
       if ((paper.refid==0) || (paper.nature=="GEN"))
       {
@@ -1033,6 +1181,105 @@
     }
 
   }
+  // ── Open a new Paper ---───────────────────────────────────────
+
+  function goToPaper(folder_id,paper_id)
+  {
+    window.location.replace("/docs/folder?id="+folder_id+"&paper="+paper_id)
+  }
+
+  // ── Remove link to a paper ----────────────────────────────────
+
+  function removeLink(e,id)
+  {
+    e.stopPropagation();
+    $.ajax({
+      url: '/api/v1/docs/linkdoc?id='+id,
+      method: 'DELETE'          // "type" sur les très vieilles versions (< 1.9)
+    })
+    .done(function (data) {
+      // succès
+      console.log("unlink:"+id)
+      $("#linkPaper_"+id).hide()
+      $("#linkPaper_"+id).remove(); 
+    })
+    .fail(function (xhr) {
+      // erreur
+    });
+  }
+
+  // -- Link a paper ---------------------------------------------
+  function searchdoc(e) {
+    var key = e.which || (window.event && window.event.keyCode);
+    if (key === 13) { $("#content-linkedto").val(""); $("#linkedto-field").prop('hidden', true); $("#linkedto-field").html(''); return false; }
+    if (timer) clearTimeout(timer);
+    timer = setTimeout(function() { timer = null; listpaper($("#content-linkedto").val()); }, 350);
+  }
+
+  function dedupeByReference(rows) {
+    const best = new Map();
+
+    for (const row of rows) {
+      // Sans référence (document non contrôlé), on garde la ligne telle quelle
+      const key = row.reference || 'id:' + row.id;
+      const current = best.get(key);
+
+      if (!current || Number(row.version) > Number(current.version)) {
+        best.set(key, row);
+      }
+    }
+
+    return [...best.values()];
+  }
+
+
+  function listpaper(txt)
+  {
+    $.get('/api/v1/docs/lstpaper?id='+openFolder+'&crit='+txt)
+      .done(function(data){ 
+        $("#linkedto-field").prop('hidden', false);
+        $("#linkedto-field").html('')
+
+        data.data = dedupeByReference(data.data);
+
+        for (var k in data.data) 
+        {
+          html=""
+          if (data.data[k].controlled=="oui")
+          {
+            html+='<li class="linkedtofield-option" role="option">'
+            html+='<div class="paper-title-line link" onclick="attachPaper('+data.data[k].refid+')">'
+            html+='<span class="paper-ref" title="Document contrôlé"><i class="mdi mdi-shield-check-outline"></i>'+data.data[k].reference+'</span>';
+            html+='<span class="paper-title">'+data.data[k].title+'</span>'
+            html+='</div>'
+
+            html+='</li>'
+            $("#linkedto-field").append(html)
+          }
+        }
+      });
+  }
+
+  function attachPaper(refid)
+  {
+    console.log("add doc:"+refid);
+    $.post('/api/v1/docs/linkdoc', {data:{id:currentPaper, refid:refid}})
+    .done(function(data) {
+      console.log(data);
+      $("#content-linkedto").val(""); 
+      $("#linkedto-field").prop('hidden', true); 
+      $("#linkedto-field").html('');
+      
+      html='<div id="linkPaper_'+data.data.id+'" class="link-title-line link">'
+      html+='<span class="paper-ref"><i class="mdi mdi-shield-check-outline"></i>'+data.data.reference+'</span>';
+      html+='<span class="paper-title">'+data.data.title+'</span>'
+      html+='<div class="link-delete" onclick="removeLink(event,'+data.data.id+');"><i class="mdi mdi-close"></i></div>'
+      html+='</div>'
+      $("#list-linkedto").append(html)
+        
+    });
+  }
+
 
   // ── Delete document ───────────────────────────────────────────
   function deleteDoc(did)
@@ -1179,7 +1426,6 @@
   }
 
 
-
   // ── Upload drag & drop ────────────────────────────────────────
   $('html').on('dragover drop', function(e) { e.preventDefault(); e.stopPropagation(); });
 
@@ -1239,7 +1485,7 @@
             {
               attachHtml  = '<div id="docid_'+response.data.id+'" class="attach-pill '+((response.data.read) ? "" : "unread")+'"><a href="/doc.php?docid='+response.data.id+'" target="_blank" onclick="event.stopPropagation();">';
               attachHtml += '<i class="mdi mdi-file-' + response.data.icon + '" style="color:' + response.data.color + ';"></i>' + response.data.name + '</a>';
-              if (($("#content-status").val()=="open") || ($("#content-status").val()=="draft")) { attachHtml += '<a onclick="deleteDoc('+response.data.id+');">X</a>'; }
+              if (($("#content-status").val()=="open") || ($("#content-status").val()=="draft")) { attachHtml += '<div class="link-delete"  style="margin-right:5px;" onclick="deleteDoc('+response.data.id+');"><i class="mdi mdi-close"></i></div>'; }
               attachHtml += '</div>';
               $('#modalAttachments').append(attachHtml);
             }
@@ -1328,7 +1574,9 @@
     $input.hide().attr('aria-hidden', 'true').after($field);
     $('label[for="' + $input.attr('id') + '"]').attr('for', uid + '-entry');   // le label pointe sur la zone de saisie
     refresh();
- 
+
+    
+
     /* ---------- Fonctions ---------- */
  
     // Relit la valeur de l'input (et son état lecture seule), réaffiche les pastilles

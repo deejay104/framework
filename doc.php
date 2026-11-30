@@ -167,16 +167,16 @@
                 "changes"=>$paper->val("history"),
 			);
 
-//            ['version' => '4', 'dte_effective' => '2026-09-01', 'author' => '…', 'checked_by' => '…',
-  //          *      'approved_by' => '…', 'changes' => '…']
-           
+/*           
             $history=[
                 array('version' => '4', 'dte_effective' => '2026-09-01', 'author' => '…', 'checked_by' => '…', 'approved_by' => 'Matthieu ISOREZ', 'changes' => 'Mise à jour de la liste des instructeurs'),
                 array('dte_review' => '2026-03-12', 'par' => 'Paul MARTIN'),
             ];
+*/
             $history=$paper->history();
+            $annexes=$paper->linkedto();
             
-            pdfServeControlled($source,$ctx, $history);
+            pdfServeControlled($source,$ctx, $annexes, $history);
 
 		}
 	}
@@ -256,7 +256,7 @@ function pdfLayout(array $overrides = []): array
  *
  * $layout : valeurs à remplacer dans pdfLayout(), au minimum ['logo' => '/chemin/vers/logo.png'].
  */
-function pdfServeControlled(string $source, array $doc, array $history, array $layout = []): void
+function pdfServeControlled(string $source, array $doc, array $annexes, array $history, array $layout = []): void
 {
     if (!is_file($source) || !is_readable($source)) {
         throw new RuntimeException("PDF introuvable ou illisible : $source");
@@ -267,7 +267,7 @@ function pdfServeControlled(string $source, array $doc, array $history, array $l
     $output   = tempnam(sys_get_temp_dir(), 'pdf');
     $patch    = tempnam(sys_get_temp_dir(), 'ttl');
     try {
-        $approvalPages = pdfBuildApprovalPage($doc, $history, $approval, $layout);
+        $approvalPages = pdfBuildApprovalPage($doc, $annexes, $history, $approval, $layout);
         $sourceSizes   = pdfGetPageSizes($source);
         $pageSizes     = array_merge($sourceSizes, array_fill(0, $approvalPages, [210, 297]));
         pdfBuildHeaderOverlay($doc, $pageSizes, $header, $layout);
@@ -700,7 +700,7 @@ function pdfRunQpdf(array $args): string
  * (plus d'une si l'historique est long). Cartouche, numéro de page et mention de téléchargement
  * sont ajoutés ensuite par pdfBuildHeaderOverlay(), comme sur les pages du document.
  */
-function pdfBuildApprovalPage(array $doc, array $history, string $dest, array $layout = []): int
+function pdfBuildApprovalPage(array $doc, array $annexes, array $history, string $dest, array $layout = []): int
 {
     $L       = pdfLayout($layout);
     $doc     = pdfCleanArray($doc);
@@ -718,13 +718,25 @@ function pdfBuildApprovalPage(array $doc, array $history, string $dest, array $l
 
     // Titre
     pdfParagraph($pdf, 'Approbation et historique', 'B', 14);
-    pdfParagraph($pdf, ($doc['reference'] ?? '') . ' – ' . ($doc['title'] ?? ''), '', 10.5);
+//    pdfParagraph($pdf, ($doc['reference'] ?? '') . ' – ' . ($doc['title'] ?? ''), '', 10.5);
     $pdf->Ln(4);
 
     // Version courante
-    $widths = pdfScaleWidths([30, 75, 75], $width);
+    $widths = pdfScaleWidths([35, 85, 60], $width);
     pdfTableRow($pdf, $widths, ['Version', 'Statut', "Date d'application"], 'header');
     pdfTableRow($pdf, $widths, ['v' . ($doc['version'] ?? ''), pdfStatusInfo($doc)['label'], $doc['dte_effective'] ?? null]);
+    $pdf->Ln(5);
+
+    // Annexes
+    pdfSectionTitle($pdf, 'Annexes');
+    $widths = pdfScaleWidths([35, 145], $width);
+    pdfTableRow($pdf, $widths, ['Document', 'Titre'], 'header');
+
+    foreach($annexes as $k=>$d)
+    {
+        pdfTableRow($pdf, $widths, [$d["reference"], pdfCleanText($d["title"])]);
+    }
+
     $pdf->Ln(5);
 
     // Validations
@@ -767,7 +779,7 @@ function pdfBuildApprovalPage(array $doc, array $history, string $dest, array $l
                 $style = (string) ($entry['version'] ?? '') === (string) ($doc['version'] ?? '') ? 'current' : 'normal';
                 pdfTableRow($pdf, $widths, [
                     'v' . ($entry['version'] ?? ''),
-                    pdfDate($entry['dte_effective'] ?? null),
+                    pdfDate(($entry['dte_effective']!="0000-00-00") ? $entry['dte_effective'] : "Brouillon"),
                     $entry['author'] ?? '',
                     //$entry['checked_by'] ?? '',
                     $entry['approved_by'] ?? '',

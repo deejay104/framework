@@ -1574,6 +1574,11 @@ div.tagsinput span.tag a { color: #ffffff; }
   border-color: var(--accent);
 }
 
+.link:hover {
+  cursor: pointer;
+  background: var(--p67-primary-light);
+}
+
 /* Fullcalander */
 
 .fc-time, .fc-title { color: #000; }

@@ -22,7 +22,7 @@
 
 class folder_core extends objet_core {
 	protected $table="doc_folder";
-	protected $mod="document";
+	protected $mod="docs";
 	protected $rub="index";
 
 	protected $droit=array();
@@ -164,9 +164,72 @@ class paper_core extends objet_core {
 			$res[]=array(
 				"version"=>$sql->data["version"],
 				"dte_effective"=>$sql->data["dte_start"],
-				"author"=>ucwords($sql->data["prenom"])." ".strtoupper($sql->data["nom"]),
-				"approved_by"=>ucwords($sql->data["prenom_app"])." ".strtoupper($sql->data["nom_app"]),
+				"author"=>ucwords($sql->data["prenom"] ?? "")." ".strtoupper($sql->data["nom"] ?? ""),
+				"approved_by"=>ucwords($sql->data["prenom_app"] ?? "")." ".strtoupper($sql->data["nom_app"] ?? ""),
 				"changes"=>$sql->data["history"],
+			);
+		}
+		return $res;
+	}
+
+	function linkedto()
+	{
+		$sql=$this->sql;
+
+		$folder=new folder_core($this->data["id_folder"],$sql);
+
+		$res=array();
+		$query ="SELECT l.id,p.id AS paper_id, p.id_folder,p.version,p.refid,p.nature,p.title,p.status FROM ".PREFIX_TBL."_doc_link AS l ";
+		$query.="LEFT JOIN ".PREFIX_TBL."_doc_paper AS p ON l.refid=p.refid AND p.dte_start<'".now()."' AND (p.dte_end>'".now()."' OR p.dte_end='0000-00-00') ";
+		$query.="WHERE l.paper_id=".$this->id." AND l.actif='oui' ORDER BY refid,version";
+
+		$sql->Query($query);
+		for($i=0; $i<$sql->rows; $i++)
+		{
+			$sql->GetRow($i);
+			if (($sql->data["status"]=="approved") || (GetDroit($folder->val("group_write"))))
+			{
+				$res[]=array(
+					"id"=>$sql->data["id"],
+					"paper_id"=>$sql->data["paper_id"],
+					"folder_id"=>$sql->data["id_folder"],
+					"version"=>$sql->data["version"],
+					"refid"=>$sql->data["refid"],
+					"nature"=>$sql->data["nature"],
+					"reference"=>$sql->data["nature"]."-".CompleteTxt($sql->data["refid"],3,"0"),
+					"status"=>$sql->data["status"],
+					"title"=>$sql->data["title"],
+				);	
+			}
+		}
+		return $res;
+	}
+
+	function linkedfrom()
+	{
+		$sql=$this->sql;
+
+		$res=array();
+		$query ="SELECT l.id,p.id AS paper_id,p.id_folder,p.version,p.refid,p.nature,p.title,p.status,p.dte_start,p.dte_end FROM ".PREFIX_TBL."_doc_link AS l ";
+		$query.="LEFT JOIN ".PREFIX_TBL."_doc_paper AS p ON l.paper_id=p.id ";
+		$query.="WHERE l.refid=".$this->val("refid")." AND l.actif='oui' ORDER BY refid,version";
+
+		$sql->Query($query);
+		for($i=0; $i<$sql->rows; $i++)
+		{
+			$sql->GetRow($i);	
+			$res[]=array(
+				"id"=>$sql->data["id"],
+				"paper_id"=>$sql->data["paper_id"],
+				"folder_id"=>$sql->data["id_folder"],
+				"version"=>$sql->data["version"],
+				"refid"=>$sql->data["refid"],
+				"nature"=>$sql->data["nature"],
+				"reference"=>$sql->data["nature"]."-".CompleteTxt($sql->data["refid"],3,"0"),
+				"status"=>$sql->data["status"],
+				"title"=>$sql->data["title"],
+				"dte_start"=>$sql->data["dte_start"],
+				"dte_end"=>$sql->data["dte_end"],
 			);
 		}
 		return $res;
@@ -284,7 +347,7 @@ function MandatoryPaper($uid)
 
 class paper_docs_core extends objet_core {
 	protected $table="doc_docs";
-	protected $mod="document";
+	protected $mod="docs";
 	protected $rub="folder";
 
 	protected $droit=array();
@@ -356,7 +419,7 @@ function ListDocsPaper($sql,$id)
 
 class paper_read_core extends objet_core {
 	protected $table="doc_read";
-	protected $mod="document";
+	protected $mod="docs";
 	protected $rub="folder";
 
 	protected $droit=array();
@@ -372,6 +435,22 @@ class paper_read_core extends objet_core {
 	);
 }
 
+class paper_link_core extends objet_core {
+	protected $table="doc_link";
+	protected $mod="docs";
+	protected $rub="folder";
+
+	protected $droit=array();
+
+	protected $fields=array(
+		"paper_id"=>Array("type" => "number", "index"=>1),
+		"refid"=>Array("type" => "number", "index"=>1),
+	);
+	
+	protected $tabList=array(
+
+	);
+}
 
 class comment_core extends objet_core {
 	protected $table="doc_comment";
