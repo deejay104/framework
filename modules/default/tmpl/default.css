@@ -2069,6 +2069,11 @@ div {
 .sidebar-list-item .doc-list-item { padding: 2px 8px;  border-bottom: 1px solid var(--p67-border); }
 .sidebar-list-item .doc-list-item:last-child { border-bottom: none; }
 
+.paper-ref{font:600 12.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; border-radius:4px;padding:4px 10px;white-space:nowrap; border: 1px solid var(--p67-primary-border); color:rgb(74, 111, 165);background: var(--p67-primary-light)}
+.paper-ref .mdi{color:rgb(74, 111, 165);margin-right:3px;}
+.paper-draft { border: 1px solid var(--p67-danger); color: var(--p67-danger); padding: 0px 10px; background-color: var(--p67-danger-soft); border-radius: 10px }
+
+
 /* Infos personnelles */
 .info-row {
   display:         flex;
