@@ -671,6 +671,16 @@ function date_diff_txt($date1, $date2)
 	return $s;
 }
 
+// Calcul le nombre de jours entre deux dates
+function date_diff_day($date1, $date2)
+{
+	if (($date2=="") || ($date1==""))
+	{ 
+		return 0;
+	}
+	$s = floor((strtotime($date2)-strtotime($date1))/(3600*24));
+	return $s;
+}
 
 
 // Ajoute un nombre de jour à une date
