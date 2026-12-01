@@ -194,12 +194,23 @@ showToast("","{msg_infos}","{msg_type}");
 					i=0
 					for (var key in data.data)
 					{
-						for (var ii in data.data[key].doc)
-						{
-							i=i+1;
-							console.log(data.data[key]);
-							$("#searchresult").html($("#searchresult").html()+"<div class='doc-list-item'>"+data.data[key].doc[ii].fullpath+"</div>");
-						}
+            if (data.data[key].status=="approved")
+            {
+              i=i+1;
+              console.log(data.data[key]);
+              html='<div class="search-page-line"><a href="/docs/folder?id='+data.data[key].id_folder+'&paper='+data.data[key].id+'">'
+              if (data.data[key].controlled=="oui")
+              {
+                html+='<span class="search-icon" title="Document contrôlé"><i class="mdi mdi-shield-check-outline"></i>'+data.data[key].reference+'</span> (v'+data.data[key].version+') '
+              }
+              else
+              {
+                html+='<span class="paper-ref"><i class="mdi mdi-file"></i></span> '
+              }
+              html+=data.data[key].title
+              html+='</a></div>'
+              $("#searchresult").append(html);              
+            }
 					}
 					if (i>0)
 					{
@@ -214,7 +225,7 @@ showToast("","{msg_infos}","{msg_type}");
 					{
 						i=i+1;
 						console.log(data.news[key]);
-						$("#searchresult").html($("#searchresult").html()+"<p><a href='/actualites?idstart="+data.news[key].id+"'><i class='mdi mdi-list mdi-comment'></i>"+data.news[key].title+"</a></p>");
+						$("#searchresult").append("<div class='search-page-line'><a href='/actualites?idstart="+data.news[key].id+"'><span class='search-icon'><i class='mdi mdi-comment'></i></span> "+data.news[key].title+"</a></div>");
 					}
 					if (i>0)
 					{
@@ -229,7 +240,7 @@ showToast("","{msg_infos}","{msg_type}");
 					{
 						i=i+1;
 						console.log(data.data[key]);
-						$("#searchresult").html($("#searchresult").html()+"<p><a href='/membres/detail?id="+data.data[key].id+"'><i class='mdi mdi-list mdi-account'></i>"+data.data[key].name+"</a></p>");
+						$("#searchresult").append("<div class='search-page-line'><a href='/membres/detail?id="+data.data[key].id+"'><span class='search-icon'><i class='mdi mdi-account'></i></span> "+data.data[key].name+"</a></div>");
 					}
 					if (i>0)
 					{
