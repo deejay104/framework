@@ -173,7 +173,7 @@ class echeance_core extends objet_core
 	}
 
 	function Affiche($type="",$description="") 
-	{ global $MyOpt,$corefolder,$tabLang;
+	{ global $MyOpt,$tabLang;
 		$ret="";
 
 		if ($this->editmode=="form")
@@ -434,9 +434,9 @@ class echeancetype_core extends objet_core
 		"context"=>array('utilisateurs'=>'Utilisateur'),
 	);
 	
-	function aff($key,$typeaff="html",$formname="form_data",&$render="",$formid="")
+	function aff($key,$typeaff="html",$formname="form_data",&$render="",$formid="",$link=true)
 	{
-		$ret=parent::aff($key,$typeaff,$formname,$render,"");
+		$ret=parent::aff($key,$typeaff,$formname,$render,"",$link);
 
 		if ($typeaff=="form")
 		{

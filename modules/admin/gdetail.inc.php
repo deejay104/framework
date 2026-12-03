@@ -38,10 +38,10 @@
 
 // ---- Charge les roles
 	$tabRoles=array();
-	require_once("modules/".$mod."/conf/roles.tmpl.php");
-	if (file_exists($appfolder."/modules/".$mod."/conf/roles.tmpl.php"))
+	require_once(CORE_ROOT."/modules/".$mod."/conf/roles.tmpl.php");
+	if (file_exists(APP_ROOT."/modules/".$mod."/conf/roles.tmpl.php"))
 	{
-		require_once($appfolder."/modules/".$mod."/conf/roles.tmpl.php");
+		require_once(APP_ROOT."/modules/".$mod."/conf/roles.tmpl.php");
 	}
 
 
@@ -139,7 +139,7 @@
 
 // ---- Affiche le menu
 	$aff_menu="";
-	require_once("modules/".$mod."/menu.inc.php");
+	require_once(CORE_ROOT."/modules/".$mod."/menu.inc.php");
 	$tmpl_x->assign("aff_menu",$aff_menu);
 
 	addPageMenu("","admin",$tabLang["lang_list"],geturl("admin","groupes",""),"mdi-keyboard-backspace");

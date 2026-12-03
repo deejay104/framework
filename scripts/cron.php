@@ -20,51 +20,63 @@
 
 	set_time_limit(0);
 
+	/*
 	$mydir=preg_replace("/cron\.php/","",($_SERVER["SCRIPT_FILENAME"]!="") ? $_SERVER["SCRIPT_FILENAME"] : $_SERVER["argv"][0]);
 	$mydir=preg_replace("/\/?scripts\//","",$mydir);
 	if ($mydir=="")
 	{
 		$mydir=".";
 	}
-	echo "MyDir: '".$mydir."' (".date("Y-m-d H:i:s").")\n";
-	chdir($mydir);
+	*/
 
-	$appfolder="..";
-	
-// ---- D�fini les variables globales
+
+	$mydir=__DIR__."/..";
+	$mydir=preg_replace("/cron\.php/","",$mydir);
+	$mydir=preg_replace("/\/?scripts\/\.\./","",$mydir);
+	if ($mydir=="")
+	{
+		$mydir=__DIR__;
+	}
+
+	define("CORE_ROOT",$mydir);
+	define("APP_ROOT",$mydir."/..");
+
+	echo "MyDir: '".$mydir."' (".date("Y-m-d H:i:s").")\n";
+
+// ---- Défini les variables globales
 	$prof="";
 	$gl_mode="batch";
 	
-	require ("lib/fonctions.inc.php");
+	require (CORE_ROOT."/lib/fonctions.inc.php");
 
 // ---- Charge la config  
-	if (!file_exists($appfolder."/config/config.inc.php"))
+	if (!file_exists(APP_ROOT."/config/config.inc.php"))
 	{
 		FatalError("Fichier de configuration introuvable","Il manque le fichier de configuration.");
 	}
-	if (!file_exists($appfolder."/static/cache/config/variables.inc.php"))
+	if (!file_exists(APP_ROOT."/static/cache/config/variables.inc.php"))
 	{
 		FatalError("Fichier des variables introuvable","Il manque le fichier de variables.");
 	}
 
-  	require ($appfolder."/config/config.inc.php");
-	require ($appfolder."/static/cache/config/variables.inc.php");
+  	require (APP_ROOT."/config/config.inc.php");
+	require (APP_ROOT."/static/cache/config/variables.inc.php");
 
 // ---- Charge le num�ro de version
-	require ("version.php");
+	require (CORE_ROOT."/version.php");
 
 // ---- Charge les class
-	require ("class/objet.inc.php");
-	require ("class/user.inc.php");
+	require (CORE_ROOT."/class/objet.inc.php");
+	require (CORE_ROOT."/class/user.inc.php");
 
 // ---- Se connecte � la base MySQL
 	$MyOpt["tbl"]=PREFIX_TBL;
-	require ("class/mysql.inc.php");
+	require (CORE_ROOT."/class/mysql.inc.php");
 
 	$sql = new mysql_core($mysqluser, $mysqlpassword, $hostname, $db);
 	$sql_cron = new mysql_core($mysqluser, $mysqlpassword, $hostname, $db);
 
-echo "start";
+	echo "Starting crontab\n";
 
 // ---- D�fini l'utilisateur d'execution du batch
 	if ((!isset($MyOpt["uid_system"])) && (!is_numeric($MyOpt["uid_system"])) || ($MyOpt["uid_system"]==0))
@@ -99,11 +111,12 @@ echo "start";
 		$gl_myprint_txt="";
 		$gl_res="";
 
-		echo utf8_encode($sql_cron->data["description"])."\n";
+		echo $sql_cron->data["description"]."\n";
 
 		$mod=$sql_cron->data["module"];
 
 		echo "-----------------------------\n";
+		echo "Start:".$sql_cron->data["script"].".cron.php"."\n";
 		require(MyRep($sql_cron->data["script"].".cron.php"));
 
 		echo $gl_myprint_txt;

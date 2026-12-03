@@ -249,7 +249,7 @@ class objet_core
 	}
 
 	# Show object informations
-	function aff($key,$typeaff="html",$formname="form_data",&$render="",$formid="")
+	function aff($key,$typeaff="html",$formname="form_data",&$render="",$formid="",$link=true)
 	{
 		global $MyOpt,$lang,$theme;
 
@@ -468,7 +468,7 @@ class objet_core
 		}
 		else
 		{
-			$link=true;
+			
 
 			if ($type=="text")
 			{
@@ -551,7 +551,7 @@ class objet_core
 				{
 					$tt[]=$this->tabList[$key][$lang][$v];
 				}
-				if ((isset($this->fields[$key]["show"])) && ($this->fields[$key]["show"]=="tag"))
+				if ((isset($this->fields[$key]["show"])) && ($this->fields[$key]["show"]=="tag") && ($link))
 				{
 					$ret="";
 					foreach($tt as $t)
@@ -582,7 +582,7 @@ class objet_core
 			}
 */
 			
-			if (($type!="multi") && (isset($this->fields[$key]["show"])) && ($this->fields[$key]["show"]=="tag"))
+			if (($type!="multi") && (isset($this->fields[$key]["show"])) && ($this->fields[$key]["show"]=="tag") && ($link))
 			{
 				$ret="<div class='tagsinput'><span class='tag ".((isset($this->color[$key][$txt])) ? "bg-".$this->color[$key][$txt] : "")."'>".$ret."</span></div>";
 			}

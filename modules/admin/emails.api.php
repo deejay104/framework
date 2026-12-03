@@ -18,13 +18,13 @@
 
 	$tabMails=array();
 
-	if (file_exists("modules/admin/conf/emails.tmpl.php"))
+	if (file_exists(CORE_ROOT."/modules/admin/conf/emails.tmpl.php"))
 	{
-		require_once("modules/admin/conf/emails.tmpl.php");
+		require_once(CORE_ROOT."/modules/admin/conf/emails.tmpl.php");
 	}
-	if (file_exists($appfolder."/modules/admin/conf/emails.tmpl.php"))
+	if (file_exists(APP_ROOT."/modules/admin/conf/emails.tmpl.php"))
 	{
-		require_once($appfolder."/modules/admin/conf/emails.tmpl.php");
+		require_once(APP_ROOT."/modules/admin/conf/emails.tmpl.php");
 	}
 
 // *****************************************************************

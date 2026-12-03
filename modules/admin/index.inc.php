@@ -52,7 +52,7 @@
 		$tmpl_x->assign("path_module",$corefolder."/".$module."/".$mod);
 
 		$aff_menu="";
-		require_once("modules/".$mod."/menu.inc.php");
+		require_once(CORE_ROOT."/modules/".$mod."/menu.inc.php");
 		$infos=$aff_menu;
 		
 		$tmpl_x->parse("icone");

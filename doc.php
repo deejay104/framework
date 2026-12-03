@@ -18,9 +18,11 @@
     Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 */
 
+	define("CORE_ROOT", __DIR__);
 
 // ---- Fonctions communes  
-   	require ("lib/fonctions.inc.php");
+   	require_once CORE_ROOT."/lib/fonctions.inc.php";
+    require_once CORE_ROOT.'/lib/pdf.inc.php';
 
 	$id=checkVar("id","numeric");
 	$docid=checkVar("docid","numeric");
@@ -68,17 +70,17 @@
 	
 
 // ---- Se connecte à la base MySQL
-	require ("class/mysql.inc.php");
+	require (CORE_ROOT."/class/mysql.inc.php");
 	$sql = new mysql_core($mysqluser, $mysqlpassword, $hostname, $db,$port);
 
 // ---- Charge les informations de l'utilisateur connecté
-	require ("class/objet.inc.php");
-	require ("class/user.inc.php");
+	require (CORE_ROOT."/class/objet.inc.php");
+	require (CORE_ROOT."/class/user.inc.php");
 	$myuser = new user_core($gl_uid,$sql,true);
 
 // ---- Charge le document
-	require ("class/document.inc.php");
-	require ("class/folder.inc.php");
+	require (CORE_ROOT."/class/document.inc.php");
+	require (CORE_ROOT."/class/folder.inc.php");
 
 	$stamp=false;
 	if ($docid>0)
@@ -140,11 +142,11 @@
 
 		if ($stamp)
 		{
-			require_once('external/tcpdf/tcpdf.php');
+			require_once(CORE_ROOT."/external/tcpdf/tcpdf.php");
 
 			define('QPDF_BIN',     '/usr/bin/qpdf');
 			define('TMP_DIR',      '/tmp');
-            define('EA_PDF_FONT', 'helvetica');
+            //define('EA_PDF_FONT', 'helvetica');
 
             $usr_create = new user_core($paper->uid_creat,$sql,false);
             $usr_submit = new user_core($paper->val("uid_checked"),$sql,false);
@@ -182,49 +184,11 @@
 	}
 
 
-// ---- PDF FUNCTIONS ------------------------------------------------
-
-/* ======================================================================
- * Mise en page
- * ====================================================================== */
-
-/**
- * Positions en mm, relevées dans les commandes de dessin du PDF SOP-004. Les distances « Right »
- * et « footerLine » se comptent depuis le bord droit et le bord bas, pour s'adapter aux pages en paysage.
- *
- * Sur les pages du document, logo et ligne du bas viennent du modèle : footerLine ne sert qu'à placer
- * le texte sous la ligne. Sur les pages d'approbation, deux possibilités :
- *   - 'background' : un PDF d'une page vide exporté depuis le modèle OnlyOffice (logo et ligne seulement),
- *     posé en fond par qpdf. Rendu identique au modèle, aucune mesure à tenir à jour. Recommandé.
- *   - sinon, logo ('logo') et ligne sont dessinés par TCPDF aux positions ci-dessous.
- */
-function pdfLayout(array $overrides = []): array
-{
-    global $MyOpt,$appfolder;
-
-    return $overrides + [
-        'background'      => null,   // chemin du fond de page (PDF d'une page vide du modèle)
-        'marginLeft'      => 19.5,   // début et fin de la ligne du bas = marges du texte du modèle
-        'marginRight'     => 17.0,
-        'logo'            => $appfolder."/custom/".$MyOpt["site_logo"],   // chemin du logo (PNG ou JPG), si pas de fond de page
-        'logoX'           => 20.6,   // boîte de l'image du logo dans le modèle
-        'logoY'           => 10.9,
-        'logoWidth'       => 39.0,
-        'footerLine'      => 16.4,   // ligne du bas du modèle, depuis le bord bas
-        'footerLineWidth' => 0.18,   // 0,5 pt, comme dans le modèle
-        'boxLeft'         => 68,     // cartouche : à droite du logo, jusqu'à la marge droite
-        'boxTop'          => 9,   // aligné sur le dessin du logo
-        'boxHeight'       => 24,
-        'idWidth'         => 30,     // colonne référence / statut
-        'statusHeight'    => 7.6,    // ligne du bas du cartouche (statut)
-        'bodyTop'         => 42,     // début du texte sur la page d'approbation, sous le logo
-    ];
-}
 
 
-/* ======================================================================
- * Utilisation dans la route
- * ====================================================================== */
+
+
+
 
 /**
  * Envoie au navigateur $source avec cartouche et pied de page sur chaque page, suivi de la page d'approbation.
@@ -300,6 +264,43 @@ function pdfServeControlled(string $source, array $doc, array $annexes, array $h
     }
 }
 
+
+/* ======================================================================
+ * Mise en page
+ * ====================================================================== */
+
+/**
+ * Positions en mm, relevées dans les commandes de dessin du PDF SOP-004. Les distances « Right »
+ * et « footerLine » se comptent depuis le bord droit et le bord bas, pour s'adapter aux pages en paysage.
+ *
+ * Sur les pages du document, logo et ligne du bas viennent du modèle : footerLine ne sert qu'à placer
+ * le texte sous la ligne. Sur les pages d'approbation, deux possibilités :
+ *   - 'background' : un PDF d'une page vide exporté depuis le modèle OnlyOffice (logo et ligne seulement),
+ *     posé en fond par qpdf. Rendu identique au modèle, aucune mesure à tenir à jour. Recommandé.
+ *   - sinon, logo ('logo') et ligne sont dessinés par TCPDF aux positions ci-dessous.
+ */
+function pdfLayout(array $overrides = []): array
+{
+    global $MyOpt;
+
+    return $overrides + [
+        'background'      => null,   // chemin du fond de page (PDF d'une page vide du modèle)
+        'marginLeft'      => 19.5,   // début et fin de la ligne du bas = marges du texte du modèle
+        'marginRight'     => 17.0,
+        'logo'            => ($MyOpt["site_logo"]!="") ? APP_ROOT."/custom/".$MyOpt["site_logo"] : "",   // chemin du logo (PNG ou JPG), si pas de fond de page
+        'logoX'           => 20.6,   // boîte de l'image du logo dans le modèle
+        'logoY'           => 10.9,
+        'logoWidth'       => 39.0,
+        'footerLine'      => 16.4,   // ligne du bas du modèle, depuis le bord bas
+        'footerLineWidth' => 0.18,   // 0,5 pt, comme dans le modèle
+        'boxLeft'         => 68,     // cartouche : à droite du logo, jusqu'à la marge droite
+        'boxTop'          => 9,   // aligné sur le dessin du logo
+        'boxHeight'       => 24,
+        'idWidth'         => 30,     // colonne référence / statut
+        'statusHeight'    => 7.6,    // ligne du bas du cartouche (statut)
+        'bodyTop'         => 42,     // début du texte sur la page d'approbation, sous le logo
+    ];
+}
 
 /* ======================================================================
  * Cartouche et pied de page
@@ -814,94 +815,4 @@ function pdfBuildApprovalPage(array $doc, array $annexes, array $history, string
         throw new RuntimeException("Impossible d'écrire la page d'approbation : $dest");
     }
     return $pageCount;
-}
-
-/** Largeurs de colonnes proportionnelles, ramenées à la largeur disponible. */
-function pdfScaleWidths(array $ratios, float $total): array
-{
-    $sum = array_sum($ratios);
-    return array_map(function ($r) use ($sum, $total) { return $r * $total / $sum; }, $ratios);
-}
-
-/** Texte sur toute la largeur, aligné sur le bord des tableaux. */
-function pdfParagraph(TCPDF $pdf, string $text, string $style = '', float $size = 9, array $color = [31, 41, 51]): void
-{
-    $pdf->setCellPaddings(0, 0, 0, 0);
-    $pdf->SetFont(EA_PDF_FONT, $style, $size);
-    $pdf->SetTextColor(...$color);
-    $pdf->MultiCell(0, 0, $text, 0, 'L', false, 1);   // hauteur 0 : calculée d'après le texte
-}
-
-/** Titre de section, jamais seul en bas de page. */
-function pdfSectionTitle(TCPDF $pdf, string $title): void
-{
-    if ($pdf->GetY() + 25 > $pdf->getPageHeight() - $pdf->getBreakMargin()) {
-        $pdf->AddPage();
-    }
-    pdfParagraph($pdf, $title, 'B', 10);
-    $pdf->Ln(1.5);
-}
-
-/**
- * Une ligne de tableau dont toutes les cellules prennent la hauteur de la plus haute.
- * $style : normal | header | current (version affichée, fond vert pâle) | review (italique gris)
- * $onNewPage : appelée après un saut de page, pour répéter l'en-tête du tableau.
- */
-function pdfTableRow(TCPDF $pdf, array $widths, array $cells, string $style = 'normal', ?callable $onNewPage = null): void
-{
-    $fontStyle = $style === 'header' ? 'B' : ($style === 'review' ? 'I' : '');
-    $pdf->SetFont(EA_PDF_FONT, $fontStyle, 8.5);
-    $pdf->setCellPaddings(1.5, 1.2, 1.5, 1.2);
-
-    $widths = array_values($widths);
-    $cells  = array_map('strval', array_values($cells));
-    $rowHeight = 0;
-    foreach ($cells as $i => $text) {
-        $rowHeight = max($rowHeight, $pdf->getStringHeight($widths[$i], $text, false, true, '', 1));
-    }
-
-    // Saut de page géré ici : sinon TCPDF couperait la ligne au milieu, cellule par cellule
-    if ($pdf->GetY() + $rowHeight > $pdf->getPageHeight() - $pdf->getBreakMargin()) {
-        $pdf->AddPage();
-        if ($onNewPage) {
-            $onNewPage();
-            $pdf->SetFont(EA_PDF_FONT, $fontStyle, 8.5);
-            $pdf->setCellPaddings(1.5, 1.2, 1.5, 1.2);
-        }
-    }
-
-    // Couleurs redéfinies à chaque ligne : un saut de page de TCPDF peut les réinitialiser
-    $pdf->SetDrawColor(190, 196, 204);
-    $pdf->SetLineWidth(0.2);
-    if ($style === 'header') {
-        $pdf->SetFillColor(238, 241, 244);
-    } elseif ($style === 'current') {
-        $pdf->SetFillColor(234, 246, 238);
-    }
-    $fill = in_array($style, ['header', 'current'], true);
-    if ($style === 'review') {
-        $pdf->SetTextColor(110, 117, 125);
-    } else {
-        $pdf->SetTextColor(31, 41, 51);
-    }
-
-    $x0 = $pdf->getMargins()['left'];
-    $y0 = $pdf->GetY();
-    $x  = $x0;
-    foreach ($cells as $i => $text) {
-        // $rowHeight est une hauteur minimale : toutes les cellules de la ligne ont la même bordure
-        $pdf->MultiCell($widths[$i], $rowHeight, $text, 1, 'L', $fill, 0, $x, $y0, true, 0, false, true, 0, 'T', false);
-        $x += $widths[$i];
-    }
-    $pdf->SetXY($x0, $y0 + $rowHeight);
-}
-
-/** 2026-09-01 → 01/09/2026 ; avec $withTime : 01/09/2026 à 14:32. */
-function pdfDate(?string $date, bool $withTime = false): string
-{
-    if ($date === null || $date === '' || substr($date, 0, 4) === '0000') {
-        return '';
-    }
-    $timestamp = strtotime($date);
-    return $timestamp === false ? $date : date($withTime ? 'd/m/Y à H:i' : 'd/m/Y', $timestamp);
 }

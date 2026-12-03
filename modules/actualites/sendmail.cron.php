@@ -10,7 +10,7 @@
 	myPrint("Notification des actualités");
 
 
-require_once("class/document.inc.php");
+require_once(CORE_ROOT."/class/document.inc.php");
 
 // ---- Récupère les actualités pour lesquels le mail n'a pas été envoyé
 	$query="SELECT * FROM `".$MyOpt["tbl"]."_actualites` WHERE mail='non' AND actif='oui'";

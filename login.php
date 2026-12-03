@@ -16,7 +16,7 @@
 	  { date_default_timezone_set($MyOpt["timezone"]); }
 
 // ---- Charge les variables
-	require_once("lib/fonctions.inc.php");
+	require_once(CORE_ROOT."/lib/fonctions.inc.php");
 
 // ---- Charge le fichier de langue
 	if ((isset($MyOpt["DefaultLanguage"])) && ($MyOpt["DefaultLanguage"]!=""))
@@ -40,12 +40,12 @@
 	}
 
 // ---- Charge les prérequis
-	require_once ("class/xtpl.inc.php");
-	require_once ("class/mysql.inc.php");
+	require_once (CORE_ROOT."/class/xtpl.inc.php");
+	require_once (CORE_ROOT."/class/mysql.inc.php");
 
 
 // ---- Charge le numéro de version
-	require ("version.php");
+	require (CORE_ROOT."/version.php");
 
 // ---- Charge les templates
 	$module="modules";
@@ -86,7 +86,7 @@
 
 	$tmpl_prg->assign("style_url", $MyOpt["host"]."/".GenereStyle("default"));
 
-	if (file_exists($appfolder."/custom/".$MyOpt["site_logo"]))
+	if (file_exists(APP_ROOT."/custom/".$MyOpt["site_logo"]))
 	{
 		$tmpl_prg->assign("site_logo", "custom/".$MyOpt["site_logo"]);
 	}

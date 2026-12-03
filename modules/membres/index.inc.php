@@ -20,8 +20,8 @@
 ?>
 
 <?php
-	require_once ("class/document.inc.php");
 	if (!GetDroit("AccesMembres")) { FatalError($tabLang["lang_accessdenied"]." (AccesMembres)"); }
+	require_once (CORE_ROOT."/class/document.inc.php");
 
 // ---- Valide les variables
 	$aff=checkVar("aff","varchar");

@@ -2,9 +2,9 @@
 
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;
-require 'external/phpmailer/src/Exception.php';
-require 'external/phpmailer/src/PHPMailer.php';
-require 'external/phpmailer/src/SMTP.php';
+require CORE_ROOT."/external/phpmailer/src/Exception.php";
+require CORE_ROOT."/external/phpmailer/src/PHPMailer.php";
+require CORE_ROOT."/external/phpmailer/src/SMTP.php";
 
 
 // ---------------------------------------------------------------------------------------------
@@ -21,7 +21,7 @@ function GetModule($mod)
 
 function MyRep($file,$mymod="",$custom=true)
 {
-	global $mod,$theme,$appfolder;
+	global $mod,$theme;
 	if ($mymod=="")
 	{
 		$mymod=$mod;
@@ -30,29 +30,33 @@ function MyRep($file,$mymod="",$custom=true)
 	$myfile=substr($file,0,strrpos($file,"."));
 	$myext=substr($file,strrpos($file,".")+1,strlen($file)-strrpos($file,".")-1);
 
-	if ($custom)
+	if ($mymod!="")
 	{
-		if ((file_exists($appfolder."/modules/$mymod/tmpl/$myfile.$theme.$myext")) && ($mymod!=""))
-		  { return $appfolder."/modules/$mymod/tmpl/$myfile.$theme.$myext"; }
-		else if ((file_exists($appfolder."/modules/$mymod/tmpl/$file")) && ($mymod!=""))
-		  { return $appfolder."/modules/$mymod/tmpl/$file"; }
-		else if ((file_exists($appfolder."/modules/$mymod/$file")) && ($mymod!=""))
-		  { return $appfolder."/modules/$mymod/$file"; }
-		else if ((file_exists($appfolder."/modules/$mymod/lang/$file")) && ($mymod!=""))
-		  { return $appfolder."/modules/$mymod/lang/$file"; }
+		if ($custom)
+		{
+			if (file_exists(APP_ROOT."/modules/$mymod/tmpl/$myfile.$theme.$myext"))
+			{ return APP_ROOT."/modules/$mymod/tmpl/$myfile.$theme.$myext"; }
+			else if (file_exists(APP_ROOT."/modules/$mymod/tmpl/$file"))
+			{ return APP_ROOT."/modules/$mymod/tmpl/$file"; }
+			else if (file_exists(APP_ROOT."/modules/$mymod/$file"))
+			{ return APP_ROOT."/modules/$mymod/$file"; }
+			else if (file_exists(APP_ROOT."/modules/$mymod/lang/$file"))
+			{ return APP_ROOT."/modules/$mymod/lang/$file"; }
+		}
+
+
+		if (file_exists(CORE_ROOT."/modules/$mymod/tmpl/$myfile.$theme.$myext"))
+		{ return CORE_ROOT."/modules/$mymod/tmpl/$myfile.$theme.$myext"; }
+		else if (file_exists(CORE_ROOT."/modules/$mymod/tmpl/$file"))
+		{ return CORE_ROOT."/modules/$mymod/tmpl/$file"; }
+		else if (file_exists(CORE_ROOT."/modules/$mymod/$file"))
+		{ return CORE_ROOT."/modules/$mymod/$file"; }
+		else if (file_exists(CORE_ROOT."/modules/$mymod/lang/$file"))
+		{ return CORE_ROOT."/modules/$mymod/lang/$file"; }
+		
 	}
 
-	if ((file_exists("modules/$mymod/tmpl/$myfile.$theme.$myext")) && ($mymod!=""))
-  	  { return "modules/$mymod/tmpl/$myfile.$theme.$myext"; }
-	else if ((file_exists("modules/$mymod/tmpl/$file")) && ($mymod!=""))
-  	  { return "modules/$mymod/tmpl/$file"; }
-	else if ((file_exists("modules/$mymod/$file")) && ($mymod!=""))
-  	  { return "modules/$mymod/$file"; }
-	else if ((file_exists("modules/$mymod/lang/$file")) && ($mymod!=""))
-  	  { return "modules/$mymod/lang/$file"; }
-
-	else
-  	  { return ""; }
+	return "";
   }
 
 function geturl($mod,$rub,$param="")
@@ -715,7 +719,7 @@ function apiError($code,$txt,$errorcode="error")
 
 // Envoie un email à partir d'un template en base
 function SendMailFromFile($from,$to,$tabcc,$subject="",$tabvar=array(),$name="",$files="",$dest="mail")
-{ global $sql,$mod,$appfolder,$MyOpt,$gl_uid;
+{ global $sql,$mod,$MyOpt,$gl_uid;
 	$q="SELECT * FROM ".$MyOpt["tbl"]."_mailtmpl WHERE nom='".$name."'";
 	$res=$sql->QueryRow($q);
 
@@ -935,7 +939,7 @@ function SendMail($From,$To,$Cc,$Subject,$Text,$Html,$AttmFiles)
 
 
 function AfficheTableau($tabValeur,$tabTitre=array(),$order="",$trie="",$url="",$start=0,$limit=-1,$nbline=0,$showicon="",$id="")
-  {global $mod,$rub,$corefolder,$MyOpt,$tabLang;
+  {global $mod,$rub,$MyOpt,$tabLang;
 	// $ret ="\n<table id='mytable' class='tableauAff' width'100%'>\n";
 	$idtbl=($id!="") ? $id : uniqid("tbl_");
 	$ret ="\n";
@@ -1212,7 +1216,7 @@ function TrieValInv ($a, $b)
 
 function AfficheTableauRemote($tabTitre,$url,$order="",$trie="d",$search=true,$nbline=25,$idtbl="")
 {
-	global $mod,$rub,$corefolder,$MyOpt,$tabLang;
+	global $mod,$rub,$MyOpt,$tabLang;
 
 	if ($idtbl=="")
 	{
@@ -1365,7 +1369,7 @@ function AfficheTableauRemote($tabTitre,$url,$order="",$trie="d",$search=true,$n
 
 function AfficheTableauFiltre($tabValeur,$tabTitre="",$order="",$trie="",$url="",$start=0,$limit=0,$nbline=0,$affsearch=false,$sort=true,$showicon="")
 {
-	global $mod,$rub,$tabsearch,$corefolder,$MyOpt;
+	global $mod,$rub,$tabsearch,$MyOpt;
 	$ls="";
 	if (is_array($tabsearch))
 	{
@@ -1650,7 +1654,7 @@ function UpperFirstLetter($txt)
   }
 
 function FatalError($txt,$msg="")
-{ global $MyOpt,$tmpl_prg,$corefolder,$theme;
+{ global $MyOpt,$tmpl_prg,$theme;
   	if (isset($tmpl_prg))
   	{
 		$tmpl_prg->assign("style_url", $MyOpt["host"]."/".GenereStyle("default"));
@@ -2126,7 +2130,7 @@ function affInformation($txt,$type)
 
 function GenereStyle($name)
 {
-	global $MyOpt,$core_version,$myrev,$corefolder;
+	global $MyOpt,$core_version,$myrev;
 	
 	if (!is_numeric($MyOpt["version"]))
 	{

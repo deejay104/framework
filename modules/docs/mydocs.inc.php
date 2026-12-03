@@ -25,7 +25,7 @@
 	  { FatalError("Accès non autorisé (AccesDocuments)"); }
 
 // --- Load folder's permission
-	require_once ("class/folder.inc.php");
+	require_once (CORE_ROOT."/class/folder.inc.php");
 
 
 // ---- Affiche les bouttons

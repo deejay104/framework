@@ -1,5 +1,5 @@
 <?php
-require_once ("class/awss3.inc.php");
+require_once (CORE_ROOT."/class/awss3.inc.php");
 
 /*
     MnMs Framework
@@ -306,7 +306,7 @@ class document_core{
 	}
 
 	function Affiche($type="large",$name="file",$allowDelete=true)
-	{ global $MyOpt,$corefolder;
+	{ global $MyOpt;
 
 		$attr=$this->getAttributes();
 		$filename=($name=="file") ? $this->originalname : $this->name;

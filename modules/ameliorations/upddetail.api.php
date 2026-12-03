@@ -8,7 +8,7 @@
 	
 	$id=checkVar("id","numeric");
 
-	require_once ("class/amelioration.inc.php");
+	require_once (CORE_ROOT."/class/amelioration.inc.php");
 	
 	$res=array();
 	$msg_erreur="";

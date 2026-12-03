@@ -199,10 +199,10 @@ class amelioration_core extends objet_core
 		}
 	}
 	
-	function aff($key,$typeaff="html",$formname="form_data",&$render="",$formid="")
+	function aff($key,$typeaff="html",$formname="form_data",&$render="",$formid="",$link=true)
 	{
 		global $MyOpt;
-		$ret=parent::aff($key,$typeaff,$formname,$render,$formid);
+		$ret=parent::aff($key,$typeaff,$formname,$render,$formid,$link);
 
 		if (($key=="id") && ($render!="form"))
 		{

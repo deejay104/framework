@@ -10,7 +10,7 @@
 	$data=checkVar("data","array");
 	$fonc=checkVar("fonc","varchar",10);
 
-	require_once ("class/folder.inc.php");
+	require_once (CORE_ROOT."/class/folder.inc.php");
 
 // ----
 	$result=array();

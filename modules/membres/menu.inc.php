@@ -47,9 +47,9 @@
 	}
 
 // ---- Menu custom
-	if (file_exists($appfolder."/modules/membres/menu.inc.php"))
+	if (file_exists(APP_ROOT."/modules/membres/menu.inc.php"))
 	{
-		require($appfolder."/modules/membres/menu.inc.php");
+		require(APP_ROOT."/modules/membres/menu.inc.php");
 	}
 
 ?>

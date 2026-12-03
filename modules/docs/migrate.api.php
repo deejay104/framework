@@ -7,8 +7,8 @@
 	$dst=checkVar("dst","numeric");
 
 
-	require_once ("class/folder.inc.php");
-	require_once ("class/document.inc.php");
+	require_once (CORE_ROOT."/class/folder.inc.php");
+	require_once (CORE_ROOT."/class/document.inc.php");
 
 	$result=array();
 	$result["status"]=500;

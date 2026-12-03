@@ -32,7 +32,7 @@
 	
 // ---- Affiche le menu
 	$aff_menu="";
-	require_once("modules/".$mod."/menu.inc.php");
+	require_once(CORE_ROOT."/modules/".$mod."/menu.inc.php");
 	$tmpl_x->assign("aff_menu",$aff_menu);
 
 
@@ -51,9 +51,9 @@
 			$mod=$sql->data["module"];
 
 			$f="modules/".$sql->data["module"]."/".$sql->data["script"].".cron.php";
-			if (file_exists($appfolder."/".$f))
+			if (file_exists(APP_ROOT."/".$f))
 			{
-				require($appfolder."/".$f);
+				require(APP_ROOT."/".$f);
 			}
 			else if (file_exists($f))
 			{

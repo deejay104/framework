@@ -11,8 +11,8 @@
 	$dest=checkVar("dest","varchar",10,"doc");
 	$fonc=checkVar("fonc","varchar");
 
-	require_once ("class/folder.inc.php");
-	require_once ("class/document.inc.php");
+	require_once (CORE_ROOT."/class/folder.inc.php");
+	require_once (CORE_ROOT."/class/document.inc.php");
 
 	if ((GetDroit("ModifUserAll")) || (GetDroit("ModifUserDocument")))
 	{

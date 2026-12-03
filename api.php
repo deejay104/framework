@@ -17,6 +17,7 @@
     along with this program; if not, write to the Free Software
     Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 */
+	define("CORE_ROOT", __DIR__);
 
 	if ((isset($MyOpt["debug"])) && ($MyOpt["debug"]=="on"))
 	{
@@ -35,11 +36,11 @@
 
 // ---- Fonctions
 
-  	require ("lib/fonctions.inc.php");
+  	require (CORE_ROOT."/lib/fonctions.inc.php");
 
 // ---- Connexion à la base de données
 
-	require ("class/mysql.inc.php");
+	require (CORE_ROOT."/class/mysql.inc.php");
 	$sql = new mysql_core($mysqluser, $mysqlpassword, $hostname, $db,$port);
 	$sql->show=false;
 
@@ -74,7 +75,7 @@
 	}
 	else if ($fonc=="login")
 	{
-		require_once("modules/admin/login.api.php");
+		require_once(CORE_ROOT."/modules/admin/login.api.php");
 
 		$gl_auth=array(
 			"uid"=>0,
@@ -225,8 +226,8 @@
 	$sql = new mysql_core($mysqluser, $mysqlpassword, $hostname, $db,$port);
 
 // ---- Charge les informations de l'utilisateur connecté
-	require ("class/objet.inc.php");
-	require ("class/user.inc.php");
+	require (CORE_ROOT."/class/objet.inc.php");
+	require (CORE_ROOT."/class/user.inc.php");
 	if ($gl_uid>0)
 	{
 		$myuser = new user_core($gl_uid,$sql,true);
@@ -258,13 +259,13 @@
 		$lang="fr";
 	}
 	$tabLang=array();
-	if (file_exists("modules/default/lang/lang.".$lang.".php"))
+	if (file_exists(CORE_ROOT."/modules/default/lang/lang.".$lang.".php"))
 	{
-		require ("modules/default/lang/lang.".$lang.".php");
+		require (CORE_ROOT."/modules/default/lang/lang.".$lang.".php");
 	}
 	else
 	{
-		require ("modules/default/lang/lang.".$MyOpt["DefaultLanguage"].".php");
+		require (CORE_ROOT."/modules/default/lang/lang.".$MyOpt["DefaultLanguage"].".php");
 	}
 
 // ---- Vérifie la variable $mod
@@ -290,36 +291,32 @@
 	if (($mod!="") && ($rub!=""))
 	{
 		// Charge le fichier de langue du module
-		if (file_exists("modules/".$mod."/lang/lang.".$lang.".php"))
+		if (file_exists(CORE_ROOT."/modules/".$mod."/lang/lang.".$lang.".php"))
 		{
-			require ("modules/".$mod."/lang/lang.".$lang.".php");
+			require (CORE_ROOT."/modules/".$mod."/lang/lang.".$lang.".php");
 		}
-		else if (file_exists("modules/".$mod."/lang/lang.".$MyOpt["DefaultLanguage"].".php"))
+		else if (file_exists(CORE_ROOT."/modules/".$mod."/lang/lang.".$MyOpt["DefaultLanguage"].".php"))
 		{
-			require ("modules/".$mod."/lang/lang.".$MyOpt["DefaultLanguage"].".php");
+			require (CORE_ROOT."/modules/".$mod."/lang/lang.".$MyOpt["DefaultLanguage"].".php");
 		}
-		if (file_exists($appfolder."/modules/".$mod."/lang/lang.".$lang.".php"))
+		if (file_exists(APP_ROOT."/modules/".$mod."/lang/lang.".$lang.".php"))
 		{
-			require ($appfolder."/modules/".$mod."/lang/lang.".$lang.".php");
+			require (APP_ROOT."/modules/".$mod."/lang/lang.".$lang.".php");
 		}
-		else if (file_exists($appfolder."/modules/".$mod."/lang/lang.".$MyOpt["DefaultLanguage"].".php"))
+		else if (file_exists(APP_ROOT."/modules/".$mod."/lang/lang.".$MyOpt["DefaultLanguage"].".php"))
 		{
-			require ($appfolder."/modules/".$mod."/lang/lang.".$MyOpt["DefaultLanguage"].".php");
+			require (APP_ROOT."/modules/".$mod."/lang/lang.".$MyOpt["DefaultLanguage"].".php");
 		}
 
 		// Charge le script
-		if (file_exists($appfolder."/modules/".$mod."/".$rub.".".$gl_context.".php"))
+		if (file_exists(APP_ROOT."/modules/".$mod."/".$rub.".".$gl_context.".php"))
 		{
-			require($appfolder."/modules/".$mod."/".$rub.".".$gl_context.".php");
+			require(APP_ROOT."/modules/".$mod."/".$rub.".".$gl_context.".php");
 		}
-		else if (file_exists("modules/".$mod."/".$rub.".".$gl_context.".php"))
+		else if (file_exists(CORE_ROOT."/modules/".$mod."/".$rub.".".$gl_context.".php"))
 		{
-			require("modules/".$mod."/".$rub.".".$gl_context.".php");
+			require(CORE_ROOT."/modules/".$mod."/".$rub.".".$gl_context.".php");
 		}
-//		else if (file_exists("modules/".$mod."/".$rub.".inc.php"))
-//		{
-//			require("modules/".$mod."/".$rub.".inc.php");
-//		}
 		else
 		{
 			echo "{  \"result\": \"File not found\" }\n";

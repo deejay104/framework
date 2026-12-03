@@ -8,7 +8,7 @@
 	  { header("HTTP/1.0 401 Unauthorized"); exit; }
 
 // ---- List all folders
-	require_once ("class/folder.inc.php");
+	require_once (CORE_ROOT."/class/folder.inc.php");
 
 	$result=array();
 	

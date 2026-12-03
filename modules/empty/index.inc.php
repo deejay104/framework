@@ -20,10 +20,10 @@
 ?>
 
 <?
-	require_once ($appfolder."/class/projects.inc.php");
-	if (!GetDroit("AccesProjets")) { FatalError("Accès non autorisé (AccesProjets)"); }
+	require_once (APP_ROOT."/class/projects.inc.php");
+	if (!GetDroit("AccesProjets")) { FatalError("AccÃ¨s non autorisÃ© (AccesProjets)"); }
 
-// ---- Vérifie les variables
+// ---- Vï¿½rifie les variables
 	$order=checkVar("order","varchar");
 	$trie=checkVar("trie","varchar");
 	
@@ -34,9 +34,9 @@
 
 // ---- Affiche le menu
 	$aff_menu="";
-	if (file_exists("modules/".$mod."/menu.inc.php"))
+	if (file_exists(CORE_ROOT."/modules/".$mod."/menu.inc.php"))
 	{
-		require("modules/".$mod."/menu.inc.php");
+		require(CORE_ROOT."/modules/".$mod."/menu.inc.php");
 	}
 	$tmpl_x->assign("aff_menu",$aff_menu);
 

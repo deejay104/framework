@@ -30,8 +30,8 @@
 	$crit=checkVar("crit","varchar",50);
 
 // --- Load folder's permission
-	require_once ("class/folder.inc.php");
-	require_once ("class/tags.inc.php");
+	require_once (CORE_ROOT."/class/folder.inc.php");
+	require_once (CORE_ROOT."/class/tags.inc.php");
 
 	$folder=new folder_core($id,$sql);
 

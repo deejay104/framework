@@ -1,5 +1,5 @@
 <?
-	require ("version.php");
+	require (CORE_ROOT."/version.php");
 
 	$q=array();
 	
@@ -19,8 +19,8 @@
 
 	$q[]="TRUNCATE `".$MyOpt["tbl"]."_cron`";
 
-	$q[]="INSERT INTO `".$MyOpt["tbl"]."_cron` SET description='Mail d\'actualités', module='actualites', script='sendmail', schedule='5', actif='non'";
-	$q[]="INSERT INTO `".$MyOpt["tbl"]."_cron` SET description='Notification des échéances', module='admin', script='echeances', schedule='10080', actif='non'";
+	$q[]="INSERT INTO `".$MyOpt["tbl"]."_cron` SET description='Mail d\'actualitï¿½s', module='actualites', script='sendmail', schedule='5', actif='non'";
+	$q[]="INSERT INTO `".$MyOpt["tbl"]."_cron` SET description='Notification des ï¿½chï¿½ances', module='admin', script='echeances', schedule='10080', actif='non'";
 
   	foreach($q as $i=>$query)
 	{

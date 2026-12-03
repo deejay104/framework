@@ -25,9 +25,9 @@
 	  { header("HTTP/1.0 401 Unauthorized"); exit; }
 
 // ---- Charge les dépendances
-	require_once ("class/folder.inc.php");
-	require_once ("class/document.inc.php");
-	require_once ("class/echeance.inc.php");
+	require_once (CORE_ROOT."/class/folder.inc.php");
+	require_once (CORE_ROOT."/class/document.inc.php");
+	require_once (CORE_ROOT."/class/echeance.inc.php");
 
 
 // ---- Variables
@@ -205,10 +205,10 @@
 	
 // ---- Personalisation
   	
-	if (file_exists($appfolder."/modules/actualites/custom.inc.php"))
+	if (file_exists(APP_ROOT."/modules/actualites/custom.inc.php"))
 	{
 		$custom="";
-		require($appfolder."/modules/actualites/custom.inc.php");
+		require(APP_ROOT."/modules/actualites/custom.inc.php");
 		
 		if ($custom!="")
 		{

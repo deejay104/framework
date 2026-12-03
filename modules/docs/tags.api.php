@@ -7,7 +7,7 @@ if ((!isset($token)) || ($token==""))
 //if (!GetDroit("ModifFormation"))
 //{ header("HTTP/1.0 401 Unauthorized"); exit; }
 
-require_once ("class/tags.inc.php");
+require_once (CORE_ROOT."/class/tags.inc.php");
 
 
 // ---- Variable

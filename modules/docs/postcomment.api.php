@@ -9,8 +9,8 @@
 	$id=checkVar("id","numeric");
 	$description=checkVar("comment","text");
 
-	require_once ("class/document.inc.php");
-	require_once ("class/folder.inc.php");
+	require_once (CORE_ROOT."/class/document.inc.php");
+	require_once (CORE_ROOT."/class/folder.inc.php");
 
 // ----
 	$result=array();

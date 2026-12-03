@@ -222,21 +222,21 @@ $tabTmpl=Array
 );
 
 
-	require_once ("class/user.inc.php");
+	require_once (CORE_ROOT."/class/user.inc.php");
 	$obj=new user_core(0,$sql);
 	$obj->genSqlTab($tabTmpl);
 	$obj=new groupe_core(0,$sql);
 	$obj->genSqlTab($tabTmpl);
 
-	require_once ("class/amelioration.inc.php");
+	require_once (CORE_ROOT."/class/amelioration.inc.php");
 	$obj=new amelioration_core(0,$sql);
 	$obj->genSqlTab($tabTmpl);
 
-	require_once ("class/document.inc.php");
+	require_once (CORE_ROOT."/class/document.inc.php");
 	$obj=new document_lus_core(0,$sql);
 	$obj->genSqlTab($tabTmpl);
 
-	require_once ("class/folder.inc.php");
+	require_once (CORE_ROOT."/class/folder.inc.php");
 	$obj=new folder_core(0,$sql);
 	$obj->genSqlTab($tabTmpl);
 	$obj=new paper_core(0,$sql);
@@ -250,13 +250,13 @@ $tabTmpl=Array
 	$obj=new comment_core(0,$sql);
 	$obj->genSqlTab($tabTmpl);
 
-	require_once ("class/tags.inc.php");
+	require_once (CORE_ROOT."/class/tags.inc.php");
 	$obj=new tags_core(0,$sql);
 	$obj->genSqlTab($tabTmpl);
 	$obj=new tags_conf_core(0,$sql);
 	$obj->genSqlTab($tabTmpl);
 
-	require_once ("class/echeance.inc.php");
+	require_once (CORE_ROOT."/class/echeance.inc.php");
 	$obj=new echeance_core(0,$sql);
 	$obj->genSqlTab($tabTmpl);
 	$obj=new echeancetype_core(0,$sql);

@@ -15,8 +15,8 @@
 	$group_read=checkVar("group_read","varchar",3);
 	$group_write=checkVar("group_write","varchar",3);
 
-	require_once ("class/folder.inc.php");
-	require_once ("class/document.inc.php");
+	require_once (CORE_ROOT."/class/folder.inc.php");
+	require_once (CORE_ROOT."/class/document.inc.php");
 
 // ----
 	$result=array();

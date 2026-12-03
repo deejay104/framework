@@ -19,6 +19,7 @@
 */
 ?>
 <?php
+	define("CORE_ROOT", __DIR__);
 	ini_set('default_charset', 'UTF-8');
 
 	if (!isset($MyOpt))
@@ -41,8 +42,9 @@
 	
 	$tabLang=array();
 
+
 // ---- Charge les bibliothèques
-	require ("lib/fonctions.inc.php");
+	require (CORE_ROOT."/lib/fonctions.inc.php");
 
 
 // ---- Ouverture de la session
@@ -72,11 +74,11 @@
 
 
 // ---- Charge les objets
-	require ("class/xtpl.inc.php");
-	require ("class/objet.inc.php");
-	require ("class/user.inc.php");
-	require ("class/mysql.inc.php");
-	require ("class/document.inc.php");
+	require (CORE_ROOT."/class/xtpl.inc.php");
+	require (CORE_ROOT."/class/objet.inc.php");
+	require (CORE_ROOT."/class/user.inc.php");
+	require (CORE_ROOT."/class/mysql.inc.php");
+	require (CORE_ROOT."/class/document.inc.php");
 
 
 // ---- Se connecte à la base MySQL
@@ -246,19 +248,12 @@
 	$gl_mode="html";
 	$uid=$gl_uid;
 
-	if (!isset($appfolder))
-	{
-		$appfolder="..";
-	}
-
-  
-
 
 // ---- Charge les variables et fonctions
 	$module="static/modules";
 
 // ---- Charge le numéro de version
-	require ("version.php");
+	require (CORE_ROOT."/version.php");
 
 
 // ---- Fonction des informations de l'utilisateur
@@ -318,7 +313,7 @@
 	$tmpl_prg->assign("corefolder", $MyOpt["host"]."/".$corefolder);
 	$tmpl_prg->assign("gl_uid", $gl_uid);
 
-	if (file_exists($appfolder."/custom/".$MyOpt["site_logo"]))
+	if (file_exists(APP_ROOT."/custom/".$MyOpt["site_logo"]))
 	{
 		$tmpl_prg->assign("site_logo", "/custom/".$MyOpt["site_logo"]);
 	}
@@ -347,8 +342,8 @@
 // ---- Affichages du menu
 	$tabMenu=array();
 	$tabMenuPhone=array();
-	require("modules/default/menu.inc.php");
-	if (file_exists($appfolder."/modules/default/menu.inc.php"))
+	require(CORE_ROOT."/modules/default/menu.inc.php");
+	if (file_exists(APP_ROOT."/modules/default/menu.inc.php"))
 	{
 		if (MyRep("lang.".$lang.".php","default")!="")
 		{
@@ -359,7 +354,7 @@
 			require (MyRep("lang.".$MyOpt["DefaultLanguage"].".php","default"));
 		}
 		
-		require($appfolder."/modules/default/menu.inc.php");
+		require(APP_ROOT."/modules/default/menu.inc.php");
 	}
 
 	if ($MyOpt["module"]["ameliorations"]=="on")
@@ -388,9 +383,9 @@
 		),
 	);
 
-	if (file_exists($appfolder."/modules/admin/mainmenu.inc.php"))
+	if (file_exists(APP_ROOT."/modules/admin/mainmenu.inc.php"))
 	{
-		require($appfolder."/modules/admin/mainmenu.inc.php");
+		require(APP_ROOT."/modules/admin/mainmenu.inc.php");
 	}
 
 	$tabMenu["logout"]["icone"]="mdi-logout";

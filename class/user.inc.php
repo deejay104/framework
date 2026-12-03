@@ -244,9 +244,9 @@ class user_core extends objet_core
 		}
 	}
 
-	function aff($key,$typeaff="html",$formname="form_data",&$render="",$formid="")
+	function aff($key,$typeaff="html",$formname="form_data",&$render="",$formid="",$link=true)
 	{
-		$ret=parent::aff($key,$typeaff,$formname,$render,$formid);
+		$ret=parent::aff($key,$typeaff,$formname,$render,$formid,$link);
 
 		$sql=$this->sql;
 		if ($render=="form")
@@ -380,7 +380,7 @@ class user_core extends objet_core
 				}
 
 			}
-			else if (($key=="fullname") && ($render!="read"))
+			else if (($key=="fullname") && ($render!="read") && ($link))
 			{
 				if ($this->actif!="oui")
 				{

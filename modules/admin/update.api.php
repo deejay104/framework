@@ -26,11 +26,11 @@ function AjoutLog($txt)
     $ret["error"]=array();
 
     //$ret["data"]["db"][]=AjoutLog($tabLang["lang_checkdb"]);
-    require ("modules/admin/conf/structure.tmpl.php");
+    require (CORE_ROOT."/modules/admin/conf/structure.tmpl.php");
 
-    if (file_exists("../modules/admin/conf/structure.tmpl.php"))
+    if (file_exists(APP_ROOT."/modules/admin/conf/structure.tmpl.php"))
     {
-        require("../modules/admin/conf/structure.tmpl.php");
+        require(APP_ROOT."/modules/admin/conf/structure.tmpl.php");
 
         foreach($tabCustom as $tab=>$fields)
         {
@@ -282,10 +282,10 @@ function AjoutLog($txt)
     }
 
 // ---- Vérification des variables
-    require ("modules/$mod/conf/variables.tmpl.php");
-    if (file_exists("../modules/admin/conf/variables.tmpl.php"))
+    require (CORE_ROOT."/modules/$mod/conf/variables.tmpl.php");
+    if (file_exists(APP_ROOT."/modules/admin/conf/variables.tmpl.php"))
     {
-            require("../modules/admin/conf/variables.tmpl.php");
+            require(APP_ROOT."/modules/admin/conf/variables.tmpl.php");
     }
 
     //$ret["data"][]=AjoutLog($tabLang["lang_checkvar"]);
@@ -398,7 +398,7 @@ function AjoutLog($txt)
             $tabPatch[$sql->data["value"]]=$sql->data["dte_creat"];
     }
 
-    $dir = $appfolder."/modules/admin/patch";
+    $dir = APP_ROOT."/modules/admin/patch";
     $tdir = array_diff(scandir($dir), array('..', '.'));
 
     foreach ($tdir as $ii=>$d)
@@ -425,8 +425,8 @@ function AjoutLog($txt)
 
 
 // ---- Mise à jour de la base
-    require("version.php");
-    require($appfolder."/version.php");
+    require(CORE_ROOT."/version.php");
+    require(APP_ROOT."/version.php");
     $query="SELECT id FROM ".$MyOpt["tbl"]."_config WHERE param='version'";
     $res=$sql->QueryRow($query);
     $id=$res["id"];

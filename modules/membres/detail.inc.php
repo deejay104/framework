@@ -22,8 +22,8 @@
 	if ( (!GetDroit("AccesMembre")) && (!GetMyId($id)) )
 	  { FatalError("Accès non autorisé (AccesMembre)"); }
 
-	require_once ("class/document.inc.php");
-	require_once ("class/echeance.inc.php");
+	require_once (CORE_ROOT."/class/document.inc.php");
+	require_once (CORE_ROOT."/class/echeance.inc.php");
 
 // ---- Charge le template
 	$tmpl_x->assign("path_module",$MyOpt["host"]."/".$corefolder."/".$module."/".$mod);
@@ -210,7 +210,7 @@
 
 // ---- Affiche le menu
 	$aff_menu="";
-	require_once("modules/".$mod."/menu.inc.php");
+	require_once(CORE_ROOT."/modules/".$mod."/menu.inc.php");
 	$tmpl_x->assign("aff_menu",$aff_menu);
 
 
@@ -383,11 +383,11 @@
 
 // ---- Données spécifiques
 
-	if (file_exists($appfolder."/modules/membres/custom.inc.php"))
+	if (file_exists(APP_ROOT."/modules/membres/custom.inc.php"))
 	{
 		$left="";
 		$right="";
-		require($appfolder."/modules/membres/custom.inc.php");
+		require(APP_ROOT."/modules/membres/custom.inc.php");
 		
 		if ($left!="")
 		{

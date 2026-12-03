@@ -1,5 +1,5 @@
 <?php
-	require_once("class/echeance.inc.php");
+	require_once(CORE_ROOT."/class/echeance.inc.php");
 
 // ---- Vérifie le droit d'accès
 	if (!GetDroit("AccesConfigEcheances")) { FatalError($tabLang["lang_accessdenied"]." (AccesConfigEcheances)"); }
@@ -11,7 +11,7 @@
 	
 // ---- Affiche le menu
 	$aff_menu="";
-	require_once("modules/".$mod."/menu.inc.php");
+	require_once(CORE_ROOT."/modules/".$mod."/menu.inc.php");
 	$tmpl_x->assign("aff_menu",$aff_menu);
 
 // ---- Sauvegarde

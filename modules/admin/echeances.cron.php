@@ -7,7 +7,7 @@
 	if ($gl_mode!="batch")
 	  { FatalError("Acces refuse","Ne peut etre execute qu'en arriere plan"); }
 
-  	require_once ("class/echeance.inc.php");
+  	require_once (CORE_ROOT."/class/echeance.inc.php");
 
 // ---- Mail du président
 

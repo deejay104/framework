@@ -8,8 +8,8 @@
 	  { header("HTTP/1.0 401 Unauthorized"); exit; }
 
 // ---- List all papers from a folder
-	require_once ("class/folder.inc.php");
-	require_once ("class/document.inc.php");
+	require_once (CORE_ROOT."/class/folder.inc.php");
+	require_once (CORE_ROOT."/class/document.inc.php");
 
 	$id=checkVar("id","numeric");
 	$idtag=checkVar("idtag","numeric");

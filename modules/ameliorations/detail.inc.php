@@ -20,7 +20,7 @@
 ?>
 
 <?php
-	require_once ("class/amelioration.inc.php");
+	require_once (CORE_ROOT."/class/amelioration.inc.php");
 	if (!GetDroit("AccesAmelioration")) { FatalError("Accès non autorisé (AccesAmelioration)"); }
 
 // ---- Vérifie les variables
@@ -79,7 +79,7 @@
 
 // ---- Affiche le menu
 	$aff_menu="";
-	require("modules/".$mod."/menu.inc.php");
+	require(CORE_ROOT."/modules/".$mod."/menu.inc.php");
 	$tmpl_x->assign("aff_menu",$aff_menu);
 
 

@@ -12,7 +12,7 @@
 	$type=checkVar("type","varchar");
 	$fav=checkVar("fav","numeric",0);
 
-	require_once ("class/document.inc.php");
+	require_once (CORE_ROOT."/class/document.inc.php");
 
 // ----
 	$result=array();

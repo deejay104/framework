@@ -4,7 +4,7 @@
 	if ((!isset($token)) || ($token==""))
 	  { header("HTTP/1.0 401 Unauthorized"); exit; }
 
-	require_once ("class/document.inc.php");
+	require_once (CORE_ROOT."/class/document.inc.php");
 
 // ---- List all papers from a folder
 

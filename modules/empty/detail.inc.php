@@ -20,7 +20,7 @@
 ?>
 
 <?
-	require_once ($appfolder."/class/project.inc.php");
+	require_once (APP_ROOT."/class/project.inc.php");
 	if (!GetDroit("AccesProjet")) { FatalError("Accès non autorisé (AccesProjet)"); }
 
 // ---- Charge le template
@@ -40,7 +40,7 @@
 		  	{
 		  		$msg_erreur.=$prj->Valid($k,$v);
 		  	}
-			$msg_confirmation.="Vos donn�es ont �t� enregistr�es.<BR>";
+			$msg_confirmation.="Vos données ont été enregistrées.<BR>";
 		}
 
 		$prj->Save();
@@ -68,7 +68,7 @@
 	$aff_menu="";
 	if (file_exists("modules/".$mod."/menu.inc.php"))
 	{
-		require("modules/".$mod."/menu.inc.php");
+		require(CORE_ROOT."/modules/".$mod."/menu.inc.php");
 	}
 	$tmpl_x->assign("aff_menu",$aff_menu);
 	$tmpl_x->assign("form_id",$id);
