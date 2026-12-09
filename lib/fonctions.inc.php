@@ -519,13 +519,29 @@ function clearRefreshCookie(): void {
 // Charge un template
 function LoadTemplate($tmpl,$mymod="",$custom=true)
 { global $tabLang;
-	$t=MyRep($tmpl.".htm",$mymod,$custom);
-	if (!file_exists($t))
+	$t=MyRep($tmpl.".html",$mymod,$custom);
+	$v=1;
+	if (file_exists($t))
 	{
-		$t=MyRep("empty.htm","default");
+		$v=2;
+	}
+	else
+	{
+		$t=MyRep($tmpl.".htm",$mymod,$custom);
+		if (!file_exists($t))
+		{
+			$t=MyRep("empty.htm","default");
+		}
 	}
 
+
 	$tmpl = new XTemplate ($t);
+
+	if ($v==2)
+	{
+		$tmpl->tag_start_delim="{%";
+		$tmpl->tag_end_delim="%}";	
+	}
 
 	foreach ($tabLang as $key=>$val)
 	{

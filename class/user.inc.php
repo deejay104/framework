@@ -709,7 +709,7 @@ class user_core extends objet_core
 // *********************************************************************************************************
 
 
-function ListActiveUsers($sql,$order="",$tabtype=array(),$virtuel="non",$typeall="")
+function ListActiveUsers($sql,$order="",$tabtype=array(),$type="",$typeall="")
 {
 	global $MyOpt;
  
@@ -747,14 +747,30 @@ function ListActiveUsers($sql,$order="",$tabtype=array(),$virtuel="non",$typeall
 	{
 		$query.="OR actif='non' ";
 	}
-	if ($typeall=="all")
+	if (($type=="all") || ($typeall=="all"))
 	{
 		$query.="OR 1=1";
 	}
 
 	$query.=") ";
-	$query.=(($virtuel!="") ? " AND virtuel='$virtuel'" : "");
-	
+
+	if ($type=="virtuel")
+	{
+		$query.=" AND virtuel='oui'";
+	}
+	else if ($type=="all")
+	{
+		// Virtuel et non virtuel
+	}
+	else if ($type=="both")
+	{
+		// Virtuel et non virtuel
+	}
+	else
+	{
+		$query.=" AND virtuel='non'";
+	}
+
 	if ($order!="")
 	{
 		$query.=" ORDER BY ".$order;

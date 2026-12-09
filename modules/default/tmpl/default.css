@@ -570,7 +570,7 @@ a:focus, .btn:focus {
 .btn-lg { padding: 0.55rem 1.2rem;  font-size: 0.95rem; }
 
 /* Primary */
-.btn-primary {
+.btn-primary, .btn-primary:disabled, .btn-primary.disabled {
   background:   var(--p67-primary);
   border-color: var(--p67-primary);
   color:        #fff;
@@ -582,7 +582,7 @@ a:focus, .btn:focus {
 }
 
 /* Outline primary */
-.btn-outline-primary {
+.btn-outline-primary, .btn-outline-primary:disabled, .btn-outline-primary.disabled {
   color:        var(--p67-primary);
   border-color: var(--p67-primary-border);
   background:   var(--p67-primary-light);
@@ -665,11 +665,12 @@ a:focus, .btn:focus {
 }
 
 /* Light */
-.btn-light {
+.btn-light, .btn-light:disabled, .btn-light.disabled {
   color: #212529;
   background-color: #ffffff;
   border-color: #ddd;
 }
+
 
 /* Bouton enregistrer */
 #enregistrer {

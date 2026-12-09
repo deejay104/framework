@@ -7,6 +7,12 @@
 		mytitle="";
 		icon="success";
 	}
+	else if (level=="success")
+	{
+		color='#f96868';
+		mytitle="";
+		icon="success";
+	}
 	else if (level=="warning")
 	{
 		color='#57c7d4';

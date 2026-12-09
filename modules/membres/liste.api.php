@@ -47,8 +47,9 @@
 		if ($okcrit)
 		{
 			$result["data"][$k]["id"]=$usr->id;
-			$result["data"][$k]["name"]=$usr->fullname;
-//			$result["data"][$k]["phone"]=$usr->AffTel();
+			$result["data"][$k]["fullname"]=$usr->fullname;
+			$result["data"][$k]["surname"]=$usr->val("prenom");
+			$result["data"][$k]["name"]=$usr->val("nom");
 			$result["data"][$k]["mail"]=$usr->val("mail");
 
 			$lstdoc=ListDocument($sql,$id,"avatar");

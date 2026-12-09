@@ -24,17 +24,17 @@
 	require_once (CORE_ROOT."/class/document.inc.php");
 
 // ---- Valide les variables
-	$aff=checkVar("aff","varchar");
+	$type=checkVar("type","varchar");
 
 // ---- Menu
-	addPageMenu($corefolder,$mod,$tabLang["lang_list"],geturl("membres","","fonc=&aff=".$aff),"mdi-keyboard-backspace",($fonc!="trombi") ? true : false);
-	addPageMenu($corefolder,$mod,$tabLang["lang_pictures"],geturl("membres","","fonc=trombi&aff=".$aff),"mdi-account-circle",($fonc=="trombi") ? true : false);
+	addPageMenu($corefolder,$mod,$tabLang["lang_list"],geturl("membres","","fonc=&type=".$type),"mdi-keyboard-backspace",($fonc!="trombi") ? true : false);
+	addPageMenu($corefolder,$mod,$tabLang["lang_pictures"],geturl("membres","","fonc=trombi&type=".$type),"mdi-account-circle",($fonc=="trombi") ? true : false);
 	addPageMenu($corefolder,$mod,$tabLang["lang_emargement"],geturl("membres","list",""),"mdi-format-list-bulleted",false);
 
 	if (GetDroit("AccesMembresVirtuel"))
 	{
-		addPageMenu($corefolder,$mod,$tabLang["lang_normal"],geturl("membres","","fonc=".$fonc."&aff="),"",($aff!="virtuel") ? true : false);
-		addPageMenu($corefolder,$mod,$tabLang["lang_virtuals"],geturl("membres","","fonc=".$fonc."&aff=virtuel"),"",($aff=="virtuel") ? true : false);
+		addPageMenu($corefolder,$mod,$tabLang["lang_normal"],geturl("membres","","fonc=".$fonc."&type="),"",($type!="virtuel") ? true : false);
+		addPageMenu($corefolder,$mod,$tabLang["lang_virtuals"],geturl("membres","","fonc=".$fonc."&type=virtuel"),"",($type=="virtuel") ? true : false);
 	}
 
 	if (GetDroit("CreeUser"))
@@ -74,14 +74,10 @@
 	}
 // ---- Liste les membres
 	else
-	  {
-		if (!isset($aff))
-		{ $aff=""; }
-	  
-
+	{
 		if ($theme!="phone")
 		{
-			$lstusr=ListActiveUsers($sql,"std","",($aff=="virtuel") ? "oui" : "non");
+			$lstusr=ListActiveUsers($sql,"std","",$type);
 			$tabTitre=array();
 			$tabTitre["prenom"]["aff"]=$tabLang["lang_firstname"];
 			$tabTitre["prenom"]["width"]=($theme!="phone") ? 150 : 120;

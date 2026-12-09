@@ -99,7 +99,7 @@ $(document).ready(function() {
 
 	var fonc="{fonc}";
 
-	$.get('/api/v1/membres/lstmembre?aff={aff}&fonc={fonc}').done(function(data)
+	$.get('/api/v1/membres/liste?type={aff}&fonc={fonc}').done(function(data)
 	{
 		$("#lstusers").html("");
 
@@ -112,16 +112,16 @@ $(document).ready(function() {
 				$("#lstusers").addClass("trombi");
 
 				var m = data.data[key];
-				var prenom = m.name.split(' ')[0];
+				var prenom = m.fullname.split(' ')[0];
 
-				txt = "<a href='/membres/detail?id=" + m.id + "' class='trombi-card' data-name='" + m.name.toLowerCase() + "'>";
+				txt = "<a href='/membres/detail?id=" + m.id + "' class='trombi-card' data-name='" + m.fullname.toLowerCase() + "'>";
 
 				if (m.avatar) {
-					txt += "<img src='/" + m.avatar + "' alt='" + m.name + "'>";
+					txt += "<img src='/" + m.avatar + "' alt='" + m.fullname + "'>";
 				} else {
-					var initials = m.name.trim().split(/\s+/).map(function(w){ return w.charAt(0).toUpperCase(); }).slice(0,2).join('');
+					var initials = m.fullname.trim().split(/\s+/).map(function(w){ return w.charAt(0).toUpperCase(); }).slice(0,2).join('');
 					var colors = ['#4a6fa5','#2e7d32','#c0392b','#7b1fa2','#e67e22','#0288d1','#00796b','#c62828'];
-					var bg = colors[m.name.charCodeAt(0) % colors.length];
+					var bg = colors[m.fullname.charCodeAt(0) % colors.length];
 					txt += "<div class='trombi-initials' style='background:" + bg + ";'>" + initials + "</div>";
 				}
 
@@ -130,14 +130,14 @@ $(document).ready(function() {
 			}
 			else
 			{
-				var aff_avatar=getAvatar(data.data[key].avatar,data.data[key].name);
+				var aff_avatar=getAvatar(data.data[key].avatar,data.data[key].fullname);
 				var phoneHtml = (data.data[key].phone && data.data[key].phone !== '-') ? '<div class="feed-meta"><i class="mdi mdi-phone-outline"></i> ' + data.data[key].phone + '</div>' : '';
 				var mailHtml = data.data[key].mail ? '<div class="feed-meta"><i class="mdi mdi-email-outline"></i> ' + data.data[key].mail + '</div>' : '';
 				var badge = (data.data[key].virtuel == 'oui') ? '<span class="badge badge-secondary" style="font-size:0.65rem; margin-left:6px;">Virtuel</span>' : '';
 
 				txt+='<div class="feed-avatar feed-img-large"><a href="/membres/detail?id='+data.data[key].id+'">'+aff_avatar+'</a></div>';
 				txt+='<div class="feed-body">';
-				txt+='<div class="feed-title"><span><a href="/membres/detail?id='+data.data[key].id+'">'+data.data[key].name+'</a></span>' + badge + '</div>';
+				txt+='<div class="feed-title"><span><a href="/membres/detail?id='+data.data[key].id+'">'+data.data[key].fullname+'</a></span>' + badge + '</div>';
 				txt+= phoneHtml + mailHtml;
 
 				txt+='</div>';

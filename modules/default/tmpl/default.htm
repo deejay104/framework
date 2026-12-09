@@ -232,7 +232,7 @@ showToast("","{msg_infos}","{msg_type}");
 						$("#searchresult").css("display","block");
 					}
 				});
-				$.get('/api/v1/membres/lstmembre/get?id=0&crit='+crit+'&limit=5').done(function(data)
+				$.get('/api/v1/membres/liste/get?id=0&crit='+crit+'&limit=5').done(function(data)
 				{
 					console.log(data);
 					i=0
