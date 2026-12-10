@@ -129,7 +129,7 @@ $(document).ready(function() {
 		$("#form_update").removeClass("danger-bg");
 		$("#form_update").html("Mise à jour en cours");
 
-		$.get('{path_root}/api.php?mod=admin&rub=update')
+		$.get('/api/v1/admin/update')
 			.done(function(response)
 			{
 				console.log(response);
@@ -186,7 +186,7 @@ $(document).ready(function() {
 		$("#form_reindex").removeClass("danger-bg");
 		$("#form_reindex").html("Re-Index en cours");
 
-		$.get('{path_root}/api.php?mod=admin&rub=reindex')
+		$.get('/api/v1/admin/reindex')
 			.done(function(response)
 			{
 				console.log(response);
