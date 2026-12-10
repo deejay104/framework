@@ -3,6 +3,12 @@
     if ((!isset($token)) || ($token==""))
         { header("HTTP/1.0 401 Unauthorized"); exit; }
 
+// ---- Droit d'export
+    if (!GetDroit("AccesConfigBase"))
+    {
+        header("HTTP/1.0 401 Unauthorized"); exit;		
+    }
+
 // ----
     $ret=array();
     $ret["status"]=200;
@@ -15,7 +21,6 @@
 
 function AjoutLog($txt)
 {
-//        return htmlentities($txt,ENT_HTML5,"UTF-8")."<br />";
     return $txt;
 }
 
@@ -361,7 +366,7 @@ function AjoutLog($txt)
             $tabPatch[$sql->data["value"]]=$sql->data["dte_creat"];
     }
 
-    $dir = "modules/admin/patch";
+    $dir = CORE_ROOT."/modules/admin/patch";
     $tdir = array_diff(scandir($dir), array('..', '.'));
 
     foreach ($tdir as $ii=>$d)
@@ -444,4 +449,3 @@ function AjoutLog($txt)
 
 // ---- Renvoie le log
     echo json_encode($ret);
-?>

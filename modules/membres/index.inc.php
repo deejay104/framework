@@ -33,7 +33,7 @@
 
 	if (GetDroit("AccesMembresVirtuel"))
 	{
-		addPageMenu($corefolder,$mod,$tabLang["lang_normal"],geturl("membres","","fonc=".$fonc."&type="),"",($type!="virtuel") ? true : false);
+		addPageMenu($corefolder,$mod,$tabLang["lang_normal"],geturl("membres","","fonc=".$fonc."&type=regular"),"",($type!="virtuel") ? true : false);
 		addPageMenu($corefolder,$mod,$tabLang["lang_virtuals"],geturl("membres","","fonc=".$fonc."&type=virtuel"),"",($type=="virtuel") ? true : false);
 	}
 
@@ -42,15 +42,12 @@
 		addPageMenu($corefolder,$mod,$tabLang["lang_add"],geturl("membres","detail","id=0"),"icn32_ajouter.png");
 	}
 
-	$tmpl_x->assign("aff",$aff);
-	$tmpl_x->assign("fonc",$fonc);
-
 // ---- Trombino
 	if ($fonc=="trombi")
 	{
 		if ($theme!="phone")
 		{
-			$lstusr=ListActiveUsers($sql,"nom","");
+			$lstusr=ListActiveUsers($sql,"nom");
 			foreach($lstusr as $i=>$id)
 			{
 				$usr = new user_core($id,$sql,false);
@@ -77,7 +74,7 @@
 	{
 		if ($theme!="phone")
 		{
-			$lstusr=ListActiveUsers($sql,"std","",$type);
+			$lstusr=ListActiveUsers($sql,"std",array(),$type);
 			$tabTitre=array();
 			$tabTitre["prenom"]["aff"]=$tabLang["lang_firstname"];
 			$tabTitre["prenom"]["width"]=($theme!="phone") ? 150 : 120;

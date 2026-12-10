@@ -427,7 +427,7 @@
 				$tmpl_prg->assign("menu_url", $d["url"]);
 				$tmpl_prg->assign("menu_collapse", "");
 			}
-// $tmpl_prg->assign("menu_url", $d["url"]);
+
 			$tmpl_prg->parse("main.menu_lst");
 		}
 	}
@@ -530,8 +530,6 @@
 		$tmpl_prg->assign("style_url", $MyOpt["host"]."/".GenereStyle("default"));
 	}
 
-	$tmpl_prg->assign("icone", $icone);
-	$tmpl_prg->assign("infos", $infos);
 	$tmpl_prg->assign("corps", $corps);
 
 	if ($gl_myprint_txt!="")

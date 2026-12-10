@@ -722,17 +722,18 @@ function ListActiveUsers($sql,$order="",$tabtype=array(),$type="",$typeall="")
 
 	$query ="SELECT id ";
 
+	// $tabtype restreind l'affichage aux membres qui possède l'un des roles de la liste
 	if ((is_array($tabtype)) && (count($tabtype)>0))
 	{
-		$type="";
+		$lsttype="";
 		$s="";
 		foreach($tabtype as $i=>$t)
 		{
-			$type.=$s."'".$t."'";
+			$lsttype.=$s."'".$t."'";
 			$s=",";
 		}
 		
-		$query.=", (SELECT COUNT(*) FROM ".$MyOpt["tbl"]."_droits AS droits LEFT JOIN ".$MyOpt["tbl"]."_roles AS roles ON droits.groupe=roles.groupe OR roles.groupe='ALL' WHERE roles.role IN (".$type.") AND droits.uid=usr.id) AS nb ";
+		$query.=", (SELECT COUNT(*) FROM ".$MyOpt["tbl"]."_droits AS droits LEFT JOIN ".$MyOpt["tbl"]."_roles AS roles ON droits.groupe=roles.groupe OR roles.groupe='ALL' WHERE roles.role IN (".$lsttype.") AND droits.uid=usr.id) AS nb ";
 	}
 
 	$query.="FROM ".$MyOpt["tbl"]."_utilisateurs AS usr ";
@@ -751,7 +752,6 @@ function ListActiveUsers($sql,$order="",$tabtype=array(),$type="",$typeall="")
 	{
 		$query.="OR 1=1";
 	}
-
 	$query.=") ";
 
 	if ($type=="virtuel")
@@ -760,7 +760,7 @@ function ListActiveUsers($sql,$order="",$tabtype=array(),$type="",$typeall="")
 	}
 	else if ($type=="all")
 	{
-		// Virtuel et non virtuel
+		// Toutes la liste
 	}
 	else if ($type=="both")
 	{

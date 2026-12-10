@@ -177,7 +177,7 @@ class amelioration_core extends objet_core
 		{
 			parent::save();
 
-			$lst=ListActiveUsers($this->sql,"",array("NotifAmelioration"),"non");
+			$lst=ListActiveUsers($this->sql,"",array("NotifAmelioration"),"");
 
 			foreach($lst as $i=>$id)
 			{
@@ -282,7 +282,7 @@ class amelioration_core extends objet_core
 				MyMail($MyOpt["from_email"],$this->data["mail_dist"],array(),"[Amélioration] ".$this->data["titre"],$txt."<br><br><a href='".$MyOpt["host"]."/index.php?mod=ameliorations&rub=detail&id=".$this->id."'>-Détail-</a>");
 			}
 
-			$lst=ListActiveUsers($this->sql,"",array("NotifAmelioration"),"non");
+			$lst=ListActiveUsers($this->sql,"",array("NotifAmelioration"),"");
 
 			foreach($lst as $i=>$id)
 			{

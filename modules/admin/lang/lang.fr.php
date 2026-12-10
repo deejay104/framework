@@ -27,6 +27,7 @@ $tabLang["lang_addautoinc"]="Ajout auto_increment";
 $tabLang["lang_errorcreateindex"]="Erreur création Index";
 $tabLang["lang_createindex"]="Création Index";
 $tabLang["lang_patchcore"]="Application des patchs framework";
+$tabLang["lang_patchapp"]="Application des patchs applis";
 $tabLang["lang_patch"]="Application des patchs";
 $tabLang["lang_errorpatch"]="Erreur lors de l'application du patch";
 

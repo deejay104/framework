@@ -30,6 +30,7 @@ $tabLang["lang_addautoinc"]="Add auto_increment";
 $tabLang["lang_errorcreateindex"]="Index creation failed";
 $tabLang["lang_createindex"]="Create Index";
 $tabLang["lang_patchcore"]="Apply core patches";
+$tabLang["lang_patchapp"]="Apply app patches"
 $tabLang["lang_patch"]="Apply patches";
 $tabLang["lang_errorpatch"]="Patch failed";
 

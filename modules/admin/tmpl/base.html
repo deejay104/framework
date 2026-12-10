@@ -1,9 +1,7 @@
 <!-- BEGIN: icone -->
-	<img src="{path_module}/img/icn48_titre.png" alt="" border=0 />
 <!-- END: icone -->
 
 <!-- BEGIN: infos -->
-{aff_menu}
 <!-- END: infos -->
 
 
@@ -24,42 +22,49 @@
 <div class="row">
 	<div class="card">
 		<div class="card-body">
-			<div class="form-inline"><button id="update" class="btn btn-light col-md-3">{lang_update}</button><div id="form_update" class="ml-2 p-2"></div></div>
+			<div class="form-inline"><button id="update" class="btn btn-light col-md-3">{%lang_update%}</button><div id="form_update" class="ml-2 p-2"></div></div>
 		</div>
 	</div>
 </div>
 <div class="row">
 	<div class="card">
 		<div class="card-body">
-			<div class="form-inline"><button id="reindex" class="btn btn-light col-md-3">{lang_reindex}</button><div id="form_reindex" class="ml-2 p-2"></div></div>
+			<div class="form-inline"><button id="reindex" class="btn btn-light col-md-3">{%lang_reindex%}</button><div id="form_reindex" class="ml-2 p-2"></div></div>
 		</div>
 	</div>
 </div>
 <div class="row">
 	<div class="card">
 		<div class="card-body">
-			<div class="form-inline"><button id="reloademails" class="btn btn-light col-md-3">{lang_updateemailtmpl}</button><div id="form_reloademails" class="ml-2 p-2"></div></div>
+			<div class="form-inline"><button id="patch" class="btn btn-light col-md-3">{%lang_patch%}</button><div id="form_patch" class="ml-2 p-2"></div></div>
 		</div>
 	</div>
 </div>
 <div class="row">
 	<div class="card">
 		<div class="card-body">
-			<div class="form-inline"><button id="resetemails" class="btn btn-light col-md-3">{lang_resetemailtmpl}</button><div id="form_resetemails" class="ml-2 p-2"></div></div>
+			<div class="form-inline"><button id="reloademails" class="btn btn-light col-md-3">{%lang_updateemailtmpl%}</button><div id="form_reloademails" class="ml-2 p-2"></div></div>
 		</div>
 	</div>
 </div>
 <div class="row">
 	<div class="card">
 		<div class="card-body">
-			<div class="form-inline"><button id="exportconf" class="btn btn-light col-md-3">{lang_exportconfig}</button><div id="form_exportconf" class="ml-2 p-2"></div></div>
+			<div class="form-inline"><button id="resetemails" class="btn btn-light col-md-3">{%lang_resetemailtmpl%}</button><div id="form_resetemails" class="ml-2 p-2"></div></div>
 		</div>
 	</div>
 </div>
 <div class="row">
 	<div class="card">
 		<div class="card-body">
-			<div class="form-inline"><button id="importconf" class="btn btn-light col-md-3">{lang_importconfig}</button><div id="form_importconf" class="ml-2 p-2"></div></div>
+			<div class="form-inline"><button id="exportconf" class="btn btn-light col-md-3">{%lang_exportconfig%}</button><div id="form_exportconf" class="ml-2 p-2"></div></div>
+		</div>
+	</div>
+</div>
+<div class="row">
+	<div class="card">
+		<div class="card-body">
+			<div class="form-inline"><button id="importconf" class="btn btn-light col-md-3">{%lang_importconfig%}</button><div id="form_importconf" class="ml-2 p-2"></div></div>
 		</div>
 	</div>
 </div>
@@ -138,7 +143,7 @@ $(document).ready(function() {
 					$("#form_update").addClass("danger-bg");
 				}
 				//$("#form_update").html(response.data);
-				$("#form_update").html("<div>{lang_checkdb}</div>");
+				$("#form_update").html("<div>{%lang_checkdb%}</div>");
 				for (var k in response.data.db) {
 					var f = response.data.db[k];
 					$("#form_update").append("<div><i class='mdi mdi-check'></i> "+f+"</div>");
@@ -147,7 +152,7 @@ $(document).ready(function() {
 					var f = response.error.db[k];
 					$("#form_update").append("<div class='btn-outline-danger'><i class='mdi mdi-comment-alert-outline'></i> "+f+"</div>");
 				}
-				$("#form_update").append("<div>{lang_checkvar}</div>");
+				$("#form_update").append("<div>{%lang_checkvar%}</div>");
 				for (var k in response.data.variables) {
 					var f = response.data.variables[k];
 					$("#form_update").append("<div><i class='mdi mdi-check'></i> "+f+"</div>");
@@ -156,7 +161,7 @@ $(document).ready(function() {
 					var f = response.error.variables[k];
 					$("#form_update").append("<div class='btn-outline-danger'><i class='mdi mdi-comment-alert-outline'></i> "+f+"</div>");
 				}
-				$("#form_update").append("<div>{lang_patchcore}</div>");
+				$("#form_update").append("<div>{%lang_patchcore%}</div>");
 				for (var k in response.data.patch) {
 					var f = response.data.patch[k];
 					$("#form_update").append("<div><i class='mdi mdi-check'></i> "+f+"</div>");
@@ -195,7 +200,7 @@ $(document).ready(function() {
 					$("#form_reindex").addClass("danger-bg");
 				}
 				//$("#form_reindex").html(response.data);
-				$("#form_reindex").html("<div>{lang_checkdb}</div>");
+				$("#form_reindex").html("<div>{%lang_checkdb%}</div>");
 				for (var k in response.data.db) {
 					var f = response.data.db[k];
 					$("#form_reindex").append("<div><i class='mdi mdi-check'></i> "+f+"</div>");
@@ -212,17 +217,56 @@ $(document).ready(function() {
 			});
 	});
 
+
+	$("#patch").click(function (event) {
+		$("#form_patch").addClass("result-body");
+		$("#form_patch").removeClass("success-bg");
+		$("#form_patch").removeClass("danger-bg");
+		$("#form_patch").html("Mise à jour en cours");
+
+		$.get('/api/v1/admin/patch')
+			.done(function(response)
+			{
+				console.log(response);
+
+				if (response.status==200)
+				{
+					$("#form_patch").addClass("success-bg");
+				}
+				else
+				{
+					$("#form_patch").addClass("danger-bg");
+				}
+				$("#form_patch").append("<div>{%lang_patchcore%}</div>");
+				for (var k in response.data.patch) {
+					var f = response.data.patch[k];
+					$("#form_patch").append("<div><i class='mdi mdi-check'></i> "+f+"</div>");
+				}
+				$("#form_patch").append("<div>{%lang_patchapp%}</div>");
+				for (var k in response.error.patch) {
+					var f = response.error.patch[k];
+					$("#form_patch").append("<div class='btn-outline-danger'><i class='mdi mdi-comment-alert-outline'></i> "+f+"</div>");
+				}
+
+			})
+			.fail(function(response)
+			{
+				$("#form_patch").addClass("danger-bg");
+				$("#form_patch").html(response);
+			});
+	});
+
 	$("#reloademails").click(function (event) {
-		applyConf("form_reloademails",'{path_root}/api.php?mod=admin&rub=emails');
+		applyConf("form_reloademails",'/api/v1/admin/emails');
 	});
 	$("#resetemails").click(function (event) {
-		applyConf("form_resetemails",'{path_root}/api.php?mod=admin&rub=emails&fonc=init');
+		applyConf("form_resetemails",'/api/v1/admin/emails?fonc=init');
 	});
 
 	$("#exportconf").click(function (event) {
 		var link = document.createElement("a");
 		link.download = "config.json";
-		link.href = '{path_root}/api.php?mod=admin&rub=exportconf';
+		link.href = '/api/v1/admin/exportconf';
 		link.click();
 	});
 
@@ -292,7 +336,7 @@ $(document).ready(function() {
 			var formData = new FormData(form);
 
 			$.ajax({
-				url:'{path_root}/api.php?mod=admin&rub=importconf',
+				url:'/api/v1/admin/importconf',
 				type: 'POST',
 				data: formData,
 				dataType: 'JSON',
