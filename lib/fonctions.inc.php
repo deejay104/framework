@@ -1682,12 +1682,40 @@ function FatalError($txt,$msg="")
 	}
 	else
 	{
-		echo $txt."\"n";
-		echo $msg."\"n";
+		$ret=array(
+			"status"=>401,
+			"error"=>$txt,
+			"message"=>($msg!="") ? $msg : "Unauthorized",
+		);
+		echo json_encode($ret);
 	}
 	exit;			 
 }
-  
+
+function ApiUnauthorized($txt="Unauthorized access",$msg="Unauthorized")
+{ 
+	global $MyOpt;
+	header("HTTP/1.0 401 Unauthorized");
+	$ret=array(
+		"status"=>401,
+		"error"=>$txt,
+		"message"=>$msg,
+	);
+	echo json_encode($ret);
+	exit;			 
+}
+function ApiForbiden($txt="Forbidden access",$msg="Forbidden")
+{
+	global $MyOpt;
+	header("HTTP/1.0 403 Forbidden");
+	$ret=array(
+		"status"=>401,
+		"error"=>$txt,
+		"message"=>$msg,
+	);
+	echo json_encode($ret);
+	exit;			 
+}
 
 // Affiche une valeur au format xxx,yy
 function AffMontant($val)
