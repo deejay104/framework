@@ -112,27 +112,7 @@
 
 /* Pièces jointes en pills */
 .paper-attachments { display: flex; flex-wrap: wrap; gap: 5px; }
-.attach-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 2px 9px;
-  border: 1px solid var(--p67-border);
-  background: #f7f9fc;
-  color: var(--p67-text);
-  font-size: 0.75rem;
-  font-weight: 500;
-  text-decoration: none;
-  border-radius: 20px;
-  transition: background .15s, border-color .15s, color .15s;
-}
-.attach-pill:hover {
-  background: var(--p67-primary-light);
-  border-color: var(--p67-primary);
-  color: var(--p67-primary);
-  text-decoration: none;
-}
-.attach-pill .mdi { font-size: 0.85rem; }
+
 
 /* Boutons d'action (hover) */
 .paper-actions {
@@ -517,9 +497,11 @@ function generateLine(id,title,author,created,ldocs)
 	// Attachements en pills
 	var attachHtml = '';
 	for (var d in ldocs) {
-    attachHtml += '<a href="' + ldocs[d].url + '" target="_blank" class="attach-pill" onclick="event.stopPropagation();">' +
-      '<i class="mdi mdi-file-' + ldocs[d].icon + '" style="color:' + ldocs[d].color + ';"></i>' + ldocs[d].name + '</a>';
-	}
+      attachHtml += '<div class="attach-pill"><a href="' + ldocs[d].url + '" target="_blank" onclick="event.stopPropagation();">';
+      attachHtml += '<i class="mdi mdi-file-'+ldocs[d].icon+'" style="color:'+ldocs[d].color+';"></i> ' + ldocs[d].name + '</a></div>';
+
+
+  }
 
 	var authorHtml = author	? '<span><i class="mdi mdi-account-outline"></i>' + author + '</span>' : '';
 

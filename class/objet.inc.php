@@ -337,7 +337,7 @@ class objet_core
 				$placeholder="placeholder='".$defaultaff."'";
 			}
 
-			if (($type=="number") && ($txt=="0"))
+			if ((($type=="number") || ($type=="numeric")) && ($txt=="0"))
 			{
 				$txt="";
 				if ($placeholder=="")
@@ -751,6 +751,10 @@ class objet_core
 			}
 		}
 		else if ($this->type[$key]=="number")
+		{
+			$vv=getInt($v);
+		}		
+		else if ($this->type[$key]=="numeric")
 		{
 			$vv=getInt($v);
 		}		

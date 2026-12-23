@@ -153,44 +153,6 @@
 /* Pièces jointes en pills */
 .paper-attachments { display: flex; flex-wrap: wrap; gap: 5px; }
 
-
-
-.attach-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  border: 1px solid var(--p67-border);
-  background: #f7f9fc;
-  font-size: 0.75rem;
-  font-weight: 500;
-  
-  border-radius: 10px;
-  transition: background .15s, border-color .15s, color .15s;
-  height: 30px;
-  white-space: nowrap;
-  overflow: hidden;
-}
-.attach-pill:hover {
-  background: var(--p67-primary-light)!important;
-  border-color: var(--p67-primary)!important;
-}
-.attach-pill a:hover {
-  text-decoration: none;
-  color: var(--p67-primary);
-}
-.attach-pill a {
-  padding: 2px 9px;
-  text-decoration: none;
-  color: var(--p67-text);
-}
-
-/* Unread documents */
-.attach-pill.unread {
-  background-color: var(--p67-danger-soft);
-  border: 1px solid var(--p67-danger);
-}
-.attach-pill .mdi { font-size: 0.85rem; }
-
 /* Boutons d'action (hover) */
 .paper-actions {
   display: flex;

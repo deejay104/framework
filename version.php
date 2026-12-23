@@ -1,3 +1,3 @@
 <?php
-$core_version = "151";
+$core_version = "152";
 
