@@ -11,6 +11,8 @@
 .mdi { font: 1rem; }
 .mdi-list { font-size:20px; color:#888888; }
 .mdi-large { font-size:1.5rem; }
+.mdi-medium { font-size:1.5rem; }
+.mdi-compte { color: var(--p67-primary); margin-right: 4px; font-size: 0.95em; }
 
 /* ── 2. Variables de design (tokens) ─────────────────────────── */
 :root {

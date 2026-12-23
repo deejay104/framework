@@ -368,6 +368,11 @@ class user_core extends objet_core
 				}
 				$ret="<a href='".geturl("membres","detail","id=".$this->id)."'>".$ret."</a>";
 
+				if ( $this->val("virtuel")=="oui")
+				{
+					$ret="<i class='mdi mdi-eye-off-outline mdi-compte'></i> ".$ret;
+				}
+
 			}
 			else if (($key=="prenom") && ($render!="read"))
 			{
