@@ -227,7 +227,7 @@ function checkVar($var,$type,$len=256,$default="")
 		}
 		else if (isset($data["data"][$var]))
 		{
-			$v=$data[$var];
+			$v=$data["data"][$var];
 		}
 		else
 		{
@@ -237,6 +237,12 @@ function checkVar($var,$type,$len=256,$default="")
 	else
 	{
 		$v=$_REQUEST[$var];
+	}
+
+	// Un tableau reçu à la place d'une valeur simple (email[]=...) provoque une erreur PHP
+	if (($type!="array") && (is_array($v)))
+	{
+		$v=(is_array($default)) ? "" : $default;
 	}
 
 	if ($type=="numeric")
@@ -266,14 +272,20 @@ function checkVar($var,$type,$len=256,$default="")
 	else if ($type=="uuid")
 	{
 		// 655d2981-0b41-4da5-b31c-f7c2266ccf89
-		if (preg_match("/[a-z0-9]+-[a-z0-9]{4}-[a-z0-9]{4}-[a-z0-9]{4}-[a-z0-9]+/",$v))
+		// Le premier contrôle refuse tout autre caractère avant ou après l'uuid (apostrophe, espace...)
+		if ((preg_match("/^[A-Za-z0-9_-]+$/D",$v)) && (preg_match("/[a-z0-9]+-[a-z0-9]{4}-[a-z0-9]{4}-[a-z0-9]{4}-[a-z0-9]+/",$v)))
 		{
 			return substr($v,0,40);
 		}
 	}
 	else if ($type=="date")
 	{
-		if (preg_match("/[0-9]{4}-[0-9]{1,2}-[0-9]{1,2}/",$v))
+		// Uniquement les caractères d'une date, avec ou sans heure (2026-12-24T10:30:00+01:00)
+		if (!preg_match("/^[0-9TZ :.+\/-]+$/D",$v))
+		{
+			return "0000-00-00";
+		}
+		else if (preg_match("/[0-9]{4}-[0-9]{1,2}-[0-9]{1,2}/",$v))
 		{
 			return $v;
 		}
@@ -288,15 +300,11 @@ function checkVar($var,$type,$len=256,$default="")
 	}
 	else if ($type=="bool")
 	{
-		error_log($v);
-		if (($v=="true") || ($v))
-		{
-			return true;
-		}
-		else
+		if ((is_string($v)) && (strtolower(trim($v))=="false"))
 		{
 			return false;
 		}
+		return (bool)$v;
 	}
 	else if ($type=="array")
 	{
@@ -314,8 +322,6 @@ function checkVar($var,$type,$len=256,$default="")
 		return strip_tags($v);
 	}
 }
-  
-
 
 
 function GetDroit($droit)
@@ -723,12 +729,6 @@ function CheckSearch($tab,$search)
 	return false;
 }
 
-function apiError($code,$txt,$errorcode="error")
-{
-	header("HTTP/1.0 ".$code." ".$errorcode);
-	echo json_encode(array("status"=>$code,"error"=>$txt));
-	exit;	
-}
 
 
 // ---------------------------------------------------------------------
@@ -1682,40 +1682,54 @@ function FatalError($txt,$msg="")
 	}
 	else
 	{
-		$ret=array(
-			"status"=>401,
-			"error"=>$txt,
-			"message"=>($msg!="") ? $msg : "Unauthorized",
-		);
-		echo json_encode($ret);
+		ApiUnauthorized($txt,$msg);
 	}
 	exit;			 
 }
 
-function ApiUnauthorized($txt="Unauthorized access",$msg="Unauthorized")
-{ 
-	global $MyOpt;
-	header("HTTP/1.0 401 Unauthorized");
+// API Errors
+
+/*
+ApiError(500,"Server Error","","");
+
+ApiBadRequest("","");
+ApiUnauthorized("","");
+ApiForbiden("","");
+ApiInternalError("","");
+*/
+
+
+function ApiError($code=500,$errorcode="Server Error",$error="",$msg="")
+{
+	header("HTTP/1.0 ".$code." ".$errorcode);
+
 	$ret=array(
-		"status"=>401,
-		"error"=>$txt,
+		"status"=>$code,
+		"error"=>($error=="") ? $errorcode : $error,
 		"message"=>$msg,
 	);
 	echo json_encode($ret);
 	exit;			 
+}
+
+function ApiBadRequest($txt="Bad Request",$msg="")
+{
+	ApiError(400,"Bad Request",$txt,$msg);
+}
+function ApiUnauthorized($txt="Unauthorized access",$msg="Unauthorized")
+{ 
+	ApiError(401,"Unauthorized",$txt,$msg);
 }
 function ApiForbiden($txt="Forbidden access",$msg="Forbidden")
 {
-	global $MyOpt;
-	header("HTTP/1.0 403 Forbidden");
-	$ret=array(
-		"status"=>401,
-		"error"=>$txt,
-		"message"=>$msg,
-	);
-	echo json_encode($ret);
-	exit;			 
+	ApiError(403,"Forbidden",$txt,$msg);
 }
+
+function ApiInternalError($txt="Internal Server Error",$msg="")
+{ 
+	ApiError(500,"Internal Server Error",$txt,$msg);
+}
+
 
 // Affiche une valeur au format xxx,yy
 function AffMontant($val)
@@ -2341,4 +2355,3 @@ function initDatabase($sql)
 	
 }
 
-?>

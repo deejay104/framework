@@ -1,13 +1,11 @@
 <?php
 // ---- Refuse l'accès en direct
 	if ((!isset($token)) || ($token==""))
-	  { header("HTTP/1.0 401 Unauthorized"); exit; }
+    { ApiUnauthorized(); }
 
-// ---- Droit d'export
-	if (!GetDroit("AccesConfigExport"))
-	{
-		header("HTTP/1.0 401 Unauthorized"); exit;		
-	}
+// ---- Permissions d'accès
+    if (!GetDroit("AccesConfigExport")) 
+    { ApiForbiden("Forbidden access","AccesConfigExport");  }
 
   
 // ---- Génére le tableau des variables

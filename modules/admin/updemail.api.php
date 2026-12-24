@@ -1,7 +1,11 @@
 <?
 // ---- Refuse l'accès en direct
 	if ((!isset($token)) || ($token==""))
-	  { header("HTTP/1.0 401 Unauthorized"); exit; }
+    { ApiUnauthorized(); }
+
+// ---- Permissions d'accès
+    if (!GetDroit("AccesConfigEmails")) 
+    { ApiForbiden("Forbidden access","AccesConfigEmails");  }
 
 // ---- Vérifie les paramètres
 	$id=checkVar("id","numeric");
@@ -34,7 +38,7 @@
 		$td["corps"]=addslashes($_POST["corps"]);
 		$td["uid_maj"]=$gl_uid;
 		$td["dte_maj"]=now();
-		$sql->Edit("mailtmpl",$MyOpt["tbl"]."_mailtmpl",$id,$td);
+		$sql->EditPrep("mailtmpl",$MyOpt["tbl"]."_mailtmpl",$id,$td);
 
 		$ret["result"]="OK";
 	}

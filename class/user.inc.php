@@ -651,7 +651,7 @@ class user_core extends objet_core
 	{
 		$sql=$this->sql;
 		$this->data["creds"]=password_hash($pwd, PASSWORD_BCRYPT, array('cost' => 12));
-		$sql->Edit("user",$this->tbl."_utilisateurs",$this->id,array("creds"=>$this->data["creds"]));		
+		$sql->EditPrep("user",$this->tbl."_utilisateurs",$this->id,array("creds"=>$this->data["creds"]));		
 		return "";
 	}
 	

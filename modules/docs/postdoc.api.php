@@ -1,7 +1,7 @@
 <?php
 // ---- Refuse l'accès en direct
 	if ((!isset($token)) || ($token==""))
-	  { header("HTTP/1.0 401 Unauthorized"); exit; }
+    { ApiUnauthorized(); }
 
 // ---- 
 	$sql->show=false;
@@ -40,7 +40,7 @@
 
 		if (!GetDroit($folder->val("group_write")))
 		{
-			apiError(401,"Not allowed to upload to this folder",true,"",array());
+			ApiForbiden("","Not allowed to upload to this folder");
 		}
 
 		if ($id==0)
@@ -105,7 +105,7 @@
 				}
 				else
 				{
-					apiError(401,"Not allowed to upload to this folder",true,"",array());
+					ApiForbiden("","Not allowed to delete this document");
 				}	
 			}
 			else
@@ -117,14 +117,15 @@
 		
 				if (!GetDroit($folder->val("group_write")))
 				{
-					apiError(401,"Not allowed to upload to this folder",true,"",array());
+					ApiForbiden("","Not allowed to upload to this folder");
+
 				}
 				$doc->Delete();
 			}				
 		}
 		else
 		{
-			apiError(402,"Document ID not set","bad_parameter");
+			ApiBadRequest("","Document ID not set");
 		}
 		$result["id"]=$doc->id;
 	}

@@ -1,14 +1,15 @@
 <?php
 
-// ---- Refuse l'accès en direct
-    if ((!isset($token)) || ($token==""))
-        { header("HTTP/1.0 401 Unauthorized"); exit; }
 
-// ---- Droit d'export
-    if (!GetDroit("AccesConfigBase"))
-    {
-        header("HTTP/1.0 401 Unauthorized"); exit;		
-    }
+// ---- Refuse l'accès en direct
+	if ((!isset($token)) || ($token==""))
+    { ApiUnauthorized(); }
+
+// ---- Permissions d'accès
+    if (!GetDroit("AccesConfigBase")) 
+    { ApiForbiden("Forbidden access","AccesConfigBase");  }
+
+  
 
 // ----
     $ret=array();

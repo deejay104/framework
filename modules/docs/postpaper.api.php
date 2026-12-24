@@ -1,7 +1,7 @@
 <?php
 // ---- Refuse l'accès en direct
 	if ((!isset($token)) || ($token==""))
-	  { header("HTTP/1.0 401 Unauthorized"); exit; }
+    { ApiUnauthorized(); }
 
 // ---- 
 	$sql->show=false;
@@ -17,7 +17,7 @@
 
 	if ($id==0)
 	{
-		apiError(402,"Id missing","bad_parameter");
+		ApiBadRequest("","Missing ID");
 	}
 
 	$paper=new paper_core($id,$sql);
@@ -95,7 +95,7 @@
 // ---- Check approval
 	if ( ($fonc=="approve") && ($paper->val("uid_approved")==0)  && ($paper->val("uid_checked")==$gl_uid) )
 	{
-		apiError(402,"Same reviewer and approver","bad_parameter");
+		ApiBadRequest("","Same reviewer and approver");
 	}
 
 

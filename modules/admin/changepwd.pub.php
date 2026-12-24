@@ -6,13 +6,7 @@
 
     if ($gl_uid==-1)
     {
-        $ret=array(
-            "status"=>403,
-            "message"=>"Token rejected"
-        );
-        http_response_code(403);
-        echo json_encode($ret);
-        exit;
+        ApiForbiden("","Token rejected");
     }
 
 

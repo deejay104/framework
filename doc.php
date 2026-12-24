@@ -48,22 +48,12 @@
 
 	if (($id==0) && ($docid==0))
 	{
-		$ret=array();
-		$ret["result"]="Incorrect id";
-		$ret["status"]=406;
-		echo json_encode($ret);
-		header("HTTP/1.0 406 Not acceptable");
-		exit;
+        ApiError(406,"Not acceptable","","Incorrect id");
 	}
 
 	if ($mysqluser=="")
 	{
-		$ret=array();
-		$ret["result"]="Fichier de configuration introuvable";
-		$ret["status"]=406;
-		echo json_encode($ret);
-		header("HTTP/1.0 406 Not acceptable");
-		exit;
+        ApiError(500,"Server Error","","Incorrect configuration");
 	}
 
 	$mode=checkVar("mode","varchar");

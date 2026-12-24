@@ -130,7 +130,7 @@
 		$gl_auth=array(
 			"uid"=>$gl_uid,
 			"status"=>($gl_uid>0) ? 200 : 401,
-			"message"=>"",
+			"message"=>($gl_uid>0) ? "Authenticated" : "Bad user",
 		);
 	}
 	else if ($context=="public")
@@ -176,9 +176,7 @@
 	
 	if ($gl_auth["status"]!=200)
 	{
-		header("HTTP/1.0 401 Unauthorized"); 
-		echo json_encode($gl_auth);
-		exit;
+		ApiError(401,"Unauthorized","",$gl_auth["message"]);
 	}		
 
 // ---- Header ----------------------------------------------------------------------------------------
@@ -217,10 +215,7 @@
 // ---- Se connecte à  la base MySQL
 	if ($mysqluser=="")
 	{
-		$res=array();
-		$res["result"]="Fichier de configuration introuvable";
-	  	echo json_encode($res);
-		exit;
+		ApiBadRequest("Bad Request","Invalid configuration");
 	}
 
 	$sql = new mysql_core($mysqluser, $mysqlpassword, $hostname, $db,$port);
@@ -319,11 +314,11 @@
 		}
 		else
 		{
-			echo "{  \"result\": \"File not found\" }\n";
+			ApiBadRequest("Bad Request","File not found");
 		}
 	}
 	else
 	{
-		echo "{  \"result\": \"\" }\n";
+		ApiBadRequest("Bad Request","No route");
 	}
  ?>

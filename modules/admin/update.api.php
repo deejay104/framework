@@ -1,13 +1,11 @@
 <?php
 // ---- Refuse l'accès en direct
-    if ((!isset($token)) || ($token==""))
-        { header("HTTP/1.0 401 Unauthorized"); exit; }
+	if ((!isset($token)) || ($token==""))
+    { ApiUnauthorized(); }
 
-// ---- Droit d'export
-    if (!GetDroit("AccesConfigBase"))
-    {
-        header("HTTP/1.0 401 Unauthorized"); exit;		
-    }
+// ---- Permissions d'accès
+    if (!GetDroit("AccesConfigBase")) 
+    { ApiForbiden("Forbidden access","AccesConfigBase");  }
 
 // ----
     $ret=array();
@@ -344,12 +342,9 @@ function AjoutLog($txt)
 
     if (!file_exists("../static/cache/config/variables.inc.php"))
     {
-            error_log("easy-aero variable file does not exist");
-            $ret["result"]="NOK";
-            $ret["status"]=500;
-            $ret["data"]["variables"][]=AjoutLog("La création du fichier variables a échouée");
-            echo json_encode($ret);
-            exit;
+        error_log("easy-aero variable file does not exist");
+
+        ApiInternalError("","Cannot create variables file");
     }
 
 

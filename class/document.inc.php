@@ -129,19 +129,19 @@ class document_core{
 
 		if (!is_uploaded_file($this->tmpname))
 		{
-			apiError(500,"File not sent with POST",true,"",array());
+			ApiError(405,"Method Not Allowed","","");
 		}
 		if (!is_dir($this->destpath))
 		{
-			apiError(500,"Destination folder does not exist",true,"",array());
+			ApiError(400,"Bad Request","","Destination folder does not exist");
 		}
 		if (!is_writable($this->destpath))
 		{
-			apiError(500,"Destination folder is not writable (".$destDir.")",true,"",array());
+			ApiError(400,"Bad Request","","Destination folder is not writable (".$destDir.")");
 		}
 		if (($size>0) && ($size!=filesize($this->tmpname)))
 		{
-			apiError(500,"File size is incorrect (".$size."<>".filesize($this->tmpname).")",true,"",array());
+			ApiError(400,"Bad Request","","File size is incorrect (".$size."<>".filesize($this->tmpname).")");
 		}
 
 

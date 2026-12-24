@@ -1,7 +1,7 @@
 <?php
 // ---- Refuse l'accès en direct
 	if ((!isset($token)) || ($token==""))
-	  { header("HTTP/1.0 401 Unauthorized"); exit; }
+    { ApiUnauthorized(); }
 
 // ---- 
 	$sql->show=false;
@@ -126,7 +126,7 @@
 		if (GetDroit("SupprimeActualite"))
 		{
 			$td=array("actif"=>"non","uid_maj"=>$gl_uid,"dte_maj"=>now());
-			$sql->Edit("actualites",$MyOpt["tbl"]."_actualites",$id,$td);
+			$sql->EditPrep("actualites",$MyOpt["tbl"]."_actualites",$id,$td);
 		}
 		$result["status"]="deleted";
 	}
@@ -142,7 +142,7 @@
 			$td["mail"]="draft";
 			$td["uid_creat"]=$gl_uid;
 			$td["dte_creat"]=now();	
-			$id=$sql->Edit("actualites",$MyOpt["tbl"]."_actualites",0,$td);
+			$id=$sql->EditPrep("actualites",$MyOpt["tbl"]."_actualites",0,$td);
 		}
 
 		$r=$doc->Save($id,$_FILES["file"]["name"],$_FILES["file"]["tmp_name"],$_FILES["file"]["size"],"local");

@@ -1,35 +1,31 @@
 <?
 // ---- Refuse l'accès en direct
 	if ((!isset($token)) || ($token==""))
-	  { header("HTTP/1.0 401 Unauthorized"); exit; }
+    { ApiUnauthorized(); }
+
+// ---- Permissions d'accès
+    if (!GetDroit("AccesConfigCrontab")) 
+    { ApiForbiden("Forbidden access","AccesConfigCrontab");  }
+
 
 // ---- Vérifie les paramètres
 	$res=array();
 	$id=checkVar("id","numeric");
 	if ($id==0)
 	{
-		$res["status"]=500;
-		$res["message"]="id not provided.";
-		echo json_encode($res);
-	  	exit;
+		ApiBadRequest("","id not provided");
 	}
 
 
 	if (!isset($_GET["var"]))
 	{
-		$res["status"]=500;
-		$res["message"]="var not provided.";
-		echo json_encode($res);
-	  	exit;
+		ApiBadRequest("","var not provided");
 	}
 	$var=$_GET["var"];
 
 	if (!isset($_GET["val"]))
 	{
-		$res["status"]=500;
-		$res["message"]="val not provided.";
-		echo json_encode($res);
-	  	exit;
+		ApiBadRequest("","val not provided");
 	}
 	$val=$_GET["val"];
 
