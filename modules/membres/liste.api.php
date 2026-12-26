@@ -2,8 +2,13 @@
 
 // ---- Refuse l'accès en direct
 	if ((!isset($token)) || ($token==""))
-	  { header("HTTP/1.0 401 Unauthorized"); exit; }
+	{ ApiUnauthorized(); }
 
+	if (!GetDroit("AccesMembres"))
+	{ ApiForbiden("","AccesMembres"); }
+	
+	
+// ---- Charge les librairies
 	require_once (CORE_ROOT."/class/document.inc.php");
 
 // ---- List all papers from a folder
