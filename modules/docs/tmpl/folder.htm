@@ -1282,7 +1282,7 @@
       })
       .fail(function(data) {
           console.log(data);
-          showToast("",data.responseJSON.error,"error");
+          showToast("",data.responseJSON.message,"error");
       });
     }
 
@@ -1369,7 +1369,7 @@
       })
       .fail(function(data) {
           console.log(data);
-          showToast("",data.responseJSON.error,"error");
+          showToast("",data.responseJSON.message,"error");
       });
     }
   });
@@ -1486,7 +1486,7 @@
     })
     .fail(function(data) {
         console.log(data);
-        showToast("",data.responseJSON.error,"error");
+        showToast("",data.responseJSON.message,"error");
     });    
 
 

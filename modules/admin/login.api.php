@@ -102,7 +102,7 @@
 
 			$query = "SELECT prenom,nom FROM ".PREFIX_TBL."_utilisateurs WHERE id=?";
 			$res = $sql->QueryRowPrep($query,array($ret["uid"]));
-			$username=addslashes($res["prenom"])." ".addslashes($res["nom"]);
+			$username=$res["prenom"]." ".$res["nom"];
 		}
 		else
 		{

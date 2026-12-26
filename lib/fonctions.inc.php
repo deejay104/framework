@@ -199,7 +199,7 @@ function affSubMenu()
 }
 
 
-function checkVar($var,$type,$len=256,$default="")
+function checkVar($var,$type="varchar",$len=256,$default="")
 {
 	global $_REQUEST,$tabPost;
 

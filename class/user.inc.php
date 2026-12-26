@@ -636,7 +636,7 @@ class user_core extends objet_core
 			}
 			else if ($ret==true)
 			{ 
-				return addslashes($vv);
+				return $vv;
 			}
 		}
 		else

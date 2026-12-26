@@ -32,10 +32,12 @@
 	
 	else if (($fonc=="post") && ($id>0))
 	{
-	
+		$titre=checkVar("titre","varchar");
+		$corps=checkVar("corps","varchar");
+
 		$td=array();
-		$td["titre"]=addslashes($_POST["titre"]);
-		$td["corps"]=addslashes($_POST["corps"]);
+		$td["titre"]=$titre;
+		$td["corps"]=$corps;
 		$td["uid_maj"]=$gl_uid;
 		$td["dte_maj"]=now();
 		$sql->EditPrep("mailtmpl",PREFIX_TBL."_mailtmpl",$id,$td);

@@ -858,7 +858,7 @@ class objet_core
 			}
 			else if ($ret==true)
 			{
-				return addslashes($vv);
+				return $vv;
 			}
 		}
 		else
@@ -876,13 +876,7 @@ class objet_core
 		// foreach($this->data as $k=>$v)
 		foreach($this->fields as $k=>$v)
 		{
-			// A réactiver après test
-			// if ( ((isset($this->droit[$k])) && (GetDroit($this->droit[$k]))) || (!isset($this->droit[$k])) || ($this->droit[$k]=="") )
-			// {
-				//$vv=$this->Valid($k,$v,true);
-				$vv=$this->Valid($k,$this->data[$k],true);
-				$td[$k]=$vv;
-			// }
+			$td[$k]=$this->Valid($k,$this->data[$k],true);
 		}
 		$td["actif"]=$this->actif;
 		

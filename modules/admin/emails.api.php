@@ -43,7 +43,7 @@
 			if ($fonc=="init")
 			{
 				$ret["data"].=AjoutLog("- Reset: ".$name);
-				$q="UPDATE ".PREFIX_TBL."_mailtmpl SET titre='".addslashes($d["titre"])."', corps='".addslashes($d["mail"])."', balise='".$d["balise"]."',uid_maj='".$gl_uid."', dte_maj='".now()."' WHERE id=".$res["id"];
+				$q="UPDATE ".PREFIX_TBL."_mailtmpl SET titre='".$sql->Esc($d["titre"])."', corps='".$sql->Esc($d["mail"])."', balise='".$d["balise"]."',uid_maj='".$gl_uid."', dte_maj='".now()."' WHERE id=".$res["id"];
 				$sql->Update($q);
 			}
 			else
@@ -56,7 +56,7 @@
 		else
 		{
 			$ret["data"].=AjoutLog("- Insert: ".$name);
-			$q="INSERT INTO ".PREFIX_TBL."_mailtmpl SET nom='".$name."',titre='".addslashes($d["titre"])."', corps='".addslashes($d["mail"])."', balise='".$d["balise"]."', uid_creat='".$gl_uid."', dte_creat='".now()."',uid_maj='".$gl_uid."', dte_maj='".now()."'";
+			$q="INSERT INTO ".PREFIX_TBL."_mailtmpl SET nom='".$name."',titre='".$sql->Esc($d["titre"])."', corps='".$sql->Esc($d["mail"])."', balise='".$d["balise"]."', uid_creat='".$gl_uid."', dte_creat='".now()."',uid_maj='".$gl_uid."', dte_maj='".now()."'";
 			$sql->Insert($q);
 		}
 	}

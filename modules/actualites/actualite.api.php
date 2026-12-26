@@ -199,8 +199,8 @@
 		if (($form_message!="") || ($id>0))
 		{
 			$td=array(
-				"titre"=>$sql->Esc($form_titre),
-				"message"=>$sql->Esc($form_message),
+				"titre"=>$form_titre,
+				"message"=>$form_message,
 				"uid_maj"=>$gl_uid,
 				"dte_maj"=>now()
 				);		
