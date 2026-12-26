@@ -88,24 +88,20 @@
 	}
 	if (($mysqluser=="") || ($mysqlpassword=="") || ($hostname=="") || ($db=="") || (PREFIX_TBL==""))
 	{
-		echo "Configuration file is missing or with bad configuration";
-		exit;
+		FatalError("Missing configuration","Initial configuration not completed");
 	}
 	$sql = new mysql_core($mysqluser, $mysqlpassword, $hostname, $db, $port);
-
-// ---- Vérifie si la configuration initiale a été faite
-	$MyOpt["tbl"]=PREFIX_TBL;
-	if ($gl_uid==0)
-	{
-		//initDatabase();
-	}
 
 
 // ---- Charge les variables
 	if ( (isset($MyOpt["version"])) && ($MyOpt["version"]!="") )
 	{
-		$q="SELECT value FROM ".$MyOpt["tbl"]."_config WHERE param='variable' AND name1='version'";
+		$q="SELECT value FROM ".PREFIX_TBL."_config WHERE param='variable' AND name1='version'";
 		$res=$sql->QueryRow($q);
+		if (!is_array($res))
+		{
+			FatalError("Missing configuration","Initial configuration not completed");
+		}
 		$v=$res["value"];
 	}
 	else
@@ -117,8 +113,7 @@
 	if ($v!=$MyOpt["version"])
 	{
 		$MyOpt=array();
-		$MyOpt["tbl"]=PREFIX_TBL;
-		$q="SELECT * FROM ".$MyOpt["tbl"]."_config WHERE param='variable'";
+		$q="SELECT * FROM ".PREFIX_TBL."_config WHERE param='variable'";
 		$sql->Query($q);
 		for($i=0; $i<$sql->rows; $i++)
 		{

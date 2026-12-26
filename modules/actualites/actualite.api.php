@@ -17,18 +17,27 @@
 // ----
 	$result=array();
 
-	if (($fonc=="get") || ($fonc==""))
+	if (($_SERVER['REQUEST_METHOD']=="PATCH") && ($id>0))
+	{
+		$query="SELECT titre,message FROM `".PREFIX_TBL."_actualites` WHERE actif='oui' AND id=?";
+		$res=$sql->QueryRowPrep($query,array($id));
+		$result["id"]=$id;
+		$result["titre"]=$res["titre"];
+		$result["message"]=$res["message"];
+
+	}
+	else if ($_SERVER['REQUEST_METHOD']=="GET")
 	{
 		$limit=checkVar("limit","numeric",8);
-		$search=addslashes(checkVar("search","varchar",40));
+		$search=checkVar("search","varchar",40);
 
 		$q="";
 		if ($search!="")
-		  {
-			$q=" AND (titre LIKE '%".$search."%' OR message LIKE '%".$search."%') ";
-		  }
+		{
+			$q=" AND (titre LIKE '%".$sql->Esc($search)."%' OR message LIKE '%".$sql->Esc($search)."%') ";
+		}
 		
-		$query="SELECT * FROM `".$MyOpt["tbl"]."_actualites` WHERE actif='oui' AND favori='".$fav."' ".(($mid>0) ? "AND id='".$mid."'" : "")." ".(($id>0) ? "AND id<'".$id."'" : "")." ".$q." ORDER BY dte_creat DESC LIMIT 0,$limit";
+		$query="SELECT * FROM `".PREFIX_TBL."_actualites` WHERE actif='oui' AND favori='".$sql->Esc($fav)."' ".(($mid>0) ? "AND id='".$mid."'" : "")." ".(($id>0) ? "AND id<'".$id."'" : "")." ".$q." ORDER BY dte_creat DESC LIMIT 0,$limit";
 		$sql->Query($query);
 		$news=array();
 		for($i=0; $i<$sql->rows; $i++)
@@ -118,19 +127,20 @@
 				$result["news"][$nid]["edit"]="ok";
 			}
 		}
-		$result["status"]="ok";
+		$result["status"]=200;
 	}
 
-	else if (($fonc=="del") && ($id>0))
+	else if (($_SERVER['REQUEST_METHOD']=="DELETE") && ($id>0))
 	{
 		if (GetDroit("SupprimeActualite"))
 		{
 			$td=array("actif"=>"non","uid_maj"=>$gl_uid,"dte_maj"=>now());
-			$sql->EditPrep("actualites",$MyOpt["tbl"]."_actualites",$id,$td);
+			$sql->EditPrep("actualites",PREFIX_TBL."_actualites",$id,$td);
+			$result["action"]="deleted";
 		}
-		$result["status"]="deleted";
+		$result["status"]=200;
 	}
-	else if (($fonc=="post") && ($type=="file") && ($_FILES['file']['name']))
+	else if (($_SERVER['REQUEST_METHOD']=="POST") && ($type=="file") && ($_FILES['file']['name']))
 	{
 		// $filename = $_FILES['file']['name'];
 		$doc = new document_core(0,$sql,"actualite");
@@ -142,16 +152,15 @@
 			$td["mail"]="draft";
 			$td["uid_creat"]=$gl_uid;
 			$td["dte_creat"]=now();	
-			$id=$sql->EditPrep("actualites",$MyOpt["tbl"]."_actualites",0,$td);
+			$id=$sql->EditPrep("actualites",PREFIX_TBL."_actualites",0,$td);
 		}
 
 		$r=$doc->Save($id,$_FILES["file"]["name"],$_FILES["file"]["tmp_name"],$_FILES["file"]["size"],"local");
 		$result["id"]=$id;
-		$result["status"]="ok";
+		$result["status"]=200;
 		if ($r!="")
 		{
-			$result["error"]=$r;
-			$result["status"]="nok";
+			ApiError(500,"Server Error","",$r);
 		}
 		$doc->editmode="regular";
 
@@ -182,6 +191,76 @@
 		}
 		
 	}
+	else if ($_SERVER['REQUEST_METHOD']=="POST")
+	{
+		$form_titre=checkVar("titre","varchar");
+		$form_message=checkVar("message","text");
+
+		if (($form_message!="") || ($id>0))
+		{
+			$td=array(
+				"titre"=>$sql->Esc($form_titre),
+				"message"=>$sql->Esc($form_message),
+				"uid_maj"=>$gl_uid,
+				"dte_maj"=>now()
+				);		
+
+			if ($id>0)
+			{
+				$query="SELECT mail,uid_creat FROM `".PREFIX_TBL."_actualites` WHERE id='".$id."'";
+				$res = $sql->QueryRow($query);
+				if ($res["mail"]=="draft")
+				{
+					$td["mail"]="non";
+				}
+
+				if ( (GetDroit("ModifActualite")) || ( ($gl_uid==$res["uid_creat"]) && ((time()-strtotime($res["dte_creat"])<3600) || ($res["mail"]=="draft")) ) )
+				{
+					$sql->EditPrep("actualites",PREFIX_TBL."_actualites",$id,$td);
+				}
+			}
+			else
+			{
+				$td["uid_creat"]=$gl_uid;
+				$td["dte_creat"]=now();	
+				$id=$sql->EditPrep("actualites",PREFIX_TBL."_actualites",0,$td);
+			}
+
+			$result["id"]=$id;
+			$result["status"]=201;
+			$result["title"]=$form_titre;
+			$result["favori"]=0;
+			$result["setfav"]=(GetDroit("ModifActualiteFavori")) ? "yes" : "no";
+			$result["message"]=$form_message;
+			$result["author"]=$myuser->Aff("fullname");
+			$result["displayname"]=$myuser->Val("fullname");
+			$result["date"]=DisplayDate(now());
+			$lstdoc=ListDocument($sql,$gl_uid,"avatar");
+
+			if (count($lstdoc)>0)
+			{
+				$img=new document_core($lstdoc[0],$sql);
+				$result["avatar"]=$img->GenerePath(64,64);
+			}
+			else
+			{
+				$result["avatar"]="";
+			}
+
+			if (GetDroit("SupprimeActualite"))
+			{
+				$result["delete"]="ok";
+			}
+
+			$result["edit"]="ok";
+
+		}
+		else
+		{
+			ApiError(400,"Bad Request","","Empty message");
+		}
+	}
+
 
 	echo json_encode($result);	
 ?>

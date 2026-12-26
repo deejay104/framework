@@ -77,7 +77,7 @@ class objet_core
 		global $MyOpt;
 		global $gl_uid;
 
-		$this->tbl=$MyOpt["tbl"];
+		$this->tbl=PREFIX_TBL;
 
 		$this->sql=$sql;
 		// $this->table="";
@@ -170,7 +170,7 @@ class objet_core
 	{
 		$sql=$this->sql;
 		$this->id=$id;
-		$query = "SELECT * FROM ".$this->tbl."_".$this->table." WHERE id='$id'";
+		$query = "SELECT * FROM ".$this->tbl."_".$this->table." WHERE id='".$sql->Esc($id)."'";
 		$res = $sql->QueryRow($query);
 		if (!is_array($res))
 		{
@@ -204,7 +204,7 @@ class objet_core
 			{
 				if (isset($id))
 				{
-					$q.=$s." ".$f."='".addslashes($id)."' ";
+					$q.=$s." ".$f."='".$sql->Esc($id)."' ";
 					$s="AND";					
 				}
 			}
@@ -720,7 +720,7 @@ class objet_core
 		global $gl_uid;
 		$sql=$this->sql;
 
-		$this->id=$sql->Edit($this->table,$this->tbl."_".$this->table,$this->id,array("uid_creat"=>$gl_uid, "dte_creat"=>now(),"uid_maj"=>$gl_uid, "dte_maj"=>now()));		
+		$this->id=$sql->EditPrep($this->table,$this->tbl."_".$this->table,$this->id,array("uid_creat"=>$gl_uid, "dte_creat"=>now(),"uid_maj"=>$gl_uid, "dte_maj"=>now()));		
 		
 		return $this->id;
 	}
@@ -902,7 +902,7 @@ class objet_core
 			$td["dte_creat"]=$this->dte_creat;
 		}
 
-		$this->id=$sql->Edit($this->table,$this->tbl."_".$this->table,$this->id,$td);
+		$this->id=$sql->EditPrep($this->table,$this->tbl."_".$this->table,$this->id,$td);
 		return $sql->a_rows;
 	}
 
@@ -987,7 +987,7 @@ class objet_core
 		$this->actif="non";
 		$this->data["actif"]="non";
 
-		$sql->Edit($this->table,$this->tbl."_".$this->table,$this->id,array("actif"=>'non', "uid_maj"=>$gl_uid, "dte_maj"=>now()));
+		$sql->EditPrep($this->table,$this->tbl."_".$this->table,$this->id,array("actif"=>'non', "uid_maj"=>$gl_uid, "dte_maj"=>now()));
 	}
 
 	function Render($form,$typeaff,$formname="form_data",$formid="")
@@ -1265,11 +1265,11 @@ function ListeObjets($sql,$table,$champs=array(),$crit=array(),$order=array())
 		$w="WHERE 1=1";
 		foreach ($crit as $c=>$v)
 		{
-			$w.=" AND ".$c."='".$v."'";
+			$w.=" AND ".$c."='".$sql->Esc($v)."'";
 		}
 	}
 		
-	$q="SELECT id".$s.implode(",",$champs)." FROM ".$MyOpt["tbl"]."_".$table." ".$w;
+	$q="SELECT id".$s.implode(",",$champs)." FROM ".PREFIX_TBL."_".$table." ".$w;
 	if (is_array($order))
 	{
 		if (count($order)>0)

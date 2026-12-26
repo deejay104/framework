@@ -38,9 +38,9 @@
 		//Import des variables
 		if (($_REQUEST["importconf"]=="on") && (is_array($tabImport)) && (count($tabImport["param"])>0))
 		{
-			if (isset($MyOpt["tbl"]))
+			if (isset(PREFIX_TBL))
 			{
-				$tabImport["param"]["tbl"]["valeur"]=$MyOpt["tbl"];
+				$tabImport["param"]["tbl"]["valeur"]=PREFIX_TBL;
 			}
 			if (isset($MyOpt["mydir"]))
 			{
@@ -73,19 +73,19 @@
 		{
 			error_log("Import groups");
 			
-			$q="DELETE FROM ".$MyOpt["tbl"]."_groupe";
+			$q="DELETE FROM ".PREFIX_TBL."_groupe";
 			$sql->Delete($q);
-			$q="DELETE FROM ".$MyOpt["tbl"]."_roles";
+			$q="DELETE FROM ".PREFIX_TBL."_roles";
 			$sql->Delete($q);
 
 			foreach($tabImport["group"] as $g=>$d)
 			{
 				$ret["data"].=AjoutLog("Import ".$g);
-				$q="INSERT INTO ".$MyOpt["tbl"]."_groupe SET groupe='".$g."',description='".$d["description"]."',principale='".$d["principal"]."'";
+				$q="INSERT INTO ".PREFIX_TBL."_groupe SET groupe='".$g."',description='".$d["description"]."',principale='".$d["principal"]."'";
 				$sql->Insert($q);
 				foreach($d["roles"] as $i=>$dd)
 				{
-					$q="INSERT INTO ".$MyOpt["tbl"]."_roles SET groupe='".$g."',role='".$dd["role"]."',autorise='".$dd["autorise"]."'";
+					$q="INSERT INTO ".PREFIX_TBL."_roles SET groupe='".$g."',role='".$dd["role"]."',autorise='".$dd["autorise"]."'";
 					$sql->Insert($q);
 				}
 			}

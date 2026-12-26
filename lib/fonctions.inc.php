@@ -455,7 +455,7 @@ function generateToken($gl_uid,$expire,$base)
     $deviceInfo = $_SERVER['HTTP_USER_AGENT'] ?? 'unknown';
 	$client_ip=$_SERVER[$MyOpt["ipfield"]];
 
-	$query="INSERT INTO ".$MyOpt["tbl"]."_".$base." SET uid=".$gl_uid.", token='".$TokenHash."', uid_creat='".$gl_uid."',uid_maj='".$gl_uid."',dte_creat='".now()."',dte_maj='".now()."', dte_expire='".$expiresAt."', client_ip='".$client_ip."'";
+	$query="INSERT INTO ".PREFIX_TBL."_".$base." SET uid=".$gl_uid.", token='".$TokenHash."', uid_creat='".$gl_uid."',uid_maj='".$gl_uid."',dte_creat='".now()."',dte_maj='".now()."', dte_expire='".$expiresAt."', client_ip='".$client_ip."'";
 	$myid=$sql->Insert($query);
 
 	return $TokenRaw;
@@ -465,14 +465,14 @@ function verifyToken($token,$base,$expire=false)
 {
 	global $sql,$MyOpt;
 
-	$query="SELECT id,uid FROM ".$MyOpt["tbl"]."_".$base." WHERE token='".hash('sha256', $token)."' AND actif='oui' AND dte_expire>'".now()."'";
+	$query="SELECT id,uid FROM ".PREFIX_TBL."_".$base." WHERE token='".hash('sha256', $token)."' AND actif='oui' AND dte_expire>'".now()."'";
 	$res = $sql->QueryRow($query);
 
 	if ((isset($res["id"])) && ($res["id"]>0))
 	{
 		if ($expire)
 		{
-			$query="UPDATE ".$MyOpt["tbl"]."_".$base." SET actif='non', dte_maj='".now()."' WHERE id='".$res["id"]."'";
+			$query="UPDATE ".PREFIX_TBL."_".$base." SET actif='non', dte_maj='".now()."' WHERE id='".$res["id"]."'";
 			$sql->Update($query);	
 		}
 
@@ -501,12 +501,12 @@ function clearRefreshCookie(): void {
 	{
 
 		$token=$_COOKIE["t_auth"];
-		$query="SELECT id FROM ".$MyOpt["tbl"]."_token WHERE token='".hash('sha256', $token)."'";
+		$query="SELECT id FROM ".PREFIX_TBL."_token WHERE token='".hash('sha256', $token)."'";
 		$res = $sql->QueryRow($query);
 
 		if ((isset($res["id"])) && ($res["id"]>0))
 		{
-			$query="UPDATE ".$MyOpt["tbl"]."_token SET actif='non' WHERE token='".hash('sha256', $token)."', uid_maj='".$gl_uid."',dte_maj='".now()."'";
+			$query="UPDATE ".PREFIX_TBL."_token SET actif='non' WHERE token='".hash('sha256', $token)."', uid_maj='".$gl_uid."',dte_maj='".now()."'";
 			$sql->Update($query);
 		}
 	}
@@ -526,13 +526,13 @@ function clearRefreshCookie(): void {
 function LoadTemplate($tmpl,$mymod="",$custom=true)
 { global $tabLang;
 	$t=MyRep($tmpl.".html",$mymod,$custom);
-	$v=1;
 	if (file_exists($t))
 	{
 		$v=2;
 	}
 	else
 	{
+		$v=1;
 		$t=MyRep($tmpl.".htm",$mymod,$custom);
 		if (!file_exists($t))
 		{
@@ -546,7 +546,7 @@ function LoadTemplate($tmpl,$mymod="",$custom=true)
 	if ($v==2)
 	{
 		$tmpl->tag_start_delim="{%";
-		$tmpl->tag_end_delim="%}";	
+		$tmpl->tag_end_delim="%}";
 	}
 
 	foreach ($tabLang as $key=>$val)
@@ -736,7 +736,7 @@ function CheckSearch($tab,$search)
 // Envoie un email à partir d'un template en base
 function SendMailFromFile($from,$to,$tabcc,$subject="",$tabvar=array(),$name="",$files="",$dest="mail")
 { global $sql,$mod,$MyOpt,$gl_uid;
-	$q="SELECT * FROM ".$MyOpt["tbl"]."_mailtmpl WHERE nom='".$name."'";
+	$q="SELECT * FROM ".PREFIX_TBL."_mailtmpl WHERE nom='".$name."'";
 	$res=$sql->QueryRow($q);
 
 	if ((isset($res["id"])) && ($res["id"]>0))
@@ -776,7 +776,7 @@ function SendMailFromFile($from,$to,$tabcc,$subject="",$tabvar=array(),$name="",
 			"dte_maj"=>now(),
 		);
 
-		$sql->Edit("actualites",$MyOpt["tbl"]."_actualites",0,$t);
+		$sql->EditPrep("actualites",PREFIX_TBL."_actualites",0,$t);
 
 		return true;
 	}
@@ -2099,7 +2099,7 @@ function GenereFichierVariables($tab)
 function UpdateVariables($tab)
 {
 	$MyOpt=array();
-	$MyOpt["tbl"]=PREFIX_TBL;
+	
 	foreach($tab as $nom=>$d)
 	{
 		if (is_array($d))
@@ -2196,18 +2196,18 @@ function GenereStyle($name)
 	}
 
 	$sfile="static/cache/style/".$name.".".$MyOpt["version"].".".$myrev.".".$core_version.".css";
-	if (file_exists("../".$sfile))
+	if (file_exists(APP_ROOT."/".$sfile))
 	{
 		return $sfile;
 	}
 	
-	if (!is_dir("../static/cache/style"))
+	if (!is_dir(APP_ROOT."/static/cache/style"))
 	{
-		mkdir("../static/cache/style");
+		mkdir(APP_ROOT."/static/cache/style");
 	}
 
 	// Feuille de style framework
-	$tmpl_style = new XTemplate ("modules/default/tmpl/".$name.".css");
+	$tmpl_style = new XTemplate (CORE_ROOT."/modules/default/tmpl/".$name.".css");
 	foreach($MyOpt["styleColor"] as $n=>$c)
 	{
 		$tmpl_style->assign($n,$c);
@@ -2216,9 +2216,9 @@ function GenereStyle($name)
 	$s=$tmpl_style->text("main");
 
 	// Feuille de style custom
-	if (file_exists("../modules/default/tmpl/".$name.".css"))
+	if (file_exists(APP_ROOT."/modules/default/tmpl/".$name.".css"))
 	{
-		$tmpl_style = new XTemplate ("../modules/default/tmpl/".$name.".css");
+		$tmpl_style = new XTemplate (APP_ROOT."/modules/default/tmpl/".$name.".css");
 		foreach($MyOpt["styleColor"] as $n=>$c)
 		{
 			$tmpl_style->assign($n,$c);
@@ -2229,7 +2229,7 @@ function GenereStyle($name)
 	
 	// $s=Purge($s);
 	
-	$fd=fopen("../".$sfile,"w");
+	$fd=fopen(APP_ROOT."/".$sfile,"w");
 	fwrite($fd,$s);
 	fclose($fd);
 	return $sfile;
@@ -2325,7 +2325,7 @@ function initDatabase($sql)
 		for($i=0; $i<$sql->rows; $i++)
 		{
 			$sql->GetRow($i);
-			if ($sql->data["Tables_in_".$db]==$MyOpt["tbl"]."_config")
+			if ($sql->data["Tables_in_".$db]==PREFIX_TBL."_config")
 			{
 				$ok=1;
 			}

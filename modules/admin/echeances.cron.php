@@ -33,7 +33,7 @@
 	myPrint("Notification Echeance : ".implode(",",$tabPre));
 
 // ---- Liste les échéances actives
-	$query="SELECT * FROM ".$MyOpt["tbl"]."_echeancetype WHERE actif='oui' AND notif='oui' ORDER BY description";
+	$query="SELECT * FROM ".PREFIX_TBL."_echeancetype WHERE actif='oui' AND notif='oui' ORDER BY description";
 	$sql->Query($query);
 
 	$lsttype=array();

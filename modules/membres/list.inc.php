@@ -48,7 +48,7 @@
     $q="";
     if ($grp=="")
     {
-        $query="SELECT id,groupe,description FROM ".$MyOpt["tbl"]."_groupe WHERE principale='oui' ORDER BY description";
+        $query="SELECT id,groupe,description FROM ".PREFIX_TBL."_groupe WHERE principale='oui' ORDER BY description";
         $sql->Query($query);
     
         for($i=0; $i<$sql->rows; $i++)
@@ -85,7 +85,7 @@
     }
 
 
-    $query="SELECT id,groupe,description FROM ".$MyOpt["tbl"]."_groupe WHERE principale='oui' ORDER BY description";
+    $query="SELECT id,groupe,description FROM ".PREFIX_TBL."_groupe WHERE principale='oui' ORDER BY description";
     $sql->Query($query);
 
     for($i=0; $i<$sql->rows; $i++)
@@ -101,7 +101,7 @@
         }
     }
 
-    $query="SELECT id,prenom,nom FROM ".$MyOpt["tbl"]."_utilisateurs WHERE actif='oui' AND virtuel='non' ".$q." ORDER BY prenom, nom";
+    $query="SELECT id,prenom,nom FROM ".PREFIX_TBL."_utilisateurs WHERE actif='oui' AND virtuel='non' ".$q." ORDER BY prenom, nom";
     $sql->Query($query);
 
     for($i=0; $i<$sql->rows; $i++)

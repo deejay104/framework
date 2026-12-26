@@ -21,7 +21,7 @@
 			{
 				if ($n!="")
 				{
-					$sql->Edit("user",$MyOpt["tbl"]."_utildonneesdef",$id,array("nom"=>$n,"type"=>$form_type[$id]));
+					$sql->Edit("user",PREFIX_TBL."_utildonneesdef",$id,array("nom"=>$n,"type"=>$form_type[$id]));
 				}
 			}
 		}
@@ -32,12 +32,12 @@
 	{
 		if ($id>0)
 		{
-			$sql->Edit("user",$MyOpt["tbl"]."_utildonneesdef",$id,array("actif"=>"non"));			
+			$sql->Edit("user",PREFIX_TBL."_utildonneesdef",$id,array("actif"=>"non"));			
 		}
 	}
 
 // ---- Charge les définitions
-	$query="SELECT * FROM ".$MyOpt["tbl"]."_utildonneesdef WHERE actif='oui' ORDER BY ordre";
+	$query="SELECT * FROM ".PREFIX_TBL."_utildonneesdef WHERE actif='oui' ORDER BY ordre";
 	$sql->Query($query);
 
 	for($i=0; $i<$sql->rows; $i++)

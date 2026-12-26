@@ -16,20 +16,20 @@
 		ApiBadRequest("","id not provided");
 	}
 
-
-	if (!isset($_GET["var"]))
+	$var=checkVar("var","varchar");
+	if ($var=="")
 	{
 		ApiBadRequest("","var not provided");
 	}
-	$var=$_GET["var"];
 
-	if (!isset($_GET["val"]))
+	$val=checkVar("val","varchar");
+	if ($val=="")
 	{
 		ApiBadRequest("","val not provided");
 	}
-	$val=$_GET["val"];
 
 	$res["status"]=500;
+	$res["var"]=$var;
 
 	if ($var=="schedule")
 	{
@@ -43,8 +43,8 @@
 
 		// eval("\$sched=".$val.";");
 		
-		$q="UPDATE ".$MyOpt["tbl"]."_cron SET schedule='".$val."' WHERE id='".$id."'";
-		$sql->Update($q);
+		$q="UPDATE ".PREFIX_TBL."_cron SET schedule=? WHERE id=?";
+		$sql->UpdatePrep($q,array($val,$id));
 		$res["status"]=200;
 		$res["value"]=AffTemps($val,"full");
 	}
@@ -53,16 +53,16 @@
 		if ($val=="oui")
 		{
 			$val="non";
-			$q="UPDATE ".$MyOpt["tbl"]."_cron SET actif='$val' WHERE id='".$id."'";
-			$sql->Update($q);
+			$q="UPDATE ".PREFIX_TBL."_cron SET actif=? WHERE id=?";
+			$sql->UpdatePrep($q,array($val,$id));
 			$res["status"]=200;
 			$res["value"]=$val;
 		}
 		else if ($val=="non")
 		{
 			$val="oui";
-			$q="UPDATE ".$MyOpt["tbl"]."_cron SET actif='$val' WHERE id='".$id."'";
-			$sql->Update($q);
+			$q="UPDATE ".PREFIX_TBL."_cron SET actif=? WHERE id=?";
+			$sql->UpdatePrep($q,array($val,$id));
 			$res["status"]=200;
 			$res["value"]=$val;
 		}

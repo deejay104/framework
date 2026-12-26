@@ -1,6 +1,6 @@
 <?php
 
-	$q="UPDATE ".$MyOpt["tbl"]."_document SET originalname=name";
+	$q="UPDATE ".PREFIX_TBL."_document SET originalname=name";
 	$sql->Update($q);
 
 ?>

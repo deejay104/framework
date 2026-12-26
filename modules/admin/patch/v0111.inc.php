@@ -1,6 +1,6 @@
 <?php
 
-	$q="UPDATE ".$MyOpt["tbl"]."_utilisateurs SET password=''";
+	$q="UPDATE ".PREFIX_TBL."_utilisateurs SET password=''";
 	$sql->Update($q);
 
 ?>

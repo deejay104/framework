@@ -341,7 +341,7 @@ class XTemplate {
 	 * @access public
 	 * @var boolean
 	 */
-	public $debug = false;
+	public $debug = true;
 
 	/**
 	 * Null string for unassigned vars

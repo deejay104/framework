@@ -14,7 +14,7 @@
     {
         ApiInternalError("Server Configuration Error","configuration not completed");
     }
-    $q="SELECT COUNT(*) AS nb FROM ".$MyOpt["tbl"]."_token_post WHERE client_ip='".$_SERVER[$MyOpt["ipfield"]]."' AND dte_creat>='".date('Y-m-d H:i:s', strtotime('-5 minutes'))."'";
+    $q="SELECT COUNT(*) AS nb FROM ".PREFIX_TBL."_token_post WHERE client_ip='".$_SERVER[$MyOpt["ipfield"]]."' AND dte_creat>='".date('Y-m-d H:i:s', strtotime('-5 minutes'))."'";
     $res=$sql->QueryRow($q);
 
     if ($res["nb"]>$nbreq)
@@ -28,10 +28,10 @@
 
     // Get user info from the email
     /*
-    $q="SELECT id,mail,dte_resetpwd FROM ".$MyOpt["tbl"]."_utilisateurs WHERE mail='".$sql->Esc($email)."' AND actif='oui'";
+    $q="SELECT id,mail,dte_resetpwd FROM ".PREFIX_TBL."_utilisateurs WHERE mail='".$sql->Esc($email)."' AND actif='oui'";
     $res=$sql->QueryRow($q);
     */
-    $q="SELECT id,mail FROM ".$MyOpt["tbl"]."_utilisateurs WHERE mail=? AND actif='oui'";
+    $q="SELECT id,mail FROM ".PREFIX_TBL."_utilisateurs WHERE mail=? AND actif='oui'";
     $res=$sql->QueryRowPrep($q,array($email));
 
     if (!isset($res["id"]))
@@ -51,7 +51,7 @@
     // Generate temp session token
     if ($ret["uid"]>0)
     {
-        $q="UPDATE ".$MyOpt["tbl"]."_utilisateurs SET dte_resetpwd='".now()."' WHERE id='".$ret["uid"]."'";
+        $q="UPDATE ".PREFIX_TBL."_utilisateurs SET dte_resetpwd='".now()."' WHERE id='".$ret["uid"]."'";
         $sql->Update($q);
     
         // Generate a temp token with a 15 minutes validity

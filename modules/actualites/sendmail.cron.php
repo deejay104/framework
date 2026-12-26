@@ -13,7 +13,7 @@
 require_once(CORE_ROOT."/class/document.inc.php");
 
 // ---- Récupère les actualités pour lesquels le mail n'a pas été envoyé
-	$query="SELECT * FROM `".$MyOpt["tbl"]."_actualites` WHERE mail='non' AND actif='oui'";
+	$query="SELECT * FROM `".PREFIX_TBL."_actualites` WHERE mail='non' AND actif='oui'";
 	$sql->Query($query);
 	
 	$tabActu=array();
@@ -79,7 +79,7 @@ require_once(CORE_ROOT."/class/document.inc.php");
 
 		MyMail($from,"matthieu@les-mnms.net",array(),$d["titre"],"**".$dest);
 
-		$query="UPDATE ".$MyOpt["tbl"]."_actualites SET mail='oui',dte_mail='".now()."' WHERE id='$id'";
+		$query="UPDATE ".PREFIX_TBL."_actualites SET mail='oui',dte_mail='".now()."' WHERE id='$id'";
 		$sql->Update($query);
 	}
 

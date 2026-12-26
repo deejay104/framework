@@ -17,8 +17,8 @@
 
 	if (($fonc=="get") && ($id>0))
 	{
-		$query = "SELECT * FROM ".$MyOpt["tbl"]."_mailtmpl WHERE id='".$id."'";
-		$res=$sql->QueryRow($query);
+		$query = "SELECT * FROM ".PREFIX_TBL."_mailtmpl WHERE id=?";
+		$res=$sql->QueryRowPrep($query,array($id));
 
 		if ($res["id"]>0)
 		{
@@ -38,7 +38,7 @@
 		$td["corps"]=addslashes($_POST["corps"]);
 		$td["uid_maj"]=$gl_uid;
 		$td["dte_maj"]=now();
-		$sql->EditPrep("mailtmpl",$MyOpt["tbl"]."_mailtmpl",$id,$td);
+		$sql->EditPrep("mailtmpl",PREFIX_TBL."_mailtmpl",$id,$td);
 
 		$ret["result"]="OK";
 	}

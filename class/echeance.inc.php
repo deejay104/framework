@@ -39,7 +39,7 @@ class echeance_core extends objet_core
 		global $gl_uid;
 
 		$this->sql=$sql;
-		$this->tbl=$MyOpt["tbl"];
+		$this->tbl=PREFIX_TBL;
 		$this->myuid=$gl_uid;
 
 		$this->id=0;
@@ -190,8 +190,8 @@ class echeance_core extends objet_core
 			$ret.="<label class='col-lg-6'><select class='form-control col-lg-12' name='form_echeance_type[a\"+i+\"]' OnChange=''>\";\n";
 
 			$tabEcheance=array();
-			$query ="SELECT echeance.typeid,echeancetype.multi FROM ".$MyOpt["tbl"]."_echeance AS echeance ";
-			$query.="LEFT JOIN ".$MyOpt["tbl"]."_echeancetype AS echeancetype ON echeance.typeid=echeancetype.id ";
+			$query ="SELECT echeance.typeid,echeancetype.multi FROM ".PREFIX_TBL."_echeance AS echeance ";
+			$query.="LEFT JOIN ".PREFIX_TBL."_echeancetype AS echeancetype ON echeance.typeid=echeancetype.id ";
 			$query.="WHERE echeancetype.context='".$this->context."' AND echeance.uid='".$this->uid."' AND echeance.actif='oui'";
 
 			$sql->Query($query);
@@ -204,7 +204,7 @@ class echeance_core extends objet_core
 				}
 			}
 
-			$query="SELECT id,description,droit FROM ".$MyOpt["tbl"]."_echeancetype AS type WHERE context='".$this->context."' AND actif='oui' ORDER BY description";
+			$query="SELECT id,description,droit FROM ".PREFIX_TBL."_echeancetype AS type WHERE context='".$this->context."' AND actif='oui' ORDER BY description";
 			$sql->Query($query);
 			for($i=0; $i<$sql->rows; $i++)
 			{
@@ -245,7 +245,7 @@ class echeance_core extends objet_core
 			$ret.="<p><label class='col-lg-6'>".$tabLang["lang_echeance"]." ".$this->description." ".$tabLang["core_the"]."</label>";
 			$ret.="<input name='form_echeance[".$this->id."]' id='form_echeance".$this->id."' class='form-control form-input' value='".$this->dte_echeance."' type='date' style='width:165px;'>&nbsp;";
 
-			$query="SELECT id,document FROM ".$MyOpt["tbl"]."_echeancetype AS type WHERE id='".$this->typeid."'";
+			$query="SELECT id,document FROM ".PREFIX_TBL."_echeancetype AS type WHERE id='".$this->typeid."'";
 			$sql=$this->sql;
 			$res=$sql->QueryRow($query);
 			if ($res["document"]=="oui")
@@ -351,8 +351,8 @@ function ListEcheance($sql,$id,$context="utilisateurs")
   {
 	global $MyOpt, $gl_uid, $myuser;
 
-	$query ="SELECT echeance.id FROM ".$MyOpt["tbl"]."_echeance AS echeance ";
-	$query.="LEFT JOIN ".$MyOpt["tbl"]."_echeancetype AS type ON echeance.typeid=type.id ";
+	$query ="SELECT echeance.id FROM ".PREFIX_TBL."_echeance AS echeance ";
+	$query.="LEFT JOIN ".PREFIX_TBL."_echeancetype AS type ON echeance.typeid=type.id ";
 	$query.="WHERE type.context='".$context."' AND echeance.actif='oui' ".(($id>0) ? "AND uid='$id'" : "" )." ORDER BY dte_echeance";
 	$sql->Query($query);
 	$lstdte=array();
@@ -369,8 +369,8 @@ function VerifEcheance($sql,$id,$context="utilisateurs",$warn=false)
   {
 	global $MyOpt, $gl_uid, $myuser;
 
-	$query ="SELECT echeancetype.description,echeancetype.resa,echeance.id,echeance.dte_echeance FROM ".$MyOpt["tbl"]."_echeancetype AS echeancetype ";
-	$query.="LEFT JOIN ".$MyOpt["tbl"]."_echeance AS echeance ON echeancetype.id=echeance.typeid AND echeance.actif='oui' ".(($id>0) ? "AND echeance.uid='".$id."' " : "");
+	$query ="SELECT echeancetype.description,echeancetype.resa,echeance.id,echeance.dte_echeance FROM ".PREFIX_TBL."_echeancetype AS echeancetype ";
+	$query.="LEFT JOIN ".PREFIX_TBL."_echeance AS echeance ON echeancetype.id=echeance.typeid AND echeance.actif='oui' ".(($id>0) ? "AND echeance.uid='".$id."' " : "");
 	$query.="WHERE echeancetype.actif='oui' AND echeancetype.context='".$context."' AND (echeance.dte_echeance<".(($warn) ? "DATE_ADD('".now()."', INTERVAL echeancetype.delai DAY)" : "'".now()."'")." OR echeance.dte_echeance IS NULL) ORDER BY echeance.dte_echeance";
 
 	$sql->Query($query);
@@ -390,9 +390,9 @@ function VerifEcheance($sql,$id,$context="utilisateurs",$warn=false)
 // function ListeEcheanceParType($sql,$id,$context="utilisateurs") 
 // { global $MyOpt;
 
-	// $query ="SELECT echeance.id FROM ".$MyOpt["tbl"]."_echeance AS echeance ";
-	// $query.="LEFT JOIN ".$MyOpt["tbl"]."_echeancetype AS type ON echeance.typeid=type.id ";
-	// $query.="LEFT JOIN ".$MyOpt["tbl"]."_".$context." AS usr ON echeance.uid=usr.id ";
+	// $query ="SELECT echeance.id FROM ".PREFIX_TBL."_echeance AS echeance ";
+	// $query.="LEFT JOIN ".PREFIX_TBL."_echeancetype AS type ON echeance.typeid=type.id ";
+	// $query.="LEFT JOIN ".PREFIX_TBL."_".$context." AS usr ON echeance.uid=usr.id ";
 	// $query.="WHERE echeance.actif='oui' AND echeance.typeid='".$id."' AND usr.actif='oui'"; 
 
 	// $sql->Query($query);

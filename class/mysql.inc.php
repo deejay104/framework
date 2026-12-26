@@ -160,7 +160,7 @@ class mysql_core{
 			$this->Update($query);
 			$ret=$id;
 
-			$query ="INSERT INTO ".$MyOpt["tbl"]."_historique (`class` ,`table` ,`idtable` ,`type` ,`comment`,`uid_creat` ,`dte_creat`,`uid_maj` ,`dte_maj`) ";
+			$query ="INSERT INTO ".PREFIX_TBL."_historique (`class` ,`table` ,`idtable` ,`type` ,`comment`,`uid_creat` ,`dte_creat`,`uid_maj` ,`dte_maj`) ";
 			$query.="VALUES ('".$class."', '".$tab."', '$id', 'MOD', '".stripslashes(json_encode($val))."', '$gl_uid', '".now()."', '$gl_uid', '".now()."')";
 			$this->Insert($query);
 		}
@@ -169,7 +169,7 @@ class mysql_core{
 			$query="INSERT INTO ".$tab." SET ".$v;
 			$ret=$this->Insert($query);
 
-			$query ="INSERT INTO ".$MyOpt["tbl"]."_historique (`class` ,`table` ,`idtable` , `type` ,`comment`,`uid_creat` ,`dte_creat`,`uid_maj` ,`dte_maj`)";
+			$query ="INSERT INTO ".PREFIX_TBL."_historique (`class` ,`table` ,`idtable` , `type` ,`comment`,`uid_creat` ,`dte_creat`,`uid_maj` ,`dte_maj`)";
 			$query.="VALUES ('".$class."', '".$tab."', '$ret', 'ADD', '".stripslashes(json_encode($val))."', '$gl_uid', '".now()."', '$gl_uid', '".now()."')";
 			$this->Insert($query);
 		}
@@ -371,7 +371,7 @@ class mysql_core{
 			$type="ADD";
 		}
 
-		$query ="INSERT INTO ".$MyOpt["tbl"]."_historique (`class` ,`table` ,`idtable` ,`type` ,`comment`,`uid_creat` ,`dte_creat`,`uid_maj` ,`dte_maj`) ";
+		$query ="INSERT INTO ".PREFIX_TBL."_historique (`class` ,`table` ,`idtable` ,`type` ,`comment`,`uid_creat` ,`dte_creat`,`uid_maj` ,`dte_maj`) ";
 		$query.="VALUES (?,?,?,?,?,?,?,?,?)";
 		$json=json_encode($val,JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES|JSON_PARTIAL_OUTPUT_ON_ERROR);
 		$this->InsertPrep($query,array($class,$tab,$ret,$type,$json,$gl_uid,now(),$gl_uid,now()));

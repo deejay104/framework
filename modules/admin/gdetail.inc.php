@@ -49,7 +49,7 @@
 // ---- Enregistre le groupe
 	if ( ($grp=="") && ($fonc==$tabLang["lang_save"]) && (GetDroit("CreeGroupe")) )
 	{
-		$q="INSERT INTO ".$MyOpt["tbl"]."_groupe SET groupe='$form_grp',description='$form_desc',principale='$form_princ'";
+		$q="INSERT INTO ".PREFIX_TBL."_groupe SET groupe='$form_grp',description='$form_desc',principale='$form_princ'";
 		$sql->Insert($q);
 		$grp=$form_grp;
 
@@ -59,13 +59,13 @@
 	}
 	else if ( ($grp!="") && ($fonc==$tabLang["lang_save"]) && (GetDroit("ModifGroupe")) )
 	{
-		$q="UPDATE ".$MyOpt["tbl"]."_groupe SET groupe='$form_grp',description='$form_desc',principale='$form_princ' WHERE groupe='$grp'";
+		$q="UPDATE ".PREFIX_TBL."_groupe SET groupe='$form_grp',description='$form_desc',principale='$form_princ' WHERE groupe='$grp'";
 		$sql->Update($q);
 
-		$q="UPDATE ".$MyOpt["tbl"]."_roles SET groupe='$form_grp' WHERE groupe='$grp'";
+		$q="UPDATE ".PREFIX_TBL."_roles SET groupe='$form_grp' WHERE groupe='$grp'";
 		$sql->Update($q);
 
-		$q="UPDATE ".$MyOpt["tbl"]."_droits SET groupe='$form_grp' WHERE groupe='$grp'";
+		$q="UPDATE ".PREFIX_TBL."_droits SET groupe='$form_grp' WHERE groupe='$grp'";
 		$sql->Update($q);
 
 		$grp=$form_grp;
@@ -78,15 +78,15 @@
 	if (($grp!="") && ($fonc=="supprimer") && (GetDroit("SupprimeGroupe")))
 	{
 		// Suppression du groupe
-		$q="DELETE FROM ".$MyOpt["tbl"]."_groupe WHERE groupe='$grp'";
+		$q="DELETE FROM ".PREFIX_TBL."_groupe WHERE groupe='$grp'";
 		$sql->Delete($q);
 		// Purge roles
 		// A voir si nécessaire ? Sinon cela permet de les récupérer en cas de mauvaise manip
-		$q="DELETE FROM ".$MyOpt["tbl"]."_roles WHERE groupe='$grp'";
+		$q="DELETE FROM ".PREFIX_TBL."_roles WHERE groupe='$grp'";
 		$sql->Delete($q);
 
 		// Purge droits
-		$q="DELETE FROM ".$MyOpt["tbl"]."_droits WHERE groupe='$grp'";
+		$q="DELETE FROM ".PREFIX_TBL."_droits WHERE groupe='$grp'";
 		$sql->Delete($q);
 		$grp="";
 
@@ -98,17 +98,17 @@
 	if ( ($grp!="") && ($fonc=="copier") && (GetDroit("CreeGroupe")) )
 	{
 
-		$query="SELECT description FROM ".$MyOpt["tbl"]."_groupe WHERE groupe='$grp' LIMIT 1";
+		$query="SELECT description FROM ".PREFIX_TBL."_groupe WHERE groupe='$grp' LIMIT 1";
 		$res=$sql->QueryRow($query);
 
 		$form_grp=substr($grp,0,4)."2";
 
-		$q="INSERT INTO ".$MyOpt["tbl"]."_groupe SET groupe='$form_grp',description='".$res["description"]."'";
+		$q="INSERT INTO ".PREFIX_TBL."_groupe SET groupe='$form_grp',description='".$res["description"]."'";
 		$sql->Insert($q);
 
 
 		$t=array();		
-		$query="SELECT role FROM ".$MyOpt["tbl"]."_roles WHERE groupe='$grp'";
+		$query="SELECT role FROM ".PREFIX_TBL."_roles WHERE groupe='$grp'";
 		$sql->Query($query);
 		for($i=0; $i<$sql->rows; $i++)
 		{
@@ -117,7 +117,7 @@
 		}
 		foreach ($t as $i=>$d)
 		{
-	 		$q="INSERT INTO ".$MyOpt["tbl"]."_roles SET groupe='$form_grp',role='$d'";
+	 		$q="INSERT INTO ".PREFIX_TBL."_roles SET groupe='$form_grp',role='$d'";
 			$sql->Insert($q);
 		}		
 
@@ -131,7 +131,7 @@
 // ---- Supprime un utilisateur du groupe
 	if (($grp!="") && ($sup>0) && (GetDroit("ModifUserDroits")))
 	{
-		$q="DELETE FROM ".$MyOpt["tbl"]."_droits WHERE groupe='$grp' AND uid='$sup'";
+		$q="DELETE FROM ".PREFIX_TBL."_droits WHERE groupe='$grp' AND uid='$sup'";
 		$sql->Delete($q);
 		header('Location: /admin/groupes/gdetail?grp='.$grp, true, 303);
     	exit;
@@ -152,7 +152,7 @@
 	$tmpl_x->assign("form_grp",$grp);
 	$tmpl_x->assign("txtsearch",$search);
 
-	$query="SELECT description,principale FROM ".$MyOpt["tbl"]."_groupe WHERE groupe='$grp' LIMIT 1";
+	$query="SELECT description,principale FROM ".PREFIX_TBL."_groupe WHERE groupe='$grp' LIMIT 1";
 	$res=$sql->QueryRow($query);
 	
 	if (isset($res["description"]))
@@ -164,7 +164,7 @@
 // ---- Liste les roles
 	$tabRolesNok=$tabRoles;
 		
-	$query="SELECT * FROM ".$MyOpt["tbl"]."_roles WHERE groupe='$grp' ORDER BY role";
+	$query="SELECT * FROM ".PREFIX_TBL."_roles WHERE groupe='$grp' ORDER BY role";
 	$sql->Query($query);
 	for($i=0; $i<$sql->rows; $i++)
 	{
@@ -195,7 +195,7 @@
 
 // ---- Liste les utilisateurs
 	$tUser=array();
-	$query="SELECT uid FROM ".$MyOpt["tbl"]."_droits AS droits LEFT JOIN ".$MyOpt["tbl"]."_utilisateurs AS usr ON droits.uid=usr.id WHERE droits.groupe='$grp' ORDER BY usr.nom";
+	$query="SELECT uid FROM ".PREFIX_TBL."_droits AS droits LEFT JOIN ".PREFIX_TBL."_utilisateurs AS usr ON droits.uid=usr.id WHERE droits.groupe='$grp' ORDER BY usr.nom";
 	$sql->Query($query);
 	for($i=0; $i<$sql->rows; $i++)
 	{

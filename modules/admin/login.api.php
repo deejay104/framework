@@ -10,8 +10,8 @@
 		$ret["uid"]=0;
 		$ret["code"]="none";
 
-		$query = "SELECT id,prenom,nom,mail,creds FROM ".$MyOpt["tbl"]."_utilisateurs WHERE ((mail='".$myusr."' AND mail<>'') OR (initiales='".$myusr."' AND initiales<>'')) AND actif='oui' AND virtuel='non'";
-		$res = $sql->QueryRow($query);
+		$query = "SELECT id,prenom,nom,mail,creds FROM ".PREFIX_TBL."_utilisateurs WHERE ((mail=? AND mail<>'') OR (initiales=? AND initiales<>'')) AND actif='oui' AND virtuel='non'";
+		$res = $sql->QueryRowPrep($query,array($myusr,$myusr));
 
 		if ((isset($res["id"])) && ($res["id"]>0) && (password_verify($mypwd,$res["creds"])))
 		{
@@ -37,7 +37,7 @@
 			]);                           //   ne part pas quand on arrive d'un
 										//   lien externe (ex: email, Google)
 			
-			$query="UPDATE ".$MyOpt["tbl"]."_utilisateurs SET dte_login='".now()."' WHERE id='".$res["id"]."'";
+			$query="UPDATE ".PREFIX_TBL."_utilisateurs SET dte_login='".now()."' WHERE id='".$res["id"]."'";
 			$sql->Update($query);
 
 			$ret["message"]="Access granted";
@@ -50,7 +50,7 @@
 			$ret["message"]="Bad password";
 		}
 
-		$query="INSERT INTO ".$MyOpt["tbl"]."_login SET username='".addslashes($res["prenom"])." ".addslashes($res["nom"])."',srcip='".getip()."',status='".$ret["code"]."',dte_maj='".now()."',header='".substr(addslashes($_SERVER["HTTP_USER_AGENT"]),0,200)."',type='".json_encode($ret)."'";
+		$query="INSERT INTO ".PREFIX_TBL."_login SET username='".$sql->Esc($res["prenom"])." ".$sql->Esc($res["nom"])."',srcip='".getip()."',status='".$ret["code"]."',dte_maj='".now()."',header='".substr($sql->Esc($_SERVER["HTTP_USER_AGENT"]),0,200)."',type='".json_encode($ret)."'";
 		$sql->Insert($query);
 
 		return $ret;
@@ -95,13 +95,13 @@
 			]);                         //   ne part pas quand on arrive d'un
 										//   lien externe (ex: email, Google)
 
-			$query="UPDATE ".$MyOpt["tbl"]."_utilisateurs SET dte_login='".now()."' WHERE id='".$ret["uid"]."'";
-			$sql->Update($query);
+			$query="UPDATE ".PREFIX_TBL."_utilisateurs SET dte_login='".now()."' WHERE id=?";
+			$sql->UpdatePrep($query,array($ret["uid"]));
 
 			$ret["message"]="Access granted";
 
-			$query = "SELECT prenom,nom FROM ".$MyOpt["tbl"]."_utilisateurs WHERE id='".$ret["uid"]."'";
-			$res = $sql->QueryRow($query);
+			$query = "SELECT prenom,nom FROM ".PREFIX_TBL."_utilisateurs WHERE id=?";
+			$res = $sql->QueryRowPrep($query,array($ret["uid"]));
 			$username=addslashes($res["prenom"])." ".addslashes($res["nom"]);
 		}
 		else
@@ -112,7 +112,7 @@
 			$username="unkown";
 		}
 
-		$query="INSERT INTO ".$MyOpt["tbl"]."_login SET username='".$username."',srcip='".getip()."',status='".$ret["code"]."',dte_maj='".now()."',header='".substr(addslashes($_SERVER["HTTP_USER_AGENT"]),0,200)."',type='".json_encode($ret)."'";
+		$query="INSERT INTO ".PREFIX_TBL."_login SET username='".$sql->Esc($username)."',srcip='".getip()."',status='".$sql->Esc($ret["code"])."',dte_maj='".now()."',header='".substr($sql->Esc($_SERVER["HTTP_USER_AGENT"]),0,200)."',type='".json_encode($ret)."'";
 		$sql->Insert($query);
 
 		return $ret;

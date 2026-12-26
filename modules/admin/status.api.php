@@ -1,6 +1,6 @@
 <?php
 
-$query="SELECT value FROM ".$MyOpt["tbl"]."_config WHERE param='version'";
+$query="SELECT value FROM ".PREFIX_TBL."_config WHERE param='version'";
 $res=$sql->QueryRow($query);
 
 $status=false;
@@ -19,5 +19,3 @@ $result=array(
 );
 
 echo json_encode($result);
-
-?>

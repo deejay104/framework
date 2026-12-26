@@ -43,7 +43,7 @@
 
 		if ($purge=="yes")
 		{
-			$q="DELETE FROM ".$MyOpt["tbl"]."_config WHERE param='variable'";
+			$q="DELETE FROM ".PREFIX_TBL."_config WHERE param='variable'";
 			$sql->Delete($q);			
 		}
 
@@ -54,14 +54,14 @@
 		// $tmpl_x->parse("corps.msgok");
 		affInformation($ret,"ok");
 		$MyOpt=UpdateVariables($MyOptTab);
-		$MyOpt["tbl"]=PREFIX_TBL;
+		
 
 		header('Location: /admin/config', true, 303);
 		exit;
 	}
 
 // ---- Charge les variables
-	$q="SELECT * FROM ".$MyOpt["tbl"]."_config WHERE param='variable'";
+	$q="SELECT * FROM ".PREFIX_TBL."_config WHERE param='variable'";
 	$sql->Query($q);
 	for($i=0; $i<$sql->rows; $i++)
 	{
@@ -109,7 +109,7 @@
 			$tmpl_x->assign("param_var2", "valeur");
 			$tmpl_x->assign("param_txt", (isset($MyOpt[$nom])) ? $MyOpt[$nom] : $d);
 			$tmpl_x->assign("param_default", ($d=="") ? "<i>-vide-</i>" : $d);
-				$tmpl_x->assign("param_help", $MyOptHelp[$nom]);
+			$tmpl_x->assign("param_help", $MyOptHelp[$nom]);
 
 			$tmpl_x->parse("corps.lst_param");
 		}

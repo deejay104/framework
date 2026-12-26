@@ -39,7 +39,7 @@
 // ---- Execute les scripts
 	if (($fonc=="start") && ($id>0))
 	{
-		$query="SELECT * FROM ".$MyOpt["tbl"]."_cron WHERE id='".$id."'";
+		$query="SELECT * FROM ".PREFIX_TBL."_cron WHERE id='".$id."'";
 		$res=$sql->QueryRow($query);
 		
 		if ($res["id"]>0)
@@ -65,7 +65,7 @@
 				$gl_myprint_txt="Script non trouvé : ".$sql->data["script"];
 			}
 
-			$q="UPDATE ".$MyOpt["tbl"]."_cron SET lastrun='".now()."', nextrun='".date("Y-m-d H:i:s",time()+$res["schedule"]*60)."', txtretour='".$gl_res."', txtlog='".addslashes($gl_myprint_txt)."' WHERE id='".$gl_id."'";
+			$q="UPDATE ".PREFIX_TBL."_cron SET lastrun='".now()."', nextrun='".date("Y-m-d H:i:s",time()+$res["schedule"]*60)."', txtretour='".$gl_res."', txtlog='".addslashes($gl_myprint_txt)."' WHERE id='".$gl_id."'";
 			$sql->Update($q);
 
 			
@@ -95,7 +95,7 @@
 
 
 // ---- Charge la liste des taches planifiées
-	$query="SELECT * FROM ".$MyOpt["tbl"]."_cron";
+	$query="SELECT * FROM ".PREFIX_TBL."_cron";
 	$sql->Query($query);
 
 	$tabValeur=array();

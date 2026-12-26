@@ -15,7 +15,7 @@
 				{
 					if (is_numeric($varid))
 					{
-						$q="UPDATE ".$MyOpt["tbl"]."_utildonneesdef SET ordre='".$i."' WHERE id='".$varid."'";
+						$q="UPDATE ".PREFIX_TBL."_utildonneesdef SET ordre='".$i."' WHERE id='".$varid."'";
 						$sql->Update($q);
 					}
 	

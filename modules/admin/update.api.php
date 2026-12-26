@@ -24,7 +24,7 @@ function AjoutLog($txt)
 
 
 // ---- Charge la structure des tables de la version_compare
-    $MyOpt["tbl"]=PREFIX_TBL;
+    
     $ret["data"]=array();
     $ret["error"]=array();
 
@@ -108,40 +108,40 @@ function AjoutLog($txt)
     foreach($tabTmpl as $tab=>$fields)
     {
         // Tester si la table n'existe pas
-        if (!isset($tabProd[$MyOpt["tbl"]."_".$tab]))
+        if (!isset($tabProd[PREFIX_TBL."_".$tab]))
         {
             // ALTER TABLE `core_conso` ADD `id` INT UNSIGNED NULL DEFAULT NULL AUTO_INCREMENT FIRST, ADD PRIMARY KEY (`id`);
-            $q="CREATE TABLE `".$MyOpt["tbl"]."_".$tab."` (`id` int(10) UNSIGNED NULL AUTO_INCREMENT, PRIMARY KEY (`id`)) ENGINE=InnoDB CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;";
+            $q="CREATE TABLE `".PREFIX_TBL."_".$tab."` (`id` int(10) UNSIGNED NULL AUTO_INCREMENT, PRIMARY KEY (`id`)) ENGINE=InnoDB CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;";
             $res=$sql->Update($q);
             if ($res==-1)
             {
                 $ret["result"]="NOK";
                 $ret["status"]=500;
-                $ret["error"]["db"][]=AjoutLog($tabLang["lang_errorcreate"]." ".$MyOpt["tbl"]."_".$tab);
+                $ret["error"]["db"][]=AjoutLog($tabLang["lang_errorcreate"]." ".PREFIX_TBL."_".$tab);
             }
             else
             {
-                $ret["data"]["db"][]=AjoutLog($tabLang["lang_createtable"]." ".$MyOpt["tbl"]."_".$tab);
-                $tabProd[$MyOpt["tbl"]."_".$tab]["id"]["Type"]=(isset($fields["id"]["Type"])) ? $fields["id"]["Type"] : "int(10) UNSIGNED NULL AUTO_INCREMENT";
-                $tabProd[$MyOpt["tbl"]."_".$tab]["id"]["Index"]="PRIMARY";
+                $ret["data"]["db"][]=AjoutLog($tabLang["lang_createtable"]." ".PREFIX_TBL."_".$tab);
+                $tabProd[PREFIX_TBL."_".$tab]["id"]["Type"]=(isset($fields["id"]["Type"])) ? $fields["id"]["Type"] : "int(10) UNSIGNED NULL AUTO_INCREMENT";
+                $tabProd[PREFIX_TBL."_".$tab]["id"]["Index"]="PRIMARY";
             }
         }
 
         // Si la table existe ou qu'elle a pu être créée
-        if (isset($tabProd[$MyOpt["tbl"]."_".$tab]))
+        if (isset($tabProd[PREFIX_TBL."_".$tab]))
         {
             foreach($tabTmpl[$tab] as $field=>$d)
             {
                 // Vérifie si le champs existe
-                $none=(!isset($tabProd[$MyOpt["tbl"]."_".$tab][$field])) ? true : false;
+                $none=(!isset($tabProd[PREFIX_TBL."_".$tab][$field])) ? true : false;
 
                 $typeTmpl=$tabTmpl[$tab][$field]["Type"] ?? "int";
                 $indexTmpl=$tabTmpl[$tab][$field]["Index"] ?? 0;
                 $defaultTmpl=$tabTmpl[$tab][$field]["Default"] ?? "";
 
-                $typeProd=$tabProd[$MyOpt["tbl"]."_".$tab][$field]["Type"] ?? "int";
-                $defaultProd=$tabProd[$MyOpt["tbl"]."_".$tab][$field]["Default"] ?? "";
-                $indexProd=$tabProd[$MyOpt["tbl"]."_".$tab][$field]["Index"] ?? 0;
+                $typeProd=$tabProd[PREFIX_TBL."_".$tab][$field]["Type"] ?? "int";
+                $defaultProd=$tabProd[PREFIX_TBL."_".$tab][$field]["Default"] ?? "";
+                $indexProd=$tabProd[PREFIX_TBL."_".$tab][$field]["Index"] ?? 0;
 
 
                 // Le champ n'existe pas
@@ -155,17 +155,17 @@ function AjoutLog($txt)
                     {
                             $default="NULL";
                     }
-                    $q="ALTER TABLE `".$MyOpt["tbl"]."_".$tab."` ADD `".$field."` ".$typeTmpl." DEFAULT ".$default;
+                    $q="ALTER TABLE `".PREFIX_TBL."_".$tab."` ADD `".$field."` ".$typeTmpl." DEFAULT ".$default;
                     $res=$sql->Update($q);
                     if ($res==-1)
                     {
                             $ret["result"]="NOK";
                             $ret["status"]=500;
-                            $ret["error"]["db"][]=AjoutLog($tabLang["lang_errorcreate"]." ".$MyOpt["tbl"]."_".$tab.":".$field);
+                            $ret["error"]["db"][]=AjoutLog($tabLang["lang_errorcreate"]." ".PREFIX_TBL."_".$tab.":".$field);
                     }
                     else
                     {
-                            $ret["data"]["db"][]=AjoutLog($tabLang["lang_create"]." ".$MyOpt["tbl"]."_".$tab.":".$field." -> ". $typeTmpl);
+                            $ret["data"]["db"][]=AjoutLog($tabLang["lang_create"]." ".PREFIX_TBL."_".$tab.":".$field." -> ". $typeTmpl);
                     }
                 }
                 // Le champ n'a pas le bon type
@@ -180,104 +180,104 @@ function AjoutLog($txt)
                     {
                         $default="NULL";
                     }
-                    $q="ALTER TABLE `".$MyOpt["tbl"]."_".$tab."` MODIFY `".$field."` ".$typeTmpl." DEFAULT ".$default;
+                    $q="ALTER TABLE `".PREFIX_TBL."_".$tab."` MODIFY `".$field."` ".$typeTmpl." DEFAULT ".$default;
                     $res=$sql->Update($q);
                     if ($res==-1)
                     {
                         $ret["result"]="NOK";
                         $ret["status"]=500;
-                        $ret["error"]["db"][]=AjoutLog($tabLang["lang_errormodify"]." ".$MyOpt["tbl"]."_".$tab.":".$field." (".$q.")");
+                        $ret["error"]["db"][]=AjoutLog($tabLang["lang_errormodify"]." ".PREFIX_TBL."_".$tab.":".$field." (".$q.")");
                     }
                     else
                     {
-                        $ret["data"]["db"][]=AjoutLog($tabLang["lang_modify"]." ".$MyOpt["tbl"]."_".$tab.":".$field." -> ".$typeTmpl);
+                        $ret["data"]["db"][]=AjoutLog($tabLang["lang_modify"]." ".PREFIX_TBL."_".$tab.":".$field." -> ".$typeTmpl);
                     }
                 }
                 // Le champ n'a pas de valeur par défaut et n'est pas à NULL
-                else if ( ($indexTmpl!="PRIMARY") && ($tabProd[$MyOpt["tbl"]."_".$tab][$field]["Null"]=="NO") && (($defaultTmpl=="") || ($defaultTmpl=="NULL")) )
+                else if ( ($indexTmpl!="PRIMARY") && ($tabProd[PREFIX_TBL."_".$tab][$field]["Null"]=="NO") && (($defaultTmpl=="") || ($defaultTmpl=="NULL")) )
                 {
-                        $q="ALTER TABLE `".$MyOpt["tbl"]."_".$tab."` MODIFY `".$field."` ".$typeTmpl." NULL";
+                        $q="ALTER TABLE `".PREFIX_TBL."_".$tab."` MODIFY `".$field."` ".$typeTmpl." NULL";
                         $res=$sql->Update($q);
                         if ($res==-1)
                         {
                                 $ret["result"]="NOK";
                                 $ret["status"]=500;
-                                $ret["error"]["db"][]=AjoutLog($tabLang["lang_errormodify"]." ".$MyOpt["tbl"]."_".$tab.":".$field." -> NULL");
+                                $ret["error"]["db"][]=AjoutLog($tabLang["lang_errormodify"]." ".PREFIX_TBL."_".$tab.":".$field." -> NULL");
                         }
                         else
                         {
-                                $ret["data"]["db"][]=AjoutLog($tabLang["lang_changetonull"]." ".$MyOpt["tbl"]."_".$tab.":".$field." -> NULL");
+                                $ret["data"]["db"][]=AjoutLog($tabLang["lang_changetonull"]." ".PREFIX_TBL."_".$tab.":".$field." -> NULL");
                         }
                 }
                 // Le champs est à NULL et à une valeur par défaut
-                else if ( ($indexTmpl!="PRIMARY") && ($tabProd[$MyOpt["tbl"]."_".$tab][$field]["Null"]=="YES") && ($defaultTmpl!="NULL") && ($defaultTmpl!="") )
+                else if ( ($indexTmpl!="PRIMARY") && ($tabProd[PREFIX_TBL."_".$tab][$field]["Null"]=="YES") && ($defaultTmpl!="NULL") && ($defaultTmpl!="") )
                 {
 
-                    $q="UPDATE `".$MyOpt["tbl"]."_".$tab."` SET `".$field."`='".$defaultTmpl."' WHERE ".$field." IS NULL";
+                    $q="UPDATE `".PREFIX_TBL."_".$tab."` SET `".$field."`='".$defaultTmpl."' WHERE ".$field." IS NULL";
                         $res=$sql->Update($q);
 
                         
-                        $q="ALTER TABLE `".$MyOpt["tbl"]."_".$tab."` CHANGE `".$field."` `".$field."` ".$typeTmpl." NOT NULL DEFAULT '".$defaultTmpl."'";
+                        $q="ALTER TABLE `".PREFIX_TBL."_".$tab."` CHANGE `".$field."` `".$field."` ".$typeTmpl." NOT NULL DEFAULT '".$defaultTmpl."'";
                         $res=$sql->Update($q);
                         if ($res==-1)
                         {
                                 $ret["result"]="NOK";
                                 $ret["status"]=500;
-                                $ret["error"]["db"][]=AjoutLog($tabLang["lang_errormodify"]." ".$MyOpt["tbl"]."_".$tab.":".$field." -> NOT NULL (".$q.")");
+                                $ret["error"]["db"][]=AjoutLog($tabLang["lang_errormodify"]." ".PREFIX_TBL."_".$tab.":".$field." -> NOT NULL (".$q.")");
                         }
                         else
                         {
-                                $ret["data"]["db"][]=AjoutLog($tabLang["lang_changenonull"]." ".$MyOpt["tbl"]."_".$tab.":".$field." -> NOT NULL");
+                                $ret["data"]["db"][]=AjoutLog($tabLang["lang_changenonull"]." ".PREFIX_TBL."_".$tab.":".$field." -> NOT NULL");
                         }
                 }
                 // La valeur par défaut n'est pas la bonne
                 else if ( ($defaultTmpl!=$defaultProd) && ($defaultTmpl!="NULL") )
                 {
-                        $q="ALTER TABLE `".$MyOpt["tbl"]."_".$tab."` CHANGE `".$field."` `".$field."` ".$typeTmpl." NOT NULL DEFAULT '".$defaultTmpl."'";
+                        $q="ALTER TABLE `".PREFIX_TBL."_".$tab."` CHANGE `".$field."` `".$field."` ".$typeTmpl." NOT NULL DEFAULT '".$defaultTmpl."'";
                         $res=$sql->Update($q);
                         if ($res==-1)
                         {
                                 $ret["result"]="NOK";
                                 $ret["status"]=500;
-                                $ret["error"]["db"][]=AjoutLog($tabLang["lang_errormodify"]." ".$MyOpt["tbl"]."_".$tab.":".$field." (".$q.")");
+                                $ret["error"]["db"][]=AjoutLog($tabLang["lang_errormodify"]." ".PREFIX_TBL."_".$tab.":".$field." (".$q.")");
                         }
                         else
                         {
-                                $ret["data"]["db"][]=AjoutLog($tabLang["lang_modify"]." ".$MyOpt["tbl"]."_".$tab.":".$field." -> ".$typeTmpl." '".$defaultTmpl."'!='".$defaultProd);
+                                $ret["data"]["db"][]=AjoutLog($tabLang["lang_modify"]." ".PREFIX_TBL."_".$tab.":".$field." -> ".$typeTmpl." '".$defaultTmpl."'!='".$defaultProd);
                         }
                 }
 
-                if ( ( (!isset($tabProd[$MyOpt["tbl"]."_".$tab][$field]["Extra"])) || ($tabProd[$MyOpt["tbl"]."_".$tab][$field]["Extra"]!="auto_increment") ) && ($indexTmpl=="PRIMARY") )
+                if ( ( (!isset($tabProd[PREFIX_TBL."_".$tab][$field]["Extra"])) || ($tabProd[PREFIX_TBL."_".$tab][$field]["Extra"]!="auto_increment") ) && ($indexTmpl=="PRIMARY") )
                 {
                         // ALTER TABLE `core_tarifs` CHANGE `id` `id` INT(10) UNSIGNED NOT NULL AUTO_INCREMENT;
-                        $q="ALTER TABLE `".$MyOpt["tbl"]."_".$tab."` CHANGE `".$field."` `".$field."` int(10) UNSIGNED NULL AUTO_INCREMENT";
+                        $q="ALTER TABLE `".PREFIX_TBL."_".$tab."` CHANGE `".$field."` `".$field."` int(10) UNSIGNED NULL AUTO_INCREMENT";
                         $res=$sql->Update($q);
                         if ($res==-1)
                         {
                                 $ret["result"]="NOK";
                                 $ret["status"]=500;
-                                $ret["error"]["db"][]=AjoutLog($tabLang["lang_errormodify"]." ".$MyOpt["tbl"]."_".$tab.":".$field." AUTO INCREMENT (".$q.")");
+                                $ret["error"]["db"][]=AjoutLog($tabLang["lang_errormodify"]." ".PREFIX_TBL."_".$tab.":".$field." AUTO INCREMENT (".$q.")");
                         }
                         else
                         {
-                                $ret["data"]["db"][]=AjoutLog($tabLang["lang_addautoinc"]." ".$MyOpt["tbl"]."_".$tab.":".$field." AUTO INCREMENT");
+                                $ret["data"]["db"][]=AjoutLog($tabLang["lang_addautoinc"]." ".PREFIX_TBL."_".$tab.":".$field." AUTO INCREMENT");
                         }
                 }
 
                 // Index
                 if (($indexTmpl=="1") && ($indexProd=="0"))
                 {
-                        $q="ALTER TABLE `".$MyOpt["tbl"]."_".$tab."` ADD INDEX (`".$field."`)";
+                        $q="ALTER TABLE `".PREFIX_TBL."_".$tab."` ADD INDEX (`".$field."`)";
                         $res=$sql->Update($q);
                         if ($res==-1)
                         {
                                 $ret["result"]="NOK";
                                 $ret["status"]=500;
-                                $ret["data"]["db"][]=AjoutLog($tabLang["lang_errorcreateindex"]." ".$MyOpt["tbl"]."_".$tab.":".$field);
+                                $ret["data"]["db"][]=AjoutLog($tabLang["lang_errorcreateindex"]." ".PREFIX_TBL."_".$tab.":".$field);
                         }
                         else
                         {
-                                $ret["data"]["db"][]=AjoutLog($tabLang["lang_createindex"]." ".$MyOpt["tbl"]."_".$tab.":".$field);
+                                $ret["data"]["db"][]=AjoutLog($tabLang["lang_createindex"]." ".PREFIX_TBL."_".$tab.":".$field);
                         }
                 }
             }
@@ -349,11 +349,11 @@ function AjoutLog($txt)
 
 
 // ---- Applique les patchs
-    $MyOpt["tbl"]=PREFIX_TBL;
+    
     //$ret["data"][]=AjoutLog($tabLang["lang_patchcore"]);
 
     $tabPatch=array();
-    $q="SELECT * FROM ".$MyOpt["tbl"]."_config WHERE param='core'";
+    $q="SELECT * FROM ".PREFIX_TBL."_config WHERE param='core'";
     $sql->Query($q);
     for($i=0; $i<$sql->rows; $i++)
     {
@@ -376,7 +376,7 @@ function AjoutLog($txt)
                     if ($ok==0)
                     {
                             $ret["data"]["patch"][]=AjoutLog("Patch ".$p[1]);
-                            $q="INSERT INTO ".$MyOpt["tbl"]."_config SET param='core',value='".$num."',dte_creat='".now()."'";
+                            $q="INSERT INTO ".PREFIX_TBL."_config SET param='core',value='".$num."',dte_creat='".now()."'";
                             $sql->Insert($q);
                     }
                     else
@@ -390,7 +390,7 @@ function AjoutLog($txt)
     //$ret["data"]["patch"][]=AjoutLog($tabLang["lang_patch"]);
 
     $tabPatch=array();
-    $q="SELECT * FROM ".$MyOpt["tbl"]."_config WHERE param='patch'";
+    $q="SELECT * FROM ".PREFIX_TBL."_config WHERE param='patch'";
     $sql->Query($q);
     for($i=0; $i<$sql->rows; $i++)
     {
@@ -413,7 +413,7 @@ function AjoutLog($txt)
                     if ($ok==0)
                     {
                             $ret["data"]["patch"][]=AjoutLog("Patch ".$p[1]);
-                            $q="INSERT INTO ".$MyOpt["tbl"]."_config SET param='patch',value='".$num."',dte_creat='".now()."'";
+                            $q="INSERT INTO ".PREFIX_TBL."_config SET param='patch',value='".$num."',dte_creat='".now()."'";
                             $sql->Insert($q);
                     }
                     else
@@ -427,18 +427,18 @@ function AjoutLog($txt)
 // ---- Mise à jour de la base
     require(CORE_ROOT."/version.php");
     require(APP_ROOT."/version.php");
-    $query="SELECT id FROM ".$MyOpt["tbl"]."_config WHERE param='version'";
+    $query="SELECT id FROM ".PREFIX_TBL."_config WHERE param='version'";
     $res=$sql->QueryRow($query);
     $id=$res["id"];
 
     if ($id>0)
     {
-            $query="UPDATE ".$MyOpt["tbl"]."_config SET value='".$myrev."-".$core_version."',dte_creat='".now()."' WHERE id='".$id."'";
+            $query="UPDATE ".PREFIX_TBL."_config SET value='".$myrev."-".$core_version."',dte_creat='".now()."' WHERE id='".$id."'";
             $sql->Update($query);
     }
     else
     {
-            $query="INSERT INTO ".$MyOpt["tbl"]."_config SET param='version',value='".$myrev."-".$core_version."',dte_creat='".now()."'";
+            $query="INSERT INTO ".PREFIX_TBL."_config SET param='version',value='".$myrev."-".$core_version."',dte_creat='".now()."'";
             $sql->Insert($query);
     }
 

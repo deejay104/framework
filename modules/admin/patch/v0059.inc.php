@@ -1,6 +1,6 @@
 <?
 
-	$q="SELECT id,password FROM ".$MyOpt["tbl"]."_utilisateurs WHERE actif='oui' AND password<>'' AND creds IS NULL";
+	$q="SELECT id,password FROM ".PREFIX_TBL."_utilisateurs WHERE actif='oui' AND password<>'' AND creds IS NULL";
 	$sql->Query($q);
 	
 	$tabUser=array();
@@ -14,7 +14,7 @@
 
 	foreach($tabUser as $id=>$pwd)
 	{
-		$q="UPDATE ".$MyOpt["tbl"]."_utilisateurs SET creds='".password_hash($pwd, PASSWORD_BCRYPT, array('cost' => 12))."' WHERE id='".$id."'";
+		$q="UPDATE ".PREFIX_TBL."_utilisateurs SET creds='".password_hash($pwd, PASSWORD_BCRYPT, array('cost' => 12))."' WHERE id='".$id."'";
 		$sql->Update($q);
 	}
 

@@ -25,30 +25,13 @@
 
 // ---- Check permission
 	if (!GetDroit($folder->val("group_write")))
-	  { header("HTTP/1.0 401 Unauthorized"); exit; }
+	{ ApiForbiden("",$folder->val("group_write")); }
+
 
 // ---- Duplicate paper
 	if ($fonc=="duplicate")
 	{
 		$newpaper=new paper_core(0,$sql);
-
-		/*
-		"id_folder"=>Array("type" => "number", "index"=>1),
-		"title"=>Array("type" => "varchar", "len"=>100),
-		"refid"=>Array("type" => "numeric","default"=>0),
-		"version"=>Array("type" => "numeric","default"=>1),
-		"controlled"=>Array("type" => "bool", "default"=>"non"),
-		"nature"=>Array("type" => "enum", "default"=>"GEN"),
-		"status"=>Array("type" => "enum", "default"=>"open"),
-		"mandatory"=>Array("type" => "bool", "default"=>"non"),
-		"dte_start"=>Array("type" => "date"),
-		"dte_end"=>Array("type" => "date"),
-		"dte_review"=>Array("type" => "date"),
-		"uid_checked"=>Array("type" => "numeric"),
-		"dte_checked"=>Array("type" => "datetime"),
-		"uid_approved"=>Array("type" => "numeric"),
-		"dte_approved"=>Array("type" => "datetime"),
-*/
 
 		$newpaper->valid("id_folder",$paper->val("id_folder"));
 		$newpaper->valid("title",$paper->val("title"));

@@ -12,7 +12,6 @@
 	
 	$res=array();
 
-	// $lst=ListeObjets($sql,"ameliorations",array("id"),array("actif"=>"oui","uid_creat"=>$gl_uid));
 	$lst=ListActiveAmeliorations($sql);
 
 	foreach($lst as $i=>$d)

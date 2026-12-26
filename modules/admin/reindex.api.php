@@ -69,11 +69,11 @@ function AjoutLog($txt)
 				{
 					$ret["result"]="NOK";
 					$ret["status"]=200;
-					$ret["error"]["db"][]=AjoutLog("Erreur suppression index ".$MyOpt["tbl"]."_".$tab.":".$field);	
+					$ret["error"]["db"][]=AjoutLog("Erreur suppression index ".PREFIX_TBL."_".$tab.":".$field);	
 				}
 				else
 				{
-					$ret["data"]["db"][]=AjoutLog("Suppresion Index ".$MyOpt["tbl"]."_".$tab.":".$field);	
+					$ret["data"]["db"][]=AjoutLog("Suppresion Index ".PREFIX_TBL."_".$tab.":".$field);	
 				}
 			}
 		}

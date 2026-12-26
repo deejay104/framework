@@ -47,7 +47,7 @@
 
 
 // ---- Variables
-	$MyOpt["tbl"]=PREFIX_TBL;
+	
 
 	$mod=checkVar("mod","varchar");
 	$rub=checkVar("rub","varchar",50);
@@ -113,8 +113,8 @@
 		$myusr=preg_replace("/[\"'<>\\\;]/i","",$myusr);
 		$mypwd=$_SERVER["PHP_AUTH_PW"];
 
-		$query = "SELECT id,creds FROM ".$MyOpt["tbl"]."_utilisateurs WHERE (mail='".$myusr."' OR initiales='".$myusr."') AND actif='oui'";
-		$res = $sql->QueryRow($query);
+		$query = "SELECT id,creds FROM ".PREFIX_TBL."_utilisateurs WHERE (mail=? OR initiales=?) AND actif='oui'";
+		$res = $sql->QueryRowPrep($query,array($myusr,$myusr));
 
 		if ($res["id"]>0)
 		{
@@ -144,7 +144,7 @@
 	}
 	else if (($mod=="admin") && ($rub=="update"))
 	{
-		$query = "SELECT * FROM ".$MyOpt["tbl"]."_config";
+		$query = "SELECT * FROM ".PREFIX_TBL."_config";
 		$res = $sql->QueryRow($query);
 		
 		if (!is_array($res))

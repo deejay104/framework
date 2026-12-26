@@ -45,7 +45,7 @@
 	$tabTitre["description"]["aff"]=$tabLang["lang_description"];
 	$tabTitre["description"]["width"]=400;
 
-	$query="SELECT groupe,description FROM ".$MyOpt["tbl"]."_groupe ORDER BY groupe";
+	$query="SELECT groupe,description FROM ".PREFIX_TBL."_groupe ORDER BY groupe";
 	$sql->Query($query);
 
 	$tabValeur=array();

@@ -738,10 +738,10 @@ function ListActiveUsers($sql,$order="",$tabtype=array(),$type="",$typeall="")
 			$s=",";
 		}
 		
-		$query.=", (SELECT COUNT(*) FROM ".$MyOpt["tbl"]."_droits AS droits LEFT JOIN ".$MyOpt["tbl"]."_roles AS roles ON droits.groupe=roles.groupe OR roles.groupe='ALL' WHERE roles.role IN (".$lsttype.") AND droits.uid=usr.id) AS nb ";
+		$query.=", (SELECT COUNT(*) FROM ".PREFIX_TBL."_droits AS droits LEFT JOIN ".PREFIX_TBL."_roles AS roles ON droits.groupe=roles.groupe OR roles.groupe='ALL' WHERE roles.role IN (".$lsttype.") AND droits.uid=usr.id) AS nb ";
 	}
 
-	$query.="FROM ".$MyOpt["tbl"]."_utilisateurs AS usr ";
+	$query.="FROM ".PREFIX_TBL."_utilisateurs AS usr ";
 
 	$query.="WHERE (";
 	$query.="actif='oui'";
@@ -815,10 +815,10 @@ function ListUsers($sql,$fields=array(),$crit=array(),$perm=array(),$order=array
 			$type.=$s."'".$t."'";
 			$s=",";
 		}
-		$query.=", (SELECT COUNT(*) FROM ".$MyOpt["tbl"]."_droits AS droits LEFT JOIN ".$MyOpt["tbl"]."_roles AS roles ON droits.groupe=roles.groupe OR roles.groupe='ALL' WHERE roles.role IN (".$type.") AND droits.uid=usr.id) AS nb ";
+		$query.=", (SELECT COUNT(*) FROM ".PREFIX_TBL."_droits AS droits LEFT JOIN ".PREFIX_TBL."_roles AS roles ON droits.groupe=roles.groupe OR roles.groupe='ALL' WHERE roles.role IN (".$type.") AND droits.uid=usr.id) AS nb ";
 	}
 
-	$query.=" FROM ".$MyOpt["tbl"]."_utilisateurs AS usr ";
+	$query.=" FROM ".PREFIX_TBL."_utilisateurs AS usr ";
 
 	$query.="WHERE (";
 	$query.="actif='oui'";
@@ -867,7 +867,7 @@ function ListActiveMails($sql)
 {
 	global $MyOpt;
 	$lstuser=array();
-	$query="SELECT id FROM ".$MyOpt["tbl"]."_utilisateurs WHERE actif='oui' AND virtuel='non' AND mail<>'' AND notification='oui'";
+	$query="SELECT id FROM ".PREFIX_TBL."_utilisateurs WHERE actif='oui' AND virtuel='non' AND mail<>'' AND notification='oui'";
 	$sql->Query($query);
 	
 	for($i=0; $i<$sql->rows; $i++)
@@ -895,10 +895,10 @@ function AffListeMembres($sql,$form_uid,$name,$type="",$sexe="",$order="std",$vi
 			$s=",";
 		}
 		
-		$query.=", (SELECT COUNT(*) FROM ".$MyOpt["tbl"]."_droits AS droits LEFT JOIN ".$MyOpt["tbl"]."_roles AS roles ON droits.groupe=roles.groupe OR roles.groupe='ALL' WHERE roles.role IN (".$type.") AND droits.uid=usr.id) AS nb ";
+		$query.=", (SELECT COUNT(*) FROM ".PREFIX_TBL."_droits AS droits LEFT JOIN ".PREFIX_TBL."_roles AS roles ON droits.groupe=roles.groupe OR roles.groupe='ALL' WHERE roles.role IN (".$type.") AND droits.uid=usr.id) AS nb ";
 	}
 
-	$query.="FROM ".$MyOpt["tbl"]."_utilisateurs AS usr ";
+	$query.="FROM ".PREFIX_TBL."_utilisateurs AS usr ";
 	$query.="WHERE actif='oui' ";
 	$query.=(($virtuel=="non") ? "AND virtuel='non' " : "");
 	// $query.=(($type!="") ? "AND type='$type' " : "");

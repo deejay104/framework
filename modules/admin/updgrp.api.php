@@ -35,8 +35,8 @@
 		$id=checkVar("id","array");
 //$ret["query"]=array();
 
-		$q="DELETE FROM ".$MyOpt["tbl"]."_roles WHERE groupe='".$grp."' AND autorise='".$aut."'";
-		$res=$sql->Delete($q);
+		$q="DELETE FROM ".PREFIX_TBL."_roles WHERE groupe=? AND autorise=?";
+		$res=$sql->DeletePrep($q,array($grp,$aut));
 			//$ret["query"][]=$q;
 
 		if (count($id)>0)
@@ -44,11 +44,11 @@
 
 			foreach ($_POST['id'] as $role)
 			{
-				$q="DELETE FROM ".$MyOpt["tbl"]."_roles WHERE groupe='".$grp."' AND role='".$role."'";
+				$q="DELETE FROM ".PREFIX_TBL."_roles WHERE groupe='".$grp."' AND role='".$role."'";
 				$res=$sql->Delete($q);
 				//$ret["query"][]=$q;
 
-				$q="INSERT INTO ".$MyOpt["tbl"]."_roles SET groupe='".$grp."',role='".$role."',autorise='".$aut."', uid_creat=".$gl_uid.",uid_maj='".$gl_uid."',dte_creat='".now()."',dte_maj='".now()."'";
+				$q="INSERT INTO ".PREFIX_TBL."_roles SET groupe='".$grp."',role='".$role."',autorise='".$aut."', uid_creat=".$gl_uid.",uid_maj='".$gl_uid."',dte_creat='".now()."',dte_maj='".now()."'";
 				$sql->Insert($q);
 				//$ret["query"][]=$q;
 			}

@@ -1,7 +1,7 @@
 <?
 
 	$q=array();
-	$q[]="DELETE FROM ".$MyOpt["tbl"]."_config WHERE param='version'";
+	$q[]="DELETE FROM ".PREFIX_TBL."_config WHERE param='version'";
 
   	foreach($q as $i=>$query)
 	{

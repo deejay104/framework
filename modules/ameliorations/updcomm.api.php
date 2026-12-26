@@ -13,7 +13,7 @@
 	$res=array();
 
 	$data=json_decode(file_get_contents('php://input'), true);
-error_log(print_r($data,true));
+
 	if (count($data)>0)
 	{
 		$id=$data["fid"];

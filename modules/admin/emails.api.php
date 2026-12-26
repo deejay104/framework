@@ -35,7 +35,7 @@
 
 	foreach($tabMails as $name=>$d)
 	{
-		$query="SELECT id FROM ".$MyOpt["tbl"]."_mailtmpl WHERE nom='".$name."'";
+		$query="SELECT id FROM ".PREFIX_TBL."_mailtmpl WHERE nom='".$name."'";
 		$res=$sql->QueryRow($query);
 
 		if ((isset($res["id"])) && ($res["id"]>0))
@@ -43,20 +43,20 @@
 			if ($fonc=="init")
 			{
 				$ret["data"].=AjoutLog("- Reset: ".$name);
-				$q="UPDATE ".$MyOpt["tbl"]."_mailtmpl SET titre='".addslashes($d["titre"])."', corps='".addslashes($d["mail"])."', balise='".$d["balise"]."',uid_maj='".$gl_uid."', dte_maj='".now()."' WHERE id=".$res["id"];
+				$q="UPDATE ".PREFIX_TBL."_mailtmpl SET titre='".addslashes($d["titre"])."', corps='".addslashes($d["mail"])."', balise='".$d["balise"]."',uid_maj='".$gl_uid."', dte_maj='".now()."' WHERE id=".$res["id"];
 				$sql->Update($q);
 			}
 			else
 			{
 				$ret["data"].=AjoutLog("- Update: ".$name);
-				$q="UPDATE ".$MyOpt["tbl"]."_mailtmpl SET balise='".$d["balise"]."',uid_maj='".$gl_uid."', dte_maj='".now()."' WHERE id=".$res["id"];
+				$q="UPDATE ".PREFIX_TBL."_mailtmpl SET balise='".$d["balise"]."',uid_maj='".$gl_uid."', dte_maj='".now()."' WHERE id=".$res["id"];
 				$sql->Update($q);
 			}
 		}
 		else
 		{
 			$ret["data"].=AjoutLog("- Insert: ".$name);
-			$q="INSERT INTO ".$MyOpt["tbl"]."_mailtmpl SET nom='".$name."',titre='".addslashes($d["titre"])."', corps='".addslashes($d["mail"])."', balise='".$d["balise"]."', uid_creat='".$gl_uid."', dte_creat='".now()."',uid_maj='".$gl_uid."', dte_maj='".now()."'";
+			$q="INSERT INTO ".PREFIX_TBL."_mailtmpl SET nom='".$name."',titre='".addslashes($d["titre"])."', corps='".addslashes($d["mail"])."', balise='".$d["balise"]."', uid_creat='".$gl_uid."', dte_creat='".now()."',uid_maj='".$gl_uid."', dte_maj='".now()."'";
 			$sql->Insert($q);
 		}
 	}

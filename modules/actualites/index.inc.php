@@ -36,50 +36,6 @@
 	$favid=checkVar("favid","numeric");
 	$setfav=checkVar("setfav","numeric");
 	
-// ---- Enregistre le post
-
-	if ($fonc==$tabLang["lang_post"])
-	{
-		$form_titre=checkVar("form_titre","varchar");
-		$form_message=checkVar("form_message","text");
-
-		if (($form_message!="") || ($id>0))
-		{
-			$td=array(
-				"titre"=>addslashes(strip_tags($form_titre)),
-				"message"=>addslashes(strip_tags($form_message)),
-				"uid_maj"=>$gl_uid,
-				"dte_maj"=>now()
-				);		
-
-			if ($id>0)
-			{
-				$query="SELECT mail,uid_creat FROM `".$MyOpt["tbl"]."_actualites` WHERE id='".$id."'";
-				$res = $sql->QueryRow($query);
-				if ($res["mail"]=="draft")
-				{
-					$td["mail"]="non";
-				}
-
-				if ( (GetDroit("ModifActualite")) || ( ($gl_uid==$res["uid_creat"]) && ((time()-strtotime($d["dte_creat"])<3600) || ($res["mail"]=="draft")) ) )
-				{
-					$sql->Edit("actualites",$MyOpt["tbl"]."_actualites",$id,$td);
-				}
-			}
-			else
-			{
-				$td["uid_creat"]=$gl_uid;
-				$td["uid_creat"]=$gl_uid;
-				$td["dte_creat"]=now();	
-				$sql->Edit("actualites",$MyOpt["tbl"]."_actualites",0,$td);
-			}
-			$id=0;
-
-		}
-
-		header('Location: /', true, 303);
-    	exit;
-	}
 
 // ---- Avatar
 	$lstdoc=ListDocument($sql,$gl_uid,"avatar");
@@ -97,16 +53,10 @@
 // ---- Mettre une actualité en favori
 	if ($favid>0)
 	{
-		$query="UPDATE ".$MyOpt["tbl"]."_actualites SET favori='".$setfav."' WHERE id='$favid'";
+		$query="UPDATE ".PREFIX_TBL."_actualites SET favori='".$sql->Esc($setfav)."' WHERE id='".$sql->Esc($favid)."'";
 		$res = $sql->Update($query);
 	}
 
-
-// ---- url de l'api
-	$tmpl_x->assign("site_title",$MyOpt["site_title"]);
-	$tmpl_x->assign("apiurlget",geturlapi("actualites","actualites","get","q=1"));
-	$tmpl_x->assign("apiurlpost",geturlapi("actualites","actualites","post","q=1"));
-	$tmpl_x->assign("apiurldel",geturlapi("actualites","actualites","del","q=1"));
 
 // ---- Affiche les échéances
 	$lstdte=ListEcheance($sql,$gl_uid);
@@ -190,15 +140,13 @@
 
 	if ($id>0)
 	{
-		$query="SELECT titre,message FROM `".$MyOpt["tbl"]."_actualites` WHERE id='$id'";
+		$query="SELECT titre,message FROM `".PREFIX_TBL."_actualites` WHERE id='$id'";
 		$res = $sql->QueryRow($query);
 		$tmpl_x->assign("news_title", $res["titre"]);
 		$tmpl_x->assign("news_message", $res["message"]);
 	}
 
-	// $tmpl_x->assign("news_title_clear", $tabLang["lang_newpost"]);
-	$tmpl_x->assign("news_message_clear", $tabLang["lang_newmsg"]);
-	$tmpl_x->assign("form_id", $id);
+	$tmpl_x->assign("id", $id);
 	$tmpl_x->assign("idstart", $idstart);
 	
 	

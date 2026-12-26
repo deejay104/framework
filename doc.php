@@ -44,7 +44,7 @@
 
 
 // ---- Variables
-	$MyOpt["tbl"]=PREFIX_TBL;
+	
 
 	if (($id==0) && ($docid==0))
 	{

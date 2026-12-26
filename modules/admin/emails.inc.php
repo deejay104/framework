@@ -48,7 +48,7 @@
 		)
 	);
 
-	$query="SELECT id,nom,titre FROM ".$MyOpt["tbl"]."_mailtmpl ORDER BY nom";
+	$query="SELECT id,nom,titre FROM ".PREFIX_TBL."_mailtmpl ORDER BY nom";
 	$sql->Query($query);
 
 	$tabValeur=array();

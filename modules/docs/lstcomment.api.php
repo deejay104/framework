@@ -2,10 +2,10 @@
 
 // ---- Refuse l'accès en direct
 	if ((!isset($token)) || ($token==""))
-	  { header("HTTP/1.0 401 Unauthorized"); exit; }
+	{ ApiUnauthorized(); }
 
 	if (!GetDroit("AccesDocuments"))
-	  { header("HTTP/1.0 401 Unauthorized"); exit; }
+	{ ApiForbiden("","AccesDocuments"); }
 
 // ---- List all papers from a folder
 	require_once (CORE_ROOT."/class/document.inc.php");
@@ -16,9 +16,10 @@
 	$paper=new paper_core($id,$sql);
 	$folder=new folder_core($paper->val("id_folder"),$sql);
 	if (!GetDroit($folder->val("group_read")))
-	  { header("HTTP/1.0 401 Unauthorized"); exit; }
+	{ ApiForbiden("",$folder->val("group_read")); }
 
-	
+	  
+	  
 	$lst=ListActiveComments($id,$sql);
 
 	$result=array(

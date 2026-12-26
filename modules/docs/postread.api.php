@@ -1,7 +1,7 @@
 <?php
 // ---- Refuse l'accès en direct
 	if ((!isset($token)) || ($token==""))
-	  { header("HTTP/1.0 401 Unauthorized"); exit; }
+	{ ApiUnauthorized(); }
 
 // ---- 
 	$sql->show=false;
@@ -16,18 +16,15 @@
 
 	if ($id==0)
 	{
-		$result["status"]=500;
-		$result["error"]="Id missing";
-		echo json_encode($result);	
-		exit;
+		ApiBadRequest("","Missing ID");
 	}
 
 	$paper=new paper_core($id,$sql);
 	$folder=new folder_core($paper->val("id_folder"),$sql);
 
 	if (!GetDroit($folder->val("group_read")))
-	  { header("HTTP/1.0 401 Unauthorized"); exit; }
-
+	{ ApiForbiden("",$folder->val("group_read")); }
+  
 	$read=new paper_read_core(0,$sql);
 	$read->valid("id_paper",$id);
 	$read->valid("uid",$gl_uid);

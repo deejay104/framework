@@ -2,7 +2,7 @@
 
 
 // ---- Refuse l'accès en direct
-	if ((!isset($token)) || ($token==""))
+    if ((!isset($token)) || ($token==""))
     { ApiUnauthorized(); }
 
 // ---- Permissions d'accès
@@ -30,10 +30,10 @@ function AjoutLog($txt)
     $ret["error"]=array();
 
 // ---- Applique les patchs
-    $MyOpt["tbl"]=PREFIX_TBL;
+    
 
     $tabPatch=array();
-    $q="SELECT * FROM ".$MyOpt["tbl"]."_config WHERE param='core'";
+    $q="SELECT * FROM ".PREFIX_TBL."_config WHERE param='core'";
     $sql->Query($q);
     for($i=0; $i<$sql->rows; $i++)
     {
@@ -56,7 +56,7 @@ function AjoutLog($txt)
                     if ($ok==0)
                     {
                             $ret["data"]["patch"][]=AjoutLog("Patch ".$p[1]);
-                            $q="INSERT INTO ".$MyOpt["tbl"]."_config SET param='core',value='".$num."',dte_creat='".now()."'";
+                            $q="INSERT INTO ".PREFIX_TBL."_config SET param='core',value='".$num."',dte_creat='".now()."'";
                             $sql->Insert($q);
                     }
                     else
@@ -70,7 +70,7 @@ function AjoutLog($txt)
     //$ret["data"]["patch"][]=AjoutLog($tabLang["lang_patch"]);
 
     $tabPatch=array();
-    $q="SELECT * FROM ".$MyOpt["tbl"]."_config WHERE param='patch'";
+    $q="SELECT * FROM ".PREFIX_TBL."_config WHERE param='patch'";
     $sql->Query($q);
     for($i=0; $i<$sql->rows; $i++)
     {
@@ -93,7 +93,7 @@ function AjoutLog($txt)
                     if ($ok==0)
                     {
                             $ret["data"]["patch"][]=AjoutLog("Patch ".$num);
-                            $q="INSERT INTO ".$MyOpt["tbl"]."_config SET param='patch',value='".$num."',dte_creat='".now()."'";
+                            $q="INSERT INTO ".PREFIX_TBL."_config SET param='patch',value='".$num."',dte_creat='".now()."'";
                             $sql->Insert($q);
                     }
                     else

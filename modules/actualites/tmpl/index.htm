@@ -69,20 +69,17 @@
 
         <!-- Zone de rédaction -->
         <div id="actualitesNouveau">
-          <form name="actualites" method="post" action="{path_root}/actualites" enctype="multipart/form-data">
 			<INPUT type="hidden" id="id" name="id" value="{id}">
 
             <div class="compose-box">
               <div id="myavatar" class="feed-avatar"></div>
               <div class="compose-form">
-                <input type="text" class="form-control form-input" name="form_titre" placeholder="Titre de l'actualité…" style="margin-bottom:8px;" value="{news_title}">
-                <textarea name="form_message" class="form-control form-input" placeholder="Quoi de neuf ?" rows="2">{news_message}</textarea>
+                <input type="text" class="form-control form-input" id="form_titre" placeholder="Titre de l'actualité…" style="margin-bottom:8px;" value="{news_title}">
+                <textarea id="form_message" class="form-control form-input" placeholder="Quoi de neuf ?" rows="2">{news_message}</textarea>
                 <div class="compose-toolbar">
-                  <label for="file" class="btn-photo">
-                    <i class="mdi mdi-camera"></i> Photo
-                  </label>
+                  <label for="file" class="btn-photo"><i class="mdi mdi-camera"></i> Photo</label>
                   <input id="file" type="file" style="display:none">
-                  <input name="fonc" class="btn btn-primary btn-sm" type="submit" value="{lang_post}" style="margin-left:auto; border-radius:6px;">
+                  <button id="publish" class="btn btn-primary btn-sm" style="margin-left:auto; border-radius:6px;">{lang_post}</button>
                 </div>
 				<div id="uploadDoc" class="upload">
 					<div id="uploadProgress" style="display:none; text-align:center; font-size:0.82rem; color:#718096;"></div>
@@ -90,7 +87,6 @@
               </div>
             </div>
 
-          </form>
         </div>
 
         <!-- Fil d'actualités (injecté par JS) -->
@@ -258,7 +254,6 @@
 		console.log("click");
         $("#file").click();
     });
-
     // file selected
     $("#file").change(function(){
         var fd = new FormData();
@@ -278,7 +273,7 @@
 
 		$.ajax({
 			url: '{apiurlpost}&type=file&id='+document.getElementById("id").value,
-			type: 'post',
+			type: 'POST',
 			data: formdata,
 			contentType: false,
 			processData: false,
@@ -301,7 +296,7 @@
 		var num = Number(len);
 		num = num + 1;
 		
-		if (data.status=="ok")
+		if (data.status==200)
 		{
 			if (data.type=="image")
 			{
@@ -313,7 +308,6 @@
 			}
 			$("#thumbnail_"+num).append(data.link);
 			document.getElementById("id").value=data.id;
-			console.log(data.id);
 		}
 		else
 		{
@@ -340,6 +334,33 @@
 	});
 
 
+	// Publish news
+	$("#publish").click(function(){
+		console.log("publish");
+		data = {};
+		data["titre"]=$('#form_titre').val();
+		data["message"]=$('#form_message').val();
+
+		$.post('/api/v1/actualites/actualite?id='+$("#id").val(), data)
+		.done(function(data) {
+			$('#form_titre').val("");
+			$('#form_message').val("");
+			$('#news_'+data.id).css("display",'none');
+			affNews(data);
+		})
+		.fail(function(data) {
+			console.log(data);
+			if (data.responseJSON)
+			{
+				showToast("API Error","Erreur dans la réponse de l'API: "+data.responseJSON.message,"error");				
+			}
+			else
+			{
+				showToast("API Error","Erreur dans la réponse de l'API","error");
+			}
+		});
+
+	});
 
 	function loadNews(id,limit,search,mid=0,fav=0)
 	{
@@ -348,7 +369,7 @@
 
 		$.ajax({
 			type: 'GET',
-			url: '{apiurlget}&id='+id+'&mid='+mid+'&fav='+fav+'&limit='+limit+'&search='+search,
+			url: '/api/v1/actualites/actualite?id='+id+'&mid='+mid+'&fav='+fav+'&limit='+limit+'&search='+search,
 			dataType: 'JSON',
 
 			success: function(response) {
@@ -358,70 +379,74 @@
 				{
 					$.each(response.news, function (index, value) {
 
-						var isPinned = value.favori > 0;
-           				var aff_avatar=getAvatar(value.avatar,value.displayname);
-
-						txt = '<div id="news_'+value.id+'" class="feed-item'+(isPinned ? ' pinned' : '')+'">';
-						txt += '<div class="feed-avatar">'+aff_avatar+'</div>';
-						txt += '<div class="feed-body">';
-
-						// Titre + actions
-						txt += '<div class="feed-title">';
-						if (isPinned) {
-							txt += '<span class="pin-badge"><i class="mdi mdi-star" style="font-size:.7rem;"></i> Rappel</span>';
-						}
-						txt += '<span>'+value.title+'</span>';
-
-						// Boutons d'action (visibles au hover via CSS)
-						txt += '<span class="feed-actions" id="edit_'+value.id+'">';
-						if (value.setfav=="yes") {
-							if (isPinned) {
-								txt += "<a href='#' onclick='setFav("+value.id+",0);' title='Désépingler'><i class='mdi mdi-star'></i></a>";
-							} else {
-								txt += "<a href='#' onclick='setFav("+value.id+",1);' title='Épingler'><i class='mdi mdi-star-outline'></i></a>";
-							}
-						}
-						if (value.edit=="ok")   txt += "<a href='#' onclick='editNews("+value.id+");' title='Modifier'><i class='mdi mdi-pencil'></i></a>";
-						if (value.delete=="ok") txt += "<a href='' onclick='delNews("+value.id+");' title='Supprimer'><i class='mdi mdi-delete'></i></a>";
-						txt += '</span>';
-						txt += '</div>'; // .feed-title
-
-						// Méta
-						txt += '<div class="feed-meta">'+value.author+'<span class="sep">·</span><i class="mdi mdi-clock-outline" style="font-size:.8rem;"></i>'+value.date+'</div>';
-
-						// Contenu
-						txt += '<p class="feed-text">'+value.message+'</p>';
-						txt += '</div></div>';
-
-						if (isPinned) {
-							$("#news").prepend(txt);
-						} else {
-							$("#news").append(txt);
-						}
+						affNews(value);
 						lastid = value.id;
 					});
 				}
 				aff=0;
 			},
 			error: function(response) {
-				console.log("error");
+				showToast("API Error","Erreur dans la réponse de l'API","error");
 				console.log(response);
 			}
 		});
+	}
+
+	function affNews(value)
+	{
+		var isPinned = value.favori > 0;
+		var aff_avatar=getAvatar(value.avatar,value.displayname);
+
+		txt = '<div id="news_'+value.id+'" class="feed-item'+(isPinned ? ' pinned' : '')+'">';
+		txt += '<div class="feed-avatar">'+aff_avatar+'</div>';
+		txt += '<div class="feed-body">';
+
+		// Titre + actions
+		txt += '<div class="feed-title">';
+		if (isPinned) {
+			txt += '<span class="pin-badge"><i class="mdi mdi-star" style="font-size:.7rem;"></i> Rappel</span>';
+		}
+		txt += '<span>'+value.title+'</span>';
+
+		// Boutons d'action (visibles au hover via CSS)
+		txt += '<span class="feed-actions" id="edit_'+value.id+'">';
+		if (value.setfav=="yes") {
+			if (isPinned) {
+				txt += "<button onclick='setFav("+value.id+",0);' title='Désépingler'><i class='mdi mdi-star'></i></button>";
+			} else {
+				txt += "<button onclick='setFav("+value.id+",1);' title='Épingler'><i class='mdi mdi-star-outline'></i></button>";
+			}
+		}
+		if (value.edit=="ok")   txt += "<button onclick='editNews("+value.id+");' title='Modifier'><i class='mdi mdi-pencil'></i></button>";
+		if (value.delete=="ok") txt += "<button onclick='delNews("+value.id+");' title='Supprimer'><i class='mdi mdi-delete'></i></button>";
+		txt += '</span>';
+		txt += '</div>'; // .feed-title
+
+		// Méta
+		txt += '<div class="feed-meta">'+value.author+'<span class="sep">·</span><i class="mdi mdi-clock-outline" style="font-size:.8rem;"></i>'+value.date+'</div>';
+
+		// Contenu
+		txt += '<p class="feed-text">'+value.message+'</p>';
+		txt += '</div></div>';
+
+		if ((isPinned) || (value.status==201)) {
+			$("#news").prepend(txt);
+		} else {
+			$("#news").append(txt);
+		}		
 	}
 
 	function delNews(id)
 	{
 		var is_confirmed = confirm("Souhaitez-vous supprimer cette actualité ?");
 		if (is_confirmed) { 
-			
 			$.ajax({
-				type: 'GET',
-				url: '{apiurldel}&id='+id,
+				type: 'DELETE',
+				url: '/api/v1/actualites/actualite?id='+id,
 				dataType: 'JSON',
 
 				success: function(response) {
-					document.getElementById('news_'+id).style.display='none';
+					$('#news_'+id).css("display",'none');
 				}
 			});
 		}
@@ -429,7 +454,29 @@
 	}
 	function editNews(id)
 	{
-		window.location.replace("/?id="+id);
+		$.ajax({
+			type: 'PATCH',
+			url: '/api/v1/actualites/actualite?id='+id,
+			dataType: 'JSON',
+
+			success: function(data) {
+				$('#id').val(id);
+				$('#form_titre').val(data.titre);
+				$('#form_message').val(data.message);
+			},
+			fail: function(data) {
+				console.log(data);
+				if (data.responseJSON)
+				{
+					showToast("API Error","Erreur dans la réponse de l'API: "+data.responseJSON.message,"error");				
+				}
+				else
+				{
+					showToast("API Error","Erreur dans la réponse de l'API","error");
+				}
+			},
+		});
+
 	}
 	function setFav(id,fav)
 	{

@@ -70,7 +70,7 @@
 	require (CORE_ROOT."/class/user.inc.php");
 
 // ---- Se connecte � la base MySQL
-	$MyOpt["tbl"]=PREFIX_TBL;
+	
 	require (CORE_ROOT."/class/mysql.inc.php");
 
 	$sql = new mysql_core($mysqluser, $mysqlpassword, $hostname, $db);
@@ -101,7 +101,7 @@
 	$module="modules";
 
 // ---- Execute les taches planifi�es
-	$query="SELECT * FROM ".$MyOpt["tbl"]."_cron WHERE actif='oui' AND (nextrun<='".now()."' OR nextrun IS NULL)";
+	$query="SELECT * FROM ".PREFIX_TBL."_cron WHERE actif='oui' AND (nextrun<='".now()."' OR nextrun IS NULL)";
 	$sql_cron->Query($query);
 
 	for($gl_cron_i=0; $gl_cron_i<$sql_cron->rows; $gl_cron_i++)
@@ -122,7 +122,7 @@
 		echo $gl_myprint_txt;
 		echo "-----------------------------\n\n";
 
-		$q="UPDATE ".$MyOpt["tbl"]."_cron SET lastrun='".now()."', nextrun='".date("Y-m-d H:i:s",time()+$sql_cron->data["schedule"]*60)."', txtretour='".$gl_res."', txtlog='".addslashes($gl_myprint_txt)."' WHERE id='".$sql_cron->data["id"]."'";
+		$q="UPDATE ".PREFIX_TBL."_cron SET lastrun='".now()."', nextrun='".date("Y-m-d H:i:s",time()+$sql_cron->data["schedule"]*60)."', txtretour='".$gl_res."', txtlog='".addslashes($gl_myprint_txt)."' WHERE id='".$sql_cron->data["id"]."'";
 		$sql->Update($q);
 	}
 

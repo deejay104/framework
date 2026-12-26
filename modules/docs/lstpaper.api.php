@@ -2,10 +2,10 @@
 
 // ---- Refuse l'accès en direct
 	if ((!isset($token)) || ($token==""))
-	  { header("HTTP/1.0 401 Unauthorized"); exit; }
+	{ ApiUnauthorized(); }
 
 	if (!GetDroit("AccesDocuments"))
-	  { header("HTTP/1.0 401 Unauthorized"); exit; }
+	{ ApiForbiden("","AccesDocuments"); }
 
 // ---- List all papers from a folder
 	require_once (CORE_ROOT."/class/folder.inc.php");
@@ -38,7 +38,7 @@
 	$q ="SELECT doc.*,r.dte_read,t.id AS tag FROM ".PREFIX_TBL."_doc_paper AS doc ";
 	$q.="LEFT JOIN ".PREFIX_TBL."_doc_read AS r ON doc.id=r.id_paper ";
 	$q.="LEFT JOIN ".PREFIX_TBL."_tags AS t ON doc.id=t.id_obj AND t.type_obj='paper' ";
-	$q.="WHERE doc.actif='oui' ".(($id>0) ? "AND doc.id_folder=".$id : "")." ".(($idtag>0) ? "AND t.id_tag=".$idtag : "")." ORDER BY doc.".$sort;
+	$q.="WHERE doc.actif='oui' ".(($id>0) ? "AND doc.id_folder=".$sql->Esc($id) : "")." ".(($idtag>0) ? "AND t.id_tag=".$sql->Esc($idtag) : "")." ORDER BY doc.".$sql->Esc($sort);
 
 	$sql->Query($q);
 
