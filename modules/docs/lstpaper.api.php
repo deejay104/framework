@@ -4,8 +4,8 @@
 	if ((!isset($token)) || ($token==""))
 	{ ApiUnauthorized(); }
 
-	if (!GetDroit("AccesDocuments"))
-	{ ApiForbiden("","AccesDocuments"); }
+	if (!GetDroit("docs.access"))
+	{ ApiForbiden("","docs.access"); }
 
 // ---- List all papers from a folder
 	require_once (CORE_ROOT."/class/folder.inc.php");

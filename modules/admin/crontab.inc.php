@@ -26,7 +26,8 @@
 <?php
 
 // ---- Vérifie le droit d'accès
-	if (!GetDroit("AccesConfigCrontab")) { FatalError($tabLang["lang_accessdenied"]." (AccesConfigCrontab)"); }
+	if (!GetDroit("admin.crontab.access")) 
+	{ FatalError($tabLang["lang_accessdenied"]." (admin.crontab.access)"); }
 
 	$id=checkVar("id","numeric");
 	

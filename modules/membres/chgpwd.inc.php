@@ -35,15 +35,15 @@
 	else
 	  { $usr = new user_core(0,$sql,false); }
 
-	if ((!GetMyId($id)) && (!GetDroit("ModifUserPassword")))
+	if ((!GetMyId($id)) && (!GetDroit("membres.password.update")))
 	{
-		FatalError("Accès non autorisé (ModifUserPassword)");
+		FatalError("Accès non autorisé (membres.password.update)");
 	}
 
 // ---- Modification du mot de passe
-	if ( ($fonc=="Enregistrer") && ($form_newmdp!="") && ($form_newmdp!="**NONE**") && ( ((GetMyId($id)) && ($form_oldmdp!="")) || (GetDroit("ModifUserPassword")) ) )
+	if ( ($fonc=="Enregistrer") && ($form_newmdp!="") && ($form_newmdp!="**NONE**") && ( ((GetMyId($id)) && ($form_oldmdp!="")) || (GetDroit("membres.password.update")) ) )
 	{
-		if (($usr->CheckPassword($form_oldmdp)) || (GetDroit("ModifUserPassword")))
+		if (($usr->CheckPassword($form_oldmdp)) || (GetDroit("membres.password.update")))
 		{
 			$ret=$usr->SavePassword($form_newmdp);
 			if ($ret=="") 
@@ -101,7 +101,7 @@
 	// foreach($usr->data as $k=>$v)
 	  // { $tmpl_x->assign("form_$k", $usr->aff($k,$typeaff)); }
 
-	if (!GetDroit("ModifUserPassword"))
+	if (!GetDroit("membres.password.update"))
 	{
 		$tmpl_x->parse("corps.oldpwd"); 
 	}
@@ -111,16 +111,16 @@
 	}
 
 
-	if ((GetMyId($id)) || (GetDroit("ModifUser")))
+	if ((GetMyId($id)) || (GetDroit("membres.membre.update")))
 	  { $tmpl_x->parse("infos.modification"); }
 
-	if (GetDroit("CreeUser"))
+	if (GetDroit("membres.membre.create"))
 	  { $tmpl_x->parse("infos.ajout"); }
 
-	if ((GetDroit("DesactiveUser")) && ($usr->actif=="oui"))
+	if ((GetDroit("membres.membre.disable")) && ($usr->actif=="oui"))
 	  { $tmpl_x->parse("infos.desactive"); }
 
-	if ((GetDroit("SupprimeUser")) && ($usr->actif=="off"))
+	if ((GetDroit("membres.membre.delete")) && ($usr->actif=="off"))
 	  { $tmpl_x->parse("infos.suppression"); }
 
 // ---- Messages

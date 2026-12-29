@@ -4,88 +4,135 @@
 // ---------------------------------------------------------------------------------------------
 
 // ---- Liste des roles disponibles
-$tabRoles["AccesExport"]="Accès à la page des exports";
-$tabRoles["AccesConfiguration"]="Accès au module de configuration";
-$tabRoles["AccesConfigVar"]="Accès à la page de configuration des variables";
-$tabRoles["AccesConfigBase"]="Accès à la page de configuration des variables";
-$tabRoles["AccesConfigExport"]="Autorise l'import/Export de la configuration";
-$tabRoles["AccesConfigGroupes"]="Accès à la page de configuration des groupes";
-$tabRoles["AccesConfigDonneesUser"]="Accès à la page de configuration des données utilisateurs personnalisées";
-$tabRoles["AccesConfigCrontab"]="Accès à la page de gestion des taches planifiées";
-$tabRoles["AccesConfigEmails"]="Accès à la page de gestion des template d'emails";
+$tabRolesOld["AccesConfiguration"]="admin.access";
+$tabRolesOld["AccesConfigVar"]="admin.config.access";
+$tabRolesOld["AccesConfigBase"]="admin.base.access";
+$tabRolesOld["AccesConfigExport"]="admin.export.access";
+$tabRolesOld["AccesConfigGroupes"]="admin.groupes.access";
+$tabRolesOld["AccesConfigDonneesUser"]="admin.utildonnees.access";
+$tabRolesOld["AccesConfigCrontab"]="admin.crontab.access";
+$tabRolesOld["AccesConfigEmails"]="admin.emails.access";
 
-$tabRoles["ModifGroupe"]="Modification d'un groupe (roles et informations)";
-$tabRoles["ModifActualite"]="Modifier une actualite";
-$tabRoles["ModifActualiteFavori"]="Mettre une actualite en favori";
+$tabRolesOld["CreeGroupe"]="admin.groupes.create";
+$tabRolesOld["ModifGroupe"]="admin.groupes.update";
+$tabRolesOld["ModifActualite"]="actualites.actualite.update";
+$tabRolesOld["ModifActualiteFavori"]="actualites.favori.update";
 
-$tabRoles["CreeFamille"]="Créer une famille";
-$tabRoles["CreeGroupe"]="Créer un nouveau groupe";
+$tabRolesOld["SupprimeActualite"]="actualites.actualite.delete";
+$tabRolesOld["SupprimeGroupe"]="admin.groupes.delete";
 
-$tabRoles["SupprimeActualite"]="Suppression d'une actualite";
-$tabRoles["SupprimeMessage"]="Supprimer un message dans le module document";
-$tabRoles["SupprimeGroupe"]="Supprimer un groupe";
+$tabRoles["admin.access"]="Accès au module de configuration";
+$tabRoles["admin.config.access"]="Accès à la page de configuration des variables";
+$tabRoles["admin.base.access"]="Accès à la page de configuration des variables";
+$tabRoles["admin.export.access"]="Autorise l'import/Export de la configuration";
+$tabRoles["admin.groupes.access"]="Accès à la page de configuration des groupes";
+$tabRoles["admin.groupes.delete"]="Supprimer un groupe";
+$tabRoles["admin.utildonnees.access"]="Accès à la page de configuration des données utilisateurs personnalisées";
+$tabRoles["admin.utildonnees.delete"]="Supprime une entrée de données utilisateur";
+$tabRoles["admin.utildonnees.update"]="Modifier une entrée de données utilisateur";
+$tabRoles["admin.crontab.access"]="Accès à la page de gestion des taches planifiées";
+$tabRoles["admin.emails.access"]="Accès à la page de gestion des template d'emails";
+
+$tabRoles["admin.groupes.create"]="Créer un nouveau groupe";
+$tabRoles["admin.groupes.update"]="Modification d'un groupe (roles et informations)";
+
+$tabRoles["actualites.actualite.update"]="Modifier une actualite";
+$tabRoles["actualites.actualite.delete"]="Suppression d'une actualite";
+$tabRoles["actualites.favori.update"]="Mettre une actualite en favori";
 
 // ---- Documents
-$tabRoles["CreeDossier"]="Créer un nouveau dossier dans le module document";
-$tabRoles["ModifDossier"]="Modification d'un classeur dans le module document";
-$tabRoles["AccesDocuments"]="Accès au module de documents";
-$tabRoles["AccesDocument"]="Accès au détail d'un document";
-$tabRoles["VisuDocument"]="Visualisation de tous les documents";
-$tabRoles["VisuUserDocument"]="Visualisation des documents des utilisateurs";
-$tabRoles["SupprimeDocument"]="Autorisation de supprimer tous les documents";
-$tabRoles["VisuLastDocument"]="Visualisation des derniers documents sur la page d'actualité";
-$tabRoles["ApproveDocument"]="Approuver un document controlé";
+$tabRolesOld["CreeDossier"]="docs.folder.create";
+$tabRolesOld["ModifDossier"]="docs.folder.update";
+$tabRolesOld["AccesDocuments"]="docs.access";
+$tabRolesOld["VisuDocument"]="docs.document.all.read";
+$tabRolesOld["VisuUserDocument"]="docs.document.membre.read";
+$tabRolesOld["SupprimeDocument"]="docs.document.delete";
+$tabRolesOld["VisuLastDocument"]="docs.document.last.read";
+$tabRolesOld["ApproveDocument"]="docs.document.approve";
+
+
+$tabRoles["docs.folder.create"]="Créer un nouveau dossier dans le module document";
+$tabRoles["docs.folder.update"]="Modification d'un dossier dans le module document";
+$tabRoles["docs.access"]="Accès au module de documents";
+$tabRoles["docs.document.all.read"]="Visualisation de tous les documents";
+$tabRoles["docs.document.membre.read"]="Visualisation des documents des utilisateurs";
+$tabRoles["docs.document.delete"]="Autorisation de supprimer tous les documents";
+$tabRoles["docs.document.last.read"]="Visualisation des derniers documents sur la page d'actualité";
+$tabRoles["docs.document.approve"]="Approuver un document controlé";
 
 
 // ---- Users
-$tabRoles["AccesMembre"]="Accès au détail d'un membre";
-$tabRoles["AccesMembres"]="Accès à la liste des membres";
-$tabRoles["AccesMembresVirtuel"]="Accès à la liste des membres virtuels";
-$tabRoles["AccesMesInformations"]="Accès à la page de modification de ses informations";
+$tabRolesOld["AccesMembres"]="membres.membre.list";
+$tabRolesOld["AccesMembre"]="membres.membre.read";
+$tabRolesOld["AccesMembresVirtuel"]="membres.virtuel.read";
+$tabRolesOld["CreeUser"]="membres.membre.create";
+$tabRolesOld["ModifUser"]="membres.membre.update";
+$tabRolesOld["ModifUserAll"]="membres.membre.all.update";
+$tabRolesOld["ModifUserInfos"]="membres.infos.update";
+$tabRolesOld["ModifUserDonnees"]="membres.donnees.update";
+$tabRolesOld["ModifUserPassword"]="membres.password.update";
+$tabRolesOld["ModifUserDroits"]="membres.droits.update";
+$tabRolesOld["ModifUserVirtuel"]="membres.virtuel.update";
+$tabRolesOld["ModifUserGroupe"]="membres.groupe.update";
+$tabRolesOld["ModifUserDocument"]="membres.document.update";
+$tabRolesOld["ModifUserEcheance"]="membres.echeance.update";
+$tabRolesOld["VisuUserEcheance"]="membres.echeance.read";
+$tabRolesOld["SupprimeUtilDonnees"]="admin.utildonnees.delete";
+$tabRolesOld["ModifUtilDonnees"]="admin.utildonnees.update";
+$tabRolesOld["DesactiveUser"]="membres.membre.disable";
+$tabRolesOld["ListeUserSupprime"]="membres.deleted.read";
+$tabRolesOld["ListeUserDesactive"]="membres.disabled.read";
+$tabRolesOld["SupprimeUser"]="membres.membre.delete";
 
 
-$tabRoles["CreeUser"]="Créer un nouveau membre";
+$tabRoles["membres.membre.list"]="Accès à la liste des membres";
+$tabRoles["membres.membre.read"]="Accès au détail d'un membre";
+$tabRoles["membres.virtuel.read"]="Accès à la liste des membres virtuels";
+$tabRoles["membres.membre.create"]="Créer un nouveau membre";
+$tabRoles["membres.membre.update"]="Ouvre la modification des informations des utilisateurs";
+$tabRoles["membres.membre.all.update"]="Modification de toutes les entrées d'un utilisateur";
+$tabRoles["membres.infos.update"]="Modification des informations générales d'un utilisateur";
+$tabRoles["membres.donnees.update"]="Modification des données complémentaires des utilisateurs";
+$tabRoles["membres.password.update"]="Modifier les mots de passe des utilisateurs";
+$tabRoles["membres.droits.update"]="Modifier les droits des utilisateurs";
+$tabRoles["membres.virtuel.update"]="Modifier le champs utilisateur virtuel";
+$tabRoles["membres.groupe.update"]="Modifier le groupe principal d'un utilisateur";
+$tabRoles["membres.document.update"]="Modifier les documents d'un utilisateur";
+$tabRoles["membres.echeance.update"]="Modifier les echances d'un utilisateur";
+$tabRoles["membres.echeance.read"]="Voir les echances d'un utilisateur";
+$tabRoles["membres.membre.disable"]="Désactiver un membre";
+$tabRoles["membres.deleted.read"]="Autorise l'affichage des membres supprimés";
+$tabRoles["membres.disabled.read"]="Autorise l'affichage des membres désactivés";
+$tabRoles["membres.membre.delete"]="Supprimer un membre";
 
-$tabRoles["ModifUser"]="Ouvre la modification des informations des utilisateurs";
-$tabRoles["ModifUserAll"]="Modification de toutes les entrées d'un utilisateur";
-$tabRoles["ModifUserInfos"]="Modification des informations générales d'un utilisateur";
-$tabRoles["ModifUserDonnees"]="Modification des données complémentaires des utilisateurs";
-$tabRoles["ModifUserPassword"]="Modifier les mots de passe des utilisateurs";
-$tabRoles["ModifUserDroits"]="Modifier les droits des utilisateurs";
-$tabRoles["ModifUserVirtuel"]="Modifier le champs utilisateur virtuel";
-$tabRoles["ModifUserGroupe"]="Modifier le groupe principal d'un utilisateur";
-$tabRoles["ModifUserDocument"]="Modifier les documents d'un utilisateur";
-$tabRoles["ModifUserEcheance"]="Modifier les echances d'un utilisateur";
-$tabRoles["VisuUserEcheance"]="Voir les echances d'un utilisateur";
-
-$tabRoles["SupprimeUtilDonnees"]="Supprime une entrée de données utilisateur";
-$tabRoles["ModifUtilDonnees"]="Modifier une entrée de données utilisateur";
-
-
-$tabRoles["DesactiveUser"]="Désactiver un membre";
-$tabRoles["Desactive"]="Désactiver une ressource (avion)";
-
-$tabRoles["ListeUserSupprime"]="Autorise l'affichage des membres supprimés";
-$tabRoles["ListeUserDesactive"]="Autorise l'affichage des membres désactivés";
-
-$tabRoles["SupprimeUser"]="Supprimer un membre";
 
 
 // ---- Améliorations
 
-$tabRoles["AccesAmeliorations"]="Accès à la liste des améliorations";
-$tabRoles["AccesAmelioration"]="Accès aux fiche d'amélioration";
-$tabRoles["CreeAmelioration"]="Créer une fiche d'amélioration";
-$tabRoles["CreeAmeliorationCommentaire"]="Créer une réponse à une amélioration";
-$tabRoles["ModifAmelioration"]="Modifier une fiche d'amélioration";
-$tabRoles["ModifAmeliorationStatus"]="Modifier le status d'une amélioration";
-$tabRoles["SupprimeAmelioration"]="Supprimer un membre";
-$tabRoles["NotifAmelioration"]="Membre à notifier lors de la modification d'une amélioration";
+$tabRolesOld["AccesAmeliorations"]="ameliorations.amelioration.list";
+$tabRolesOld["AccesAmelioration"]="ameliorations.amelioration.read";
+$tabRolesOld["CreeAmelioration"]="ameliorations.amelioration.create";
+$tabRolesOld["CreeAmeliorationCommentaire"]="ameliorations.commentaire.create";
+$tabRolesOld["ModifAmelioration"]="ameliorations.amelioration.update";
+$tabRolesOld["ModifAmeliorationStatus"]="ameliorations.status.update";
+$tabRolesOld["SupprimeAmelioration"]="ameliorations.amelioration.delete";
+$tabRolesOld["NotifAmelioration"]="ameliorations.membre.notify";
+
+$tabRoles["ameliorations.amelioration.list"]="Accès à la liste des améliorations";
+$tabRoles["ameliorations.amelioration.read"]="Accès aux fiche d'amélioration";
+$tabRoles["ameliorations.amelioration.create"]="Créer une fiche d'amélioration";
+$tabRoles["ameliorations.commentaire.create"]="Créer une réponse à une amélioration";
+$tabRoles["ameliorations.amelioration.update"]="Modifier une fiche d'amélioration";
+$tabRoles["ameliorations.status.update"]="Modifier le status d'une amélioration";
+$tabRoles["ameliorations.amelioration.delete"]="Supprimer un membre";
+$tabRoles["ameliorations.membre.notify"]="Membre à notifier lors de la modification d'une amélioration";
 
 
 // ---- Echéances
-$tabRoles["AccesConfigEcheances"]="Accès à la gestion des échéances";
-$tabRoles["NotifEcheance"]="Personne à mettre en copie des notifications d'échéance";
+$tabRolesOld["AccesConfigEcheances"]="admin.echeances.access";
+$tabRolesOld["NotifEcheance"]="membres.echeance.notify";
 
+$tabRoles["admin.echeances.access"]="Accès à la gestion des échéances";
+$tabRoles["membres.echeance.notify"]="Personne à mettre en copie des notifications d'échéance";
 
 ?>

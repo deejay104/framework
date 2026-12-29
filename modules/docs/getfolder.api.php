@@ -1,11 +1,12 @@
 <?php
-
 // ---- Refuse l'accès en direct
 	if ((!isset($token)) || ($token==""))
-	  { header("HTTP/1.0 401 Unauthorized"); exit; }
+	{ ApiUnauthorized(); }
 
-	if (!GetDroit("AccesDocuments"))
-	  { header("HTTP/1.0 401 Unauthorized"); exit; }
+// ---- Permissions d'accès
+	if (!GetDroit("docs.access")) 
+	{ ApiForbiden("Forbidden access","docs.access");  }
+
 
 // ---- List all papers from a folder
 	require_once (CORE_ROOT."/class/folder.inc.php");
@@ -15,9 +16,8 @@
 	$folder=new folder_core($id,$sql);
 
 	if (!GetDroit($folder->val("group_read")))
-	  { header("HTTP/1.0 401 Unauthorized"); exit; }
-
-	
+    { ApiForbiden("Forbidden access",$folder->val("group_read"));  }
+  	
 	$result=array();
 	$result=$folder->export();
 

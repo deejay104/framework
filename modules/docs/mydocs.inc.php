@@ -21,8 +21,8 @@
 
 <?php
 
-	if (!GetDroit("AccesDocuments"))
-	  { FatalError("Accès non autorisé (AccesDocuments)"); }
+	if (!GetDroit("docs.access"))
+	  { FatalError("Accès non autorisé (docs.access)"); }
 
 // --- Load folder's permission
 	require_once (CORE_ROOT."/class/folder.inc.php");
@@ -33,7 +33,7 @@
 	// addPageMenu($corefolder,$mod,"Rechercher",geturl("docs","recherche",""),"icn32_rechercher.png",false,"","showSearch();");
 
 // ---- Affiche la liste des utilisateurs
-	if ((GetDroit("ModifUserAll")) || (GetDroit("ModifUserDocument")))
+	if ((GetDroit("membres.membre.all.update")) || (GetDroit("membres.document.update")))
 	{
 		$uid=checkVar("id","numeric");
 		if ($uid==0)

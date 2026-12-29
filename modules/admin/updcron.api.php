@@ -4,8 +4,8 @@
     { ApiUnauthorized(); }
 
 // ---- Permissions d'accès
-    if (!GetDroit("AccesConfigCrontab")) 
-    { ApiForbiden("Forbidden access","AccesConfigCrontab");  }
+    if (!GetDroit("admin.crontab.access")) 
+    { ApiForbiden("Forbidden access","admin.crontab.access");  }
 
 
 // ---- Vérifie les paramètres

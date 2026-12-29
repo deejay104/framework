@@ -3,8 +3,8 @@
 	if ((!isset($token)) || ($token==""))
 	{ ApiUnauthorized(); }
 
-	if (!GetDroit("CreeDossier"))
-	{ ApiForbiden("","CreeDossier"); }
+	if (!GetDroit("docs.folder.create"))
+	{ ApiForbiden("","docs.folder.create"); }
   
 // ---- 
 	$sql->show=false;

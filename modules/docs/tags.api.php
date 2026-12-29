@@ -4,11 +4,8 @@
 if ((!isset($token)) || ($token==""))
 { ApiUnauthorized(); }
 
-if (!GetDroit("AccesDocuments"))
-{ ApiForbiden("","AccesDocuments"); }
-
-//if (!GetDroit("ModifFormation"))
-//{ header("HTTP/1.0 401 Unauthorized"); exit; }
+if (!GetDroit("docs.access"))
+{ ApiForbiden("","docs.access"); }
 
 require_once (CORE_ROOT."/class/tags.inc.php");
 

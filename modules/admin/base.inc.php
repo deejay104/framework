@@ -28,7 +28,8 @@
 <?php
 	
 // ---- Vérifie le droit d'accès
-	if (!GetDroit("AccesConfigBase")) { FatalError("Accès non autorisé (AccesConfigBase)"); }
+	if (!GetDroit("admin.base.access")) 
+    { FatalError("Accès non autorisé (admin.base.access)"); }
 
 // ---- Affiche le menu
 	$aff_menu="";

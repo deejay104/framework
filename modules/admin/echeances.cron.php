@@ -20,7 +20,7 @@
 	}
 
 	$tabPre=array();
-	$lst=ListActiveUsers($sql,"",array("NotifEcheance"),"");
+	$lst=ListActiveUsers($sql,"",array("membres.echeance.notify"),"");
 	foreach($lst as $i=>$id)
 	{
 		$usr = new user_core($id,$sql,false,true);

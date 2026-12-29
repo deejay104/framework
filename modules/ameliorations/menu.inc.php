@@ -8,15 +8,15 @@
 		addPageMenu($corefolder,$mod,$tabLang["lang_list"],geturl("ameliorations","index",""),"mdi-keyboard-backspace");
 	}
 // ---- Affiche les menus
-	if (GetDroit("CreeAmelioration"))
+	if (GetDroit("ameliorations.amelioration.create"))
 	{
 		addPageMenu($corefolder,$mod,$tabLang["lang_new"],geturl("ameliorations","detail","id=0"),"");
 	}
-	if ((GetDroit("ModifAmelioration")) && ($id>0))
+	if ((GetDroit("ameliorations.amelioration.update")) && ($id>0))
 	{
 		addPageMenu($corefolder,$mod,$tabLang["lang_modify"],geturl("ameliorations","detail","fonc=modifier&id=".$id),"",($fonc=="modifier") ? true : false);
 	}	
-	if ((GetDroit("SupprimeAmelioration")) && ($id>0))
+	if ((GetDroit("ameliorations.amelioration.delete")) && ($id>0))
 	{
 		addPageMenu($corefolder,$mod,$tabLang["lang_delete"],geturl("ameliorations","detail","fonc=supprimer&id=".$id),"",false,"","","outline-danger");
 	}

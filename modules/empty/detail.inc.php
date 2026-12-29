@@ -54,7 +54,7 @@
 
 	}
 // ---- Supprimer
-	if (($fonc=="supprimer") && ($id>0) && (GetDroit("SupprimeAmelioration")))
+	if (($fonc=="supprimer") && ($id>0) && (GetDroit("ameliorations.amelioration.delete")))
 	{
 		$prj=new project_class($id,$sql);
 		$prj->Delete();

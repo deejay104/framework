@@ -20,13 +20,13 @@
 ?>
 
 <?php
-	if ( (!GetDroit("AccesDocuments")) && (!GetMyId($id)) )
-	  { FatalError("Accès non autorisé (AccesDocuments)"); }
+	if ( (!GetDroit("docs.access")) && (!GetMyId($id)) )
+	{ FatalError("Accès non autorisé (docs.access)"); }
 
 
 // ---- Affiche les bouttons
 	// addPageMenu($corefolder,$mod,"Rechercher",geturl("docs","recherche",""),"icn32_rechercher.png",false,"","showSearch();");
-	if (GetDroit("CreeDossier"))
+	if (GetDroit("docs.folder.create"))
 	{
 		addPageMenu($corefolder,$mod,"Nouveau dossier","","",false,"","createFolder();");
 	}

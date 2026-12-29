@@ -4,8 +4,8 @@
     { ApiUnauthorized(); }
 
 // ---- Permissions d'accès
-    if (!GetDroit("AccesConfigBase")) 
-    { ApiForbiden("Forbidden access","AccesConfigBase");  }
+    if (!GetDroit("admin.base.access")) 
+    { ApiForbiden("Forbidden access","admin.base.access");  }
 
 
 // ---- 

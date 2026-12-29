@@ -4,8 +4,8 @@
 	if ((!isset($token)) || ($token==""))
 	{ ApiUnauthorized(); }
 
-	if (!GetDroit("AccesDocuments"))
-	{ ApiForbiden("","AccesDocuments"); }
+	if (!GetDroit("docs.access"))
+	{ ApiForbiden("","docs.access"); }
 
 // ---- List all folders
 	require_once (CORE_ROOT."/class/folder.inc.php");
@@ -21,7 +21,7 @@
 		{
 			$result["data"][$ii]=$d;
 			$result["data"][$ii]["description"]=nl2br($d["description"]);
-			$result["data"][$ii]["edit"]=((GetDroit($d["group_write"])) && (GetDroit("ModifDossier")) ) ? 1 : 0;
+			$result["data"][$ii]["edit"]=((GetDroit($d["group_write"])) && (GetDroit("docs.folder.update")) ) ? 1 : 0;
 			
 			$ii++;
 		}

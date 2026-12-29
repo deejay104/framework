@@ -21,7 +21,8 @@
 
 <?php
 	require_once (CORE_ROOT."/class/amelioration.inc.php");
-	if (!GetDroit("AccesAmelioration")) { FatalError("Accès non autorisé (AccesAmelioration)"); }
+	if (!GetDroit("ameliorations.amelioration.read")) 
+	{ FatalError("Accès non autorisé (ameliorations.amelioration.read)"); }
 
 // ---- Vérifie les variables
 	$id=checkVar("id","numeric");
@@ -54,7 +55,7 @@
 
 	}
 // ---- Supprimer
-	if (($fonc=="supprimer") && ($id>0) && (GetDroit("SupprimeAmelioration")))
+	if (($fonc=="supprimer") && ($id>0) && (GetDroit("ameliorations.amelioration.delete")))
 	{
 		$pb=new amelioration_core($id,$sql);
 		$pb->Delete();
@@ -62,7 +63,7 @@
 	}
 
 // ---- Sauver une réponse
-	if ( ($fonc=="Poster") && ($id>0) && (GetDroit("CreeAmeliorationCommentaire")) )
+	if ( ($fonc=="Poster") && ($id>0) && (GetDroit("ameliorations.commentaire.create")) )
 	{
 		$form_desc=checkVar("form_desc","varchar");
 
@@ -90,11 +91,11 @@
 	}
 	
 // ---- Modifie les infos
-	if (($id==0) && (GetDroit("CreeAmelioration")))
+	if (($id==0) && (GetDroit("ameliorations.amelioration.create")))
 	{
 		$typeaff="form";
 	}
-	else if (($fonc=="modifier") && (GetDroit("ModifAmelioration")))
+	else if (($fonc=="modifier") && (GetDroit("ameliorations.amelioration.update")))
 	{
 		$typeaff="form";
 	}

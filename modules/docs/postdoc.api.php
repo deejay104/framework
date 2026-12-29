@@ -14,7 +14,7 @@
 	require_once (CORE_ROOT."/class/folder.inc.php");
 	require_once (CORE_ROOT."/class/document.inc.php");
 
-	if ((GetDroit("ModifUserAll")) || (GetDroit("ModifUserDocument")))
+	if ((GetDroit("membres.membre.all.update")) || (GetDroit("membres.document.update")))
 	{
 		$uid=checkVar("uid","numeric");
 	}
@@ -98,7 +98,7 @@
 			{
 				$result["command"]="remove doc";
 				$doc = new document_core($id,$sql);
-				if (($doc->uid==$gl_uid) || (GetDroit("ModifUserAll")) || (GetDroit("ModifUserDocument")))
+				if (($doc->uid==$gl_uid) || (GetDroit("membres.membre.all.update")) || (GetDroit("membres.document.update")))
 				{
 					$result["status"]=200;
 					$doc->Delete();

@@ -4,7 +4,7 @@ if ($MyOpt["module"]["actualites"]=="on")
 	$mod="actualites";
 	$affrub="index";
 }
-else if (GetDroit("AccesMembres"))
+else if (GetDroit("membres.membre.list"))
 {
 	$mod="membres";
 	$affrub="index";

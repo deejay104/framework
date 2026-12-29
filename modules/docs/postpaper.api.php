@@ -110,7 +110,7 @@
 		$paper->valid("dte_checked",now()); 
 		$result["action"]="submit";
 	}
-	if ( ($fonc=="approve") && (GetDroit("ApproveDocument")) && ($paper->val("uid_approved")==0)  && ($paper->val("uid_checked")!=$gl_uid) )
+	if ( ($fonc=="approve") && (GetDroit("docs.document.approve")) && ($paper->val("uid_approved")==0)  && ($paper->val("uid_checked")!=$gl_uid) )
 	{
 		$paper->valid("status","approved"); 
 		$paper->valid("uid_approved",$gl_uid); 

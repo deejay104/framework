@@ -21,27 +21,27 @@
 
 <?
 
-	if (GetDroit("AccesConfigVar"))
+	if (GetDroit("admin.config.access"))
 	{
 	  	$affrub="config";
 	}
-	else if (GetDroit("AccesConfigBase"))
+	else if (GetDroit("admin.base.access"))
 	{
 	  	$affrub="base";
 	}
-	else if (GetDroit("AccesConfigGroupes"))
+	else if (GetDroit("admin.groupes.access"))
 	{
 	  	$affrub="groupes";
 	}
-	else if (GetDroit("AccesConfigEcheances"))
+	else if (GetDroit("admin.echeances.access"))
 	{
 	  	$affrub="echeances";
 	}
-	else if (GetDroit("AccesConfigDonneesUser"))
+	else if (GetDroit("admin.utildonnees.access"))
 	{
 	  	$affrub="utildonnees";
 	}
-	else if (GetDroit("AccesConfigCrontab"))
+	else if (GetDroit("admin.crontab.access"))
 	{
 	  	$affrub="crontab";
 	}

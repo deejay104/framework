@@ -1,11 +1,11 @@
 <?php
 // ---- Refuse l'accès en direct
-	if ((!isset($token)) || ($token==""))
+    if ((!isset($token)) || ($token==""))
     { ApiUnauthorized(); }
 
 // ---- Permissions d'accès
-    if (!GetDroit("AccesConfigBase")) 
-    { ApiForbiden("Forbidden access","AccesConfigBase");  }
+    if (!GetDroit("admin.base.access")) 
+    { ApiForbiden("Forbidden access","admin.base.access");  }
 
 // ----
     $ret=array();

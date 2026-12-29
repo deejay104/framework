@@ -2,7 +2,8 @@
 	require_once(CORE_ROOT."/class/echeance.inc.php");
 
 // ---- Vérifie le droit d'accès
-	if (!GetDroit("AccesConfigEcheances")) { FatalError($tabLang["lang_accessdenied"]." (AccesConfigEcheances)"); }
+	if (!GetDroit("admin.echeances.access")) 
+	{ FatalError($tabLang["lang_accessdenied"]." (admin.echeances.access)"); }
 
 // ---- Variables
 	$order=checkVar("order","varchar");

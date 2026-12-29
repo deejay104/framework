@@ -357,7 +357,7 @@
 		$tabMenu["amelioration"]["icone"]=$MyOpt["host"]."/".$corefolder."/static/modules/ameliorations/img/icn32_titre.png";
 		$tabMenu["amelioration"]["icone"]="mdi-bug";
 		$tabMenu["amelioration"]["nom"]=$tabLang["core_improve"];
-		$tabMenu["amelioration"]["droit"]="AccesAmeliorations";
+		$tabMenu["amelioration"]["droit"]="ameliorations.amelioration.list";
 		$tabMenu["amelioration"]["url"]=geturl("ameliorations","index","");
 	}
 
@@ -365,16 +365,16 @@
 		"icone"=>$MyOpt["host"]."/".$corefolder."/static/modules/admin/img/icn32_titre.png",
 		"icone"=>"mdi-settings",
 		"nom"=>$tabLang["core_configure"],
-		"droit"=>"AccesConfiguration",
+		"droit"=>"admin.access",
 		"url"=>geturl("admin","",""),
 		"submenu"=>array(
-			array("nom"=>$tabLang["lang_configuration"],"url"=>geturl("admin","config",""),"droit"=>"AccesConfigVar"),
-			array("nom"=>$tabLang["lang_database"],"url"=>geturl("admin","base",""),"droit"=>"AccesConfigBase"),
-			array("nom"=>$tabLang["lang_groups"],"url"=>geturl("admin","groupes",""),"droit"=>"AccesConfigGroupes"),
-			array("nom"=>$tabLang["lang_deadline"],"url"=>geturl("admin","echeances",""),"droit"=>"AccesConfigEcheances"),
-			array("nom"=>$tabLang["lang_userdata"],"url"=>geturl("admin","utildonnees",""),"droit"=>"AccesConfigDonneesUser"),
-			array("nom"=>$tabLang["lang_crontab"],"url"=>geturl("admin","crontab",""),"droit"=>"AccesConfigCrontab"),
-			array("nom"=>$tabLang["lang_emails"],"url"=>geturl("admin","emails",""),"droit"=>"AccesConfigEmails"),
+			array("nom"=>$tabLang["lang_configuration"],"url"=>geturl("admin","config",""),"droit"=>"admin.config.access"),
+			array("nom"=>$tabLang["lang_database"],"url"=>geturl("admin","base",""),"droit"=>"admin.base.access"),
+			array("nom"=>$tabLang["lang_groups"],"url"=>geturl("admin","groupes",""),"droit"=>"admin.groupes.access"),
+			array("nom"=>$tabLang["lang_deadline"],"url"=>geturl("admin","echeances",""),"droit"=>"admin.echeances.access"),
+			array("nom"=>$tabLang["lang_userdata"],"url"=>geturl("admin","utildonnees",""),"droit"=>"admin.utildonnees.access"),
+			array("nom"=>$tabLang["lang_crontab"],"url"=>geturl("admin","crontab",""),"droit"=>"admin.crontab.access"),
+			array("nom"=>$tabLang["lang_emails"],"url"=>geturl("admin","emails",""),"droit"=>"admin.emails.access"),
 		),
 	);
 

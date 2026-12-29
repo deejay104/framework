@@ -1,6 +1,7 @@
 <?php
 // ---- Vérifie le droit d'accès
-	if (!GetDroit("AccesConfigDonneesUser")) { FatalError($tabLang["lang_accessdenied"]." (AccesConfigDonneesUser)"); }
+	if (!GetDroit("admin.utildonnees.access")) 
+	{ FatalError($tabLang["lang_accessdenied"]." (admin.utildonnees.access)"); }
 
 // ---- Affiche le menu
 	$aff_menu="";
@@ -13,7 +14,7 @@
 	$form_type=checkVar("form_type","array");
 	
 // ---- Sauvegarde
-	if (($fonc==$tabLang["lang_save"]) && (GetDroit("ModifUtilDonnees")))
+	if (($fonc==$tabLang["lang_save"]) && (GetDroit("admin.utildonnees.update")))
 	{
 		if (is_array($form_nom))
 		{
@@ -28,7 +29,7 @@
 	}
 	
 // ---- Supprime
-	if (($fonc=="delete") && (GetDroit("SupprimeUtilDonnees")))
+	if (($fonc=="delete") && (GetDroit("admin.utildonnees.delete")))
 	{
 		if ($id>0)
 		{

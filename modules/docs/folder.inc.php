@@ -21,8 +21,8 @@
 
 <?php
 
-	if (!GetDroit("AccesDocuments"))
-	  { FatalError("Accès non autorisé (AccesDocuments)"); }
+	if (!GetDroit("docs.access"))
+	{ FatalError("Accès non autorisé (docs.access)"); }
 
 	$id=checkVar("id","numeric");
 	$idtag=checkVar("idtag","numeric");

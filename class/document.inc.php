@@ -287,7 +287,7 @@ class document_core{
 		$sql=$this->sql;
 		$ret="";
 
-		if ( ($this->uid_creat==$gl_uid) || (GetDroit("SupprimeDocument")) || ((isset($myuser->groupe[$this->droit])) && ($myuser->groupe[$this->droit])) )
+		if ( ($this->uid_creat==$gl_uid) || (GetDroit("docs.document.delete")) || ((isset($myuser->groupe[$this->droit])) && ($myuser->groupe[$this->droit])) )
 		{
 			if (($this->filename!="") && (file_exists($this->destpath."/".$this->filename)))
 			{
@@ -479,7 +479,7 @@ class document_core{
 	{
 		global $myuser,$gl_uid;
 
-		if ( ($this->uid_creat!=$gl_uid) && (!GetDroit($this->droit)) && ($this->droit!="ALL") && (!GetDroit("VisuDocument")) )
+		if ( ($this->uid_creat!=$gl_uid) && (!GetDroit($this->droit)) && ($this->droit!="ALL") && (!GetDroit("docs.document.all.read")) )
 		{
 			header("HTTP/1.1 401 Unauthorized"); 
 			exit;
@@ -947,8 +947,8 @@ function ListDocument($sql,$uid,$type)
 			($gl_uid==$sql->data["uid"]) 
 			|| (($sql->data["droit"]!="") && (isset($myuser->groupe[$sql->data["droit"]])) && ($myuser->groupe[$sql->data["droit"]]))
 			|| ($sql->data["droit"]=="ALL") 
-			|| (GetDroit("VisuDocument"))
-			|| (GetDroit("VisuUserDocument"))
+			|| (GetDroit("docs.document.all.read"))
+			|| (GetDroit("docs.document.membre.read"))
 		)
 		{
 			$lstdoc[$i]=$sql->data["id"];
@@ -974,7 +974,7 @@ function LastDocument()
 			($gl_uid==$sql->data["uid"]) 
 			|| (($sql->data["droit"]!="") && (isset($myuser->groupe[$sql->data["droit"]])) && ($myuser->groupe[$sql->data["droit"]]))
 			|| (($sql->data["droit"]=="ALL") && ($sql->data["type"]!="document"))
-			|| (GetDroit("VisuDocument"))
+			|| (GetDroit("docs.document.all.read"))
 		)
 		{
 			$lstdoc[$i]=$sql->data["id"];

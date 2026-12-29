@@ -29,7 +29,7 @@
 	}
 
 // ---- Vérifie le droit d'accès
-	if (!GetDroit("AccesConfigVar")) { FatalError("Accès non autorisé (AccesConfiguration)"); }
+	if (!GetDroit("admin.config.access")) { FatalError("Accès non autorisé (admin.config.access)"); }
 
 // ---- Affiche le menu
 	$aff_menu="";

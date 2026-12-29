@@ -4,8 +4,8 @@
     { ApiUnauthorized(); }
 
 // ---- Permissions d'accès
-    if (!GetDroit("AccesConfigExport")) 
-    { ApiForbiden("Forbidden access","AccesConfigExport");  }
+    if (!GetDroit("admin.export.access")) 
+    { ApiForbiden("Forbidden access","admin.export.access");  }
 
   
 // ---- Génére le tableau des variables

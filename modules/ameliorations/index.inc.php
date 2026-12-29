@@ -21,7 +21,8 @@
 
 <?php
 	require_once (CORE_ROOT."/class/amelioration.inc.php");
-	if (!GetDroit("AccesAmeliorations")) { FatalError("Accès non autorisé (AccesAmeliorations)"); }
+	if (!GetDroit("ameliorations.amelioration.list")) 
+	{ FatalError("Accès non autorisé (ameliorations.amelioration.list)"); }
 
 // ---- Vérifie les variables
 	$order=checkVar("order","varchar");

@@ -4,8 +4,8 @@
     { ApiUnauthorized(); }
 
 // ---- Permissions d'accès
-    if (!GetDroit("ModifUtilDonnees")) 
-    { ApiForbiden("Forbidden access","ModifUtilDonnees");  }
+    if (!GetDroit("admin.donnees.update")) 
+    { ApiForbiden("Forbidden access","admin.donnees.update");  }
 
 // ----
 	if (is_array($_POST['id']))

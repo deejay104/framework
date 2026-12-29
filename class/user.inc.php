@@ -74,18 +74,18 @@ class user_core extends objet_core
 	// );
 
 	protected $droit=array(
-		"password"=>"ModifUserPassword",
-		"creds"=>"ModifUserPassword",
-		"prenom"=>"ModifUserInfos",
-		"nom"=>"ModifUserInfos",
-		"droits"=>"ModifUserDroits",
+		"password"=>"membres.password.update",
+		"creds"=>"membres.password.update",
+		"prenom"=>"membres.infos.update",
+		"nom"=>"membres.infos.update",
+		"droits"=>"membres.droits.update",
 		"dte_login"=>"ModifUserDteLogin",
-		"groupe"=>"ModifUserGroupe",
-		"virtuel"=>"ModifUserVirtuel",
-		"initiales"=>array("ownerid","ModifUserInfos"),
-		"language"=>array("ownerid","ModifUserInfos"),
-		"commentaire"=>array("ownerid","ModifUserInfos"),
-		"mail"=>array("ownerid","ModifUserInfos"),
+		"groupe"=>"membres.groupe.update",
+		"virtuel"=>"membres.virtuel.update",
+		"initiales"=>array("ownerid","membres.infos.update"),
+		"language"=>array("ownerid","membres.infos.update"),
+		"commentaire"=>array("ownerid","membres.infos.update"),
+		"mail"=>array("ownerid","membres.infos.update"),
 		"aff_mail"=>array("ownerid"),
 		"aff_infos"=>array("ownerid"),
 	);
@@ -213,7 +213,7 @@ class user_core extends objet_core
 	{
 		$mycond=parent::CheckDroit($role);
 
-		if (GetDroit("ModifUserAll"))
+		if (GetDroit("membres.membre.all.update"))
 		{
 			$mycond=true;
 		}
@@ -294,7 +294,7 @@ class user_core extends objet_core
 			}
 			else if ($key=="mail")
 			{
-				if (($this->data["aff_mail"]=="non") && (!GetDroit("ModifUserInfos")))
+				if (($this->data["aff_mail"]=="non") && (!GetDroit("membres.infos.update")))
 				{
 					$ret="-";
 				}
@@ -308,7 +308,7 @@ class user_core extends objet_core
 			}
 			else if ($key=="mail")
 			{
-				if (($this->data["aff_mail"]=="non") && (!GetDroit("ModifUserInfos")))
+				if (($this->data["aff_mail"]=="non") && (!GetDroit("membres.infos.update")))
 				{
 					$ret="-";
 				}
@@ -398,7 +398,7 @@ class user_core extends objet_core
 			}
 			else if ($key=="mail")
 			{
-				if (($this->data["aff_mail"]=="non") && (!GetDroit("ModifUserInfos")))
+				if (($this->data["aff_mail"]=="non") && (!GetDroit("membres.infos.update")))
 				{
 					$ret="-";
 				}
@@ -432,11 +432,11 @@ class user_core extends objet_core
 		  { $mycond=true; }
 
 	  // Si on a le droit de modif on autorise
-		if (GetDroit("ModifUserDonnees"))
+		if (GetDroit("membres.donnees.update"))
 		  { $mycond=true; }
 		  
 		// Si l'utilisateur a le droit de tout modifier alors on force
-		if (GetDroit("ModifUserAll"))
+		if (GetDroit("membres.membre.all.update"))
 		  { $mycond=true; }
 
 	  // Si on a pas le droit on repasse en visu
@@ -745,11 +745,11 @@ function ListActiveUsers($sql,$order="",$tabtype=array(),$type="",$typeall="")
 
 	$query.="WHERE (";
 	$query.="actif='oui'";
-	if ((GetDroit("ListeUserDesactive")) && ($MyOpt["showDesactive"]=="on"))
+	if ((GetDroit("membres.disabled.read")) && ($MyOpt["showDesactive"]=="on"))
 	{
 		$query.=" OR actif='off' ";
 	}
-	if ((GetDroit("ListeUserSupprime")) && ($MyOpt["showSupprime"]=="on"))
+	if ((GetDroit("membres.deleted.read")) && ($MyOpt["showSupprime"]=="on"))
 	{
 		$query.="OR actif='non' ";
 	}
@@ -822,11 +822,11 @@ function ListUsers($sql,$fields=array(),$crit=array(),$perm=array(),$order=array
 
 	$query.="WHERE (";
 	$query.="actif='oui'";
-	if ((GetDroit("ListeUserDesactive")) && ($MyOpt["showDesactive"]=="on"))
+	if ((GetDroit("membres.disabled.read")) && ($MyOpt["showDesactive"]=="on"))
 	{
 		$query.=" OR actif='off' ";
 	}
-	if ((GetDroit("ListeUserSupprime")) && ($MyOpt["showSupprime"]=="on"))
+	if ((GetDroit("membres.deleted.read")) && ($MyOpt["showSupprime"]=="on"))
 	{
 		$query.="OR actif='non' ";
 	}

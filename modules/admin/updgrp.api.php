@@ -4,8 +4,8 @@
     { ApiUnauthorized(); }
 
 // ---- Permissions d'accès
-    if (!GetDroit("AccesConfigGroupes")) 
-    { ApiForbiden("Forbidden access","AccesConfigGroupes");  }
+    if (!GetDroit("admin.groupes.access")) 
+    { ApiForbiden("Forbidden access","admin.groupes.access");  }
 
 // ---- Vérifie les paramètres
 

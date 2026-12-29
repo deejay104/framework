@@ -407,8 +407,8 @@ function ListDocsPaper($sql,$id)
 			($gl_uid==$sql->data["id"]) 
 			|| (($sql->data["droit"]!="") && (isset($myuser->groupe[$sql->data["droit"]])) && ($myuser->groupe[$sql->data["droit"]]))
 			|| ($sql->data["droit"]=="ALL") 
-			|| (GetDroit("VisuDocument"))
-			|| (GetDroit("VisuUserDocument"))
+			|| (GetDroit("docs.document.all.read"))
+			|| (GetDroit("docs.document.membre.read"))
 		)
 		{
 			$lstdoc[$i]=$sql->data["id"];

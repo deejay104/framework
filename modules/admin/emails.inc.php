@@ -21,7 +21,8 @@
 
 <?php
 // ---- Vérifie le droit d'accès
-	if (!GetDroit("AccesConfigEmails")) { FatalError("Accès non autorisé (AccesConfigEmails)"); }
+	if (!GetDroit("admin.emails.access")) 
+	{ FatalError("Accès non autorisé (admin.emails.access)"); }
 
 // ---- Vérifie les variables
 	$order=checkVar("order","varchar");

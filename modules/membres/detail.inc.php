@@ -19,8 +19,8 @@
 */
 
 	$id=checkVar("id","numeric");
-	if ( (!GetDroit("AccesMembre")) && (!GetMyId($id)) )
-	{ FatalError("Accès non autorisé (AccesMembre)"); }
+	if ( (!GetDroit("membres.membre.read")) && (!GetMyId($id)) )
+	{ FatalError("Accès non autorisé (membres.membre.read)"); }
 
 	require_once (CORE_ROOT."/class/document.inc.php");
 	require_once (CORE_ROOT."/class/echeance.inc.php");
@@ -55,7 +55,7 @@
 	  { $usr = new user_core(0,$sql,false); }
 
 // ---- Sauvegarde les infos
-	if ( ($fonc==$tabLang["lang_save"]) && (($id=="") || ($id==0)) && ((GetDroit("CreeUser"))) )
+	if ( ($fonc==$tabLang["lang_save"]) && (($id=="") || ($id==0)) && ((GetDroit("membres.membre.create"))) )
 	{
 		$usr->Create();
 		$id=$usr->id;
@@ -67,7 +67,7 @@
 	}
 
 	$save_ok=0;
-	if ( ($fonc==$tabLang["lang_save"]) && ((GetMyId($id)) || (GetDroit("ModifUser"))) )
+	if ( ($fonc==$tabLang["lang_save"]) && ((GetMyId($id)) || (GetDroit("membres.membre.update"))) )
 	{
 		// Sauvegarde les données
 		if (count($form_data)>0)
@@ -157,13 +157,13 @@
 	}
 
 	// Sauvegarde les droits
-	if (($fonc==$tabLang["lang_save"]) && ($id>0) && (GetDroit("ModifUserDroits")) && (is_array($form_droits)))
+	if (($fonc==$tabLang["lang_save"]) && ($id>0) && (GetDroit("membres.droits.update")) && (is_array($form_droits)))
 	{
 		$err=$usr->SaveDroits($form_droits);
 		affInformation($err,"error");
 		$save_ok=1;
 	}
-	if (($fonc==$tabLang["lang_save"]) && ($id>0) && (GetDroit("ModifUserGroupe")) && ($usr->data["groupe"]!=""))
+	if (($fonc==$tabLang["lang_save"]) && ($id>0) && (GetDroit("membres.groupe.update")) && ($usr->data["groupe"]!=""))
 	{
 		$err=$usr->AddGroupe($usr->data["groupe"]);
 		affInformation($err,"error");
@@ -171,7 +171,7 @@
 	}
 
 	// Sauvegarde les données utilisateurs
-	if (($fonc==$tabLang["lang_save"]) && ($id>0) && (GetDroit("ModifUserDonnees")) && (is_array($form_donnees)))
+	if (($fonc==$tabLang["lang_save"]) && ($id>0) && (GetDroit("membres.donnees.update")) && (is_array($form_donnees)))
 	{
 		$usr->LoadDonneesComp();
 		$err=$usr->SaveDonneesComp($form_donnees);
@@ -180,19 +180,19 @@
 	}
 
 // ---- Supprimer l'utilisateur
-	if (($fonc=="delete") && ($id>0) && (GetDroit("SupprimeUser")))
+	if (($fonc=="delete") && ($id>0) && (GetDroit("membres.membre.delete")))
 	{
 		$usr->Delete();
 		header('Location: /membres', true, 303);
 		exit;
 	}
 
-	if (($fonc=="desactive") && ($id>0) && (GetDroit("DesactiveUser")))
+	if (($fonc=="desactive") && ($id>0) && (GetDroit("membres.membre.disable")))
 	{
 		$usr->Desactive();
 	}
 
-  	if (($fonc=="active") && ($id>0) && (GetDroit("DesactiveUser")))
+  	if (($fonc=="active") && ($id>0) && (GetDroit("membres.membre.disable")))
 	{
 		$usr->Active();
 	}
@@ -215,7 +215,7 @@
 
 
 // ---- Modifie les infos
-	if (($fonc=="modifier") && ((GetMyId($id)) || (GetDroit("ModifUser"))))
+	if (($fonc=="modifier") && ((GetMyId($id)) || (GetDroit("membres.membre.update"))))
 	{
 		$typeaff="form";
 	}
@@ -236,7 +236,7 @@
 		$tmpl_x->assign("info_maj", $usrmaj->aff("fullname")." ".$usr->LastUpdate());
 		$tmpl_x->assign("info_connect", sql2date($usr->data["dte_login"]));
 	}
-	else if (GetDroit("CreeUser"))
+	else if (GetDroit("membres.membre.create"))
 	{
 		$tmpl_x->assign("titre", "Saisie d'un nouvel utilisateur");
 
@@ -263,26 +263,26 @@
 
 	if ($typeaff=="form")
 	{
-		if ((GetMyId($id)) || (GetDroit("ModifUserInfos")))
+		if ((GetMyId($id)) || (GetDroit("membres.infos.update")))
 		{
 			$tmpl_x->parse("corps.photos");
 		}
 		$tmpl_x->parse("corps.submit");
 	}
 
-	if (($typeaff=="form") && ((GetMyId($id)) || (GetDroit("ModifUserPassword"))))
+	if (($typeaff=="form") && ((GetMyId($id)) || (GetDroit("membres.password.update"))))
 	{
 		$tmpl_x->parse("corps.modif_mdp");
 	}
 
 	$tmpl_x->parse("corps.type");
 
-	if (GetDroit("ModifUserDroits"))
+	if (GetDroit("membres.droits.update"))
 	{
 		$tmpl_x->parse("corps.droits");
 	}
 
-  	if ( GetDroit("ModifUserVirtuel") )
+  	if ( GetDroit("membres.virtuel.update") )
 	{
 	  	$tmpl_x->parse("corps.virtuel");
 	}
@@ -315,12 +315,9 @@
 
 // ---- Affiche les documents
 
-	// Devrait être VisuDocument pour afficher le bloc
-	// ModifUserDocument pour passer en mode édition
-	
-	if ( (GetMyId($id)) || (GetDroit("ModifUserAll")) || (GetDroit("ModifUserDocument")) || (GetDroit("VisuUserDocument")) || (GetDroit("VisuDocument")) )
+	if ( (GetMyId($id)) || (GetDroit("membres.membre.all.update")) || (GetDroit("membres.document.update")) || (GetDroit("docs.document.membre.read")) || (GetDroit("docs.document.all.read")) )
 	{
-		if (($typeaff=="form") && ((GetMyId($id)) || (GetDroit("ModifUserDocument")) || (GetDroit("ModifUserAll"))))
+		if (($typeaff=="form") && ((GetMyId($id)) || (GetDroit("membres.document.update")) || (GetDroit("membres.membre.all.update"))))
 		{
 			$doc = new document_core(0,$sql);
 			$doc->editmode="form";
@@ -338,7 +335,7 @@
 				{
 					$doc = new document_core($did,$sql);
 					$doc->editmode=($typeaff=="form") ? "edit" : "std";
-					$tmpl_x->assign("form_document",$doc->Affiche("large","name",GetDroit("SupprimeDocument")));
+					$tmpl_x->assign("form_document",$doc->Affiche("large","name",GetDroit("docs.document.delete")));
 					$tmpl_x->parse("corps.aff_documents.lst_document");
 				}
 			}
@@ -350,9 +347,9 @@
 // ---- Echéances
 	if ($MyOpt["module"]["echeances"]=="on")
 	{
-		if ( (GetMyId($id)) || (GetDroit("ModifUserAll")) || (GetDroit("ModifUserEcheance")) || (GetDroit("VisuUserEcheance")) )
+		if ( (GetMyId($id)) || (GetDroit("membres.membre.all.update")) || (GetDroit("membres.echeance.update")) || (GetDroit("membres.echeance.read")) )
 		{
-			if (($typeaff=="form") && ((GetDroit("ModifUserEcheance")) || (GetDroit("ModifUserAll"))))
+			if (($typeaff=="form") && ((GetDroit("membres.echeance.update")) || (GetDroit("membres.membre.all.update"))))
 			{
 				$dte = new echeance_core(0,$sql,$id);
 				$dte->editmode="form";
@@ -408,16 +405,16 @@
 	}
 
 // ---- Affiche le bloc de données		
-	if ( (((isset($left)) && ($left!='')) || (count($usr->donnees)>0)) && (($usr->data["aff_infos"]=="oui") || (GetMyId($id)) || (GetDroit("ModifUserAll")) || (GetDroit("ModifUserInfos")) ) )
+	if ( (((isset($left)) && ($left!='')) || (count($usr->donnees)>0)) && (($usr->data["aff_infos"]=="oui") || (GetMyId($id)) || (GetDroit("membres.membre.all.update")) || (GetDroit("membres.infos.update")) ) )
 	{
 		$tmpl_x->parse("corps.aff_donnees");
 	}
 
-	if ( (($usr->data["aff_mail"]=="oui") || (GetMyId($id)) || (GetDroit("ModifUserAll")) || (GetDroit("ModifUserInfos")) ) )
+	if ( (($usr->data["aff_mail"]=="oui") || (GetMyId($id)) || (GetDroit("membres.membre.all.update")) || (GetDroit("membres.infos.update")) ) )
 	{
 		$tmpl_x->parse("corps.aff_mail");
 	}
-	if ( (GetMyId($id)) || (GetDroit("ModifUserAll")) || (GetDroit("ModifUserInfos")) )
+	if ( (GetMyId($id)) || (GetDroit("membres.membre.all.update")) || (GetDroit("membres.infos.update")) )
 	{
 		$tmpl_x->parse("corps.aff_infos");
 	}

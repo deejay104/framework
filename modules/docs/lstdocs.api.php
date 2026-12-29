@@ -4,15 +4,15 @@
 	if ((!isset($token)) || ($token==""))
 	{ ApiUnauthorized(); }
 
-	if (!GetDroit("AccesDocuments"))
-	{ ApiForbiden("","AccesDocuments"); }
+	if (!GetDroit("docs.access"))
+	{ ApiForbiden("","docs.access"); }
 
 
 // ---- List all papers from a folder
 	require_once (CORE_ROOT."/class/folder.inc.php");
 	require_once (CORE_ROOT."/class/document.inc.php");
 
-	if ((GetDroit("ModifUserAll")) || (GetDroit("ModifUserDocument")))
+	if ((GetDroit("membres.membre.all.update")) || (GetDroit("membres.document.update")))
 	{
 		$uid=checkVar("id","numeric");
 	}

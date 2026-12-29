@@ -4,8 +4,8 @@
     { ApiUnauthorized(); }
 
 // ---- Permissions d'accès
-    if (!GetDroit("AccesConfigEmails")) 
-    { ApiForbiden("Forbidden access","AccesConfigEmails");  }
+    if (!GetDroit("admin.emails.access")) 
+    { ApiForbiden("Forbidden access","admin.emails.access");  }
 
 // ---- Vérifie les paramètres
 	$id=checkVar("id","numeric");

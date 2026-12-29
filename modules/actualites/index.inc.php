@@ -119,7 +119,7 @@
 
 // ---- Derniers message des forums
 
-	if (GetDroit("VisuLastDocument"))
+	if (GetDroit("docs.document.last.read"))
 	{
 		$lstdoc=LastDocument();
 		

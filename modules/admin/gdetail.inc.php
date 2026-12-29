@@ -25,7 +25,8 @@
 
 <?php
 // ---- Vérifie le droit d'accès
-	if (!GetDroit("AccesConfigGroupes")) { FatalError($tabLang["lang_accessdenied"]." (AccesConfigGroupes)"); }
+	if (!GetDroit("admin.groupes.access")) 
+	{ FatalError($tabLang["lang_accessdenied"]." (admin.groupes.access)"); }
 
 // ---- Vérifie les variables
 	$sup=checkVar("sup","numeric");
@@ -129,7 +130,7 @@
 
 
 // ---- Supprime un utilisateur du groupe
-	if (($grp!="") && ($sup>0) && (GetDroit("ModifUserDroits")))
+	if (($grp!="") && ($sup>0) && (GetDroit("membres.droits.update")))
 	{
 		$q="DELETE FROM ".PREFIX_TBL."_droits WHERE groupe='$grp' AND uid='$sup'";
 		$sql->Delete($q);
@@ -152,8 +153,8 @@
 	$tmpl_x->assign("form_grp",$grp);
 	$tmpl_x->assign("txtsearch",$search);
 
-	$query="SELECT description,principale FROM ".PREFIX_TBL."_groupe WHERE groupe='$grp' LIMIT 1";
-	$res=$sql->QueryRow($query);
+	$query="SELECT description,principale FROM ".PREFIX_TBL."_groupe WHERE groupe=? LIMIT 1";
+	$res=$sql->QueryRowPrep($query,array($grp));
 	
 	if (isset($res["description"]))
 	{
@@ -164,8 +165,8 @@
 // ---- Liste les roles
 	$tabRolesNok=$tabRoles;
 		
-	$query="SELECT * FROM ".PREFIX_TBL."_roles WHERE groupe='$grp' ORDER BY role";
-	$sql->Query($query);
+	$query="SELECT * FROM ".PREFIX_TBL."_roles WHERE groupe=? ORDER BY role";
+	$sql->QueryPrep($query,array($grp));
 	for($i=0; $i<$sql->rows; $i++)
 	{
 		$sql->GetRow($i);
@@ -195,8 +196,8 @@
 
 // ---- Liste les utilisateurs
 	$tUser=array();
-	$query="SELECT uid FROM ".PREFIX_TBL."_droits AS droits LEFT JOIN ".PREFIX_TBL."_utilisateurs AS usr ON droits.uid=usr.id WHERE droits.groupe='$grp' ORDER BY usr.nom";
-	$sql->Query($query);
+	$query="SELECT uid FROM ".PREFIX_TBL."_droits AS droits LEFT JOIN ".PREFIX_TBL."_utilisateurs AS usr ON droits.uid=usr.id WHERE droits.groupe=? ORDER BY usr.nom";
+	$sql->QueryPrep($query,array($grp));
 	for($i=0; $i<$sql->rows; $i++)
 	{
 		$sql->GetRow($i);
@@ -209,7 +210,7 @@
 		$tmpl_x->assign("aff_user",$usr->aff("fullname"));
 		$tmpl_x->assign("aff_uid",$id);
 	
-		if (GetDroit("ModifUserDroits"))
+		if (GetDroit("membres.droits.update"))
 		  {
 				$tmpl_x->parse("corps.lst_user.aff_sup");
 		  }

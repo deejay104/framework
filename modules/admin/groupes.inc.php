@@ -24,7 +24,8 @@
 
 <?php
 // ---- Vérifie le droit d'accès
-	if (!GetDroit("AccesConfigGroupes")) { FatalError($tabLang["lang_accessdenied"]." (AccesConfigGroupes)"); }
+	if (!GetDroit("admin.groupes.access")) 
+	{ FatalError($tabLang["lang_accessdenied"]." (admin.groupes.access)"); }
 
 // ---- Vérifie les variables
 	$order=checkVar("order","varchar");

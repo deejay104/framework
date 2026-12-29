@@ -4,8 +4,8 @@
 	if ((!isset($token)) || ($token==""))
 	{ ApiUnauthorized(); }
 
-	if (!GetDroit("AccesMembres"))
-	{ ApiForbiden("","AccesMembres"); }
+	if (!GetDroit("membres.membre.list"))
+	{ ApiForbiden("","membres.membre.list"); }
 	
 	
 // ---- Charge les librairies
