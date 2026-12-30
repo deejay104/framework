@@ -118,7 +118,7 @@
 				$result["news"][$nid]["avatar"]="";
 			}
 
-			if (GetDroit("SupprimeActualite"))
+			if (GetDroit("actualites.actualite.delete"))
 			{
 				$result["news"][$nid]["delete"]="ok";
 			}
@@ -132,7 +132,7 @@
 
 	else if (($_SERVER['REQUEST_METHOD']=="DELETE") && ($id>0))
 	{
-		if (GetDroit("SupprimeActualite"))
+		if (GetDroit("actualites.actualite.delete"))
 		{
 			$td=array("actif"=>"non","uid_maj"=>$gl_uid,"dte_maj"=>now());
 			$sql->EditPrep("actualites",PREFIX_TBL."_actualites",$id,$td);
@@ -247,7 +247,7 @@
 				$result["avatar"]="";
 			}
 
-			if (GetDroit("SupprimeActualite"))
+			if (GetDroit("actualites.actualite.delete"))
 			{
 				$result["delete"]="ok";
 			}

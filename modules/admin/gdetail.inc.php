@@ -76,7 +76,7 @@
 	}
 
 // ---- Supprime le groupe
-	if (($grp!="") && ($fonc=="supprimer") && (GetDroit("SupprimeGroupe")))
+	if (($grp!="") && ($fonc=="supprimer") && (GetDroit("admin.groupes.delete")))
 	{
 		// Suppression du groupe
 		$q="DELETE FROM ".PREFIX_TBL."_groupe WHERE groupe='$grp'";

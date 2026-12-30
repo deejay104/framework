@@ -4,6 +4,7 @@
 // ---------------------------------------------------------------------------------------------
 
 // ---- Liste des roles disponibles
+$tabRolesOld=array();
 $tabRolesOld["AccesConfiguration"]="admin.access";
 $tabRolesOld["AccesConfigVar"]="admin.config.access";
 $tabRolesOld["AccesConfigBase"]="admin.base.access";
