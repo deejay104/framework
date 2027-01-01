@@ -239,7 +239,8 @@ function checkVar($var,$type="varchar",$len=256,$default="")
 		$v=$_REQUEST[$var];
 	}
 
-	// Un tableau reçu à la place d'une valeur simple (email[]=...) provoque une erreur PHP
+
+// Un tableau reçu à la place d'une valeur simple (email[]=...) provoque une erreur PHP
 	if (($type!="array") && (is_array($v)))
 	{
 		$v=(is_array($default)) ? "" : $default;

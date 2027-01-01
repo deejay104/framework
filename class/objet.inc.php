@@ -1040,20 +1040,34 @@ class objet_core
 	}
 
 	# Export as JSON
-	function export()
+	function export($field="data")
 	{
+		$result=array();
 		$ret=array();
-		
+
 		$ret["id"]=$this->id;
-		$ret["type"]=$this->table;
-		$ret["data"]=array();
-		$ret["data"]["id"]=$this->id;
 		foreach($this->data as $k=>$v)
 		{
-			$ret["data"][$k]=$this->val($k);
+			$ret[$k]=$this->val($k);
 		}
-		
-		return $ret;
+		$ret["uid_creat"]=$this->uid_creat;
+		$ret["dte_creat"]=$this->dte_creat;
+		$ret["uid_maj"]=$this->uid_maj;
+		$ret["dte_maj"]=$this->dte_maj;
+
+		if ($field!="")
+		{
+			$result["id"]=$this->id;
+			$result["type"]=$this->table;
+			$result[$field]=$ret;
+		}
+		else
+		{
+			$result=$ret;
+		}
+
+
+		return $result;
 	}
 
 	# Cehck if the object contains a value
